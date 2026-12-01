@@ -68,10 +68,12 @@ describe('cacheable auth key store', () => {
 		const calls: string[] = []
 		const store: SignalKeyStore = {
 			get: async (type, ids) =>
-				Object.fromEntries(ids.flatMap(id => {
-					const value = persisted.get(`${type}:${id}`)
-					return value === undefined ? [] : [[id, value]]
-				})) as never,
+				Object.fromEntries(
+					ids.flatMap(id => {
+						const value = persisted.get(`${type}:${id}`)
+						return value === undefined ? [] : [[id, value]]
+					})
+				) as never,
 			set: async data => {
 				calls.push('store')
 				for (const [type, bucket] of Object.entries(data)) {

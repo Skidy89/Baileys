@@ -28,6 +28,8 @@ export type CallState = {
         key: Buffer;
     };
     groupEpochTransaction?: number;
+    groupLatencyTx?: string;
+    groupHinted?: Set<string>;
     peerDevice?: string;
     videoRequest?: boolean;
 };
@@ -37,6 +39,7 @@ export type GroupCallSnapshot = {
     transactionId: number;
     media: string;
     rekeyRequested: boolean;
+    rekeyOwed: boolean;
     hasRelay: boolean;
     epochRecipients: string[];
     members: string[];
@@ -88,4 +91,7 @@ export declare const buildGroupEncRekey: (o: {
     };
     deviceIdentity?: Uint8Array;
 }) => BinaryNode;
+export declare const buildGroupRelayLatency: (callId: string, creator: string, id: string, transactionId: string, relayName: string, rtt: number, address: Uint8Array) => BinaryNode;
+export declare const buildGroupTransportHint: (callId: string, creator: string, to: string, id: string) => BinaryNode;
+export declare const buildGroupMuteState: (callId: string, creator: string, id: string) => BinaryNode;
 //# sourceMappingURL=calls.d.ts.map

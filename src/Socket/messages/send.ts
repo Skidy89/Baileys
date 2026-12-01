@@ -643,11 +643,11 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 
 			const csTokenNode = is1on1Send
 				? buildCsTokenNode(
-					authState.creds.nctSalt,
-					tcTokenJid,
-					sock.serverProps.nctTokenSend,
-					!!tcTokenBuffer?.length && sock.serverProps.privacyTokenOn1to1
-				)
+						authState.creds.nctSalt,
+						tcTokenJid,
+						sock.serverProps.nctTokenSend,
+						!!tcTokenBuffer?.length && sock.serverProps.privacyTokenOn1to1
+					)
 				: undefined
 			if (csTokenNode) (stanza.content as BinaryNode[]).push(csTokenNode)
 

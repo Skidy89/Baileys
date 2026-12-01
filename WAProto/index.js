@@ -11442,6 +11442,7 @@ export const proto = $root.proto = (() => {
          * Properties of a AIRichResponseUnifiedResponse.
          * @typedef {Object} proto.AIRichResponseUnifiedResponse.$Properties
          * @property {Uint8Array|null} [data] AIRichResponseUnifiedResponse data
+         * @property {Uint8Array|null} [gzipData] AIRichResponseUnifiedResponse gzipData
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -11482,6 +11483,14 @@ export const proto = $root.proto = (() => {
         AIRichResponseUnifiedResponse.prototype.data = $util.newBuffer([]);
 
         /**
+         * AIRichResponseUnifiedResponse gzipData.
+         * @member {Uint8Array} gzipData
+         * @memberof proto.AIRichResponseUnifiedResponse
+         * @instance
+         */
+        AIRichResponseUnifiedResponse.prototype.gzipData = $util.newBuffer([]);
+
+        /**
          * Creates a new AIRichResponseUnifiedResponse instance using the specified properties.
          * @function create
          * @memberof proto.AIRichResponseUnifiedResponse
@@ -11515,6 +11524,8 @@ export const proto = $root.proto = (() => {
                 throw $Error("max depth exceeded");
             if (message.data != null && $Object.hasOwnProperty.call(message, "data"))
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.data);
+            if (message.gzipData != null && $Object.hasOwnProperty.call(message, "gzipData"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.gzipData);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -11568,6 +11579,12 @@ export const proto = $root.proto = (() => {
                         message.data = reader.bytes();
                         continue;
                     }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.gzipData = reader.bytes();
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -11614,6 +11631,9 @@ export const proto = $root.proto = (() => {
             if (message.data != null && $Object.hasOwnProperty.call(message, "data"))
                 if (!(message.data && typeof message.data.length === "number" || $util.isString(message.data)))
                     return "data: buffer expected";
+            if (message.gzipData != null && $Object.hasOwnProperty.call(message, "gzipData"))
+                if (!(message.gzipData && typeof message.gzipData.length === "number" || $util.isString(message.gzipData)))
+                    return "gzipData: buffer expected";
             return null;
         };
 
@@ -11640,6 +11660,11 @@ export const proto = $root.proto = (() => {
                     $util.base64.decode(object.data, message.data = $util.newBuffer($util.base64.length(object.data)), 0);
                 else if (object.data.length >= 0)
                     message.data = object.data;
+            if (object.gzipData != null)
+                if (typeof object.gzipData === "string")
+                    $util.base64.decode(object.gzipData, message.gzipData = $util.newBuffer($util.base64.length(object.gzipData)), 0);
+                else if (object.gzipData.length >= 0)
+                    message.gzipData = object.gzipData;
             return message;
         };
 
@@ -11660,7 +11685,7 @@ export const proto = $root.proto = (() => {
             if (_depth > $util.recursionLimit)
                 throw $Error("max depth exceeded");
             let object = {};
-            if (options.defaults)
+            if (options.defaults) {
                 if (options.bytes === $String)
                     object.data = "";
                 else {
@@ -11668,8 +11693,18 @@ export const proto = $root.proto = (() => {
                     if (options.bytes !== $Array)
                         object.data = $util.newBuffer(object.data);
                 }
+                if (options.bytes === $String)
+                    object.gzipData = "";
+                else {
+                    object.gzipData = [];
+                    if (options.bytes !== $Array)
+                        object.gzipData = $util.newBuffer(object.gzipData);
+                }
+            }
             if (message.data != null && $Object.hasOwnProperty.call(message, "data"))
                 object.data = options.bytes === $String ? $util.base64.encode(message.data, 0, message.data.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.data) : message.data;
+            if (message.gzipData != null && $Object.hasOwnProperty.call(message, "gzipData"))
+                object.gzipData = options.bytes === $String ? $util.base64.encode(message.gzipData, 0, message.gzipData.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.gzipData) : message.gzipData;
             return object;
         };
 
@@ -17637,6 +17672,13 @@ export const proto = $root.proto = (() => {
                     case 87:
                     case 88:
                     case 89:
+                    case 90:
+                    case 91:
+                    case 92:
+                    case 93:
+                    case 94:
+                    case 95:
+                    case 96:
                         break;
                     }
             }
@@ -18027,6 +18069,34 @@ export const proto = $root.proto = (() => {
                     case 89:
                         message.capabilities[message.capabilities.length] = 89;
                         break;
+                    case "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED":
+                    case 90:
+                        message.capabilities[message.capabilities.length] = 90;
+                        break;
+                    case "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED":
+                    case 91:
+                        message.capabilities[message.capabilities.length] = 91;
+                        break;
+                    case "HATCH_DEVICE_NODE_HOST":
+                    case 92:
+                        message.capabilities[message.capabilities.length] = 92;
+                        break;
+                    case "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED":
+                    case 93:
+                        message.capabilities[message.capabilities.length] = 93;
+                        break;
+                    case "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED":
+                    case 94:
+                        message.capabilities[message.capabilities.length] = 94;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED":
+                    case 95:
+                        message.capabilities[message.capabilities.length] = 95;
+                        break;
+                    case "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED":
+                    case 96:
+                        message.capabilities[message.capabilities.length] = 96;
+                        break;
                     default:
                     }
             }
@@ -18179,6 +18249,13 @@ export const proto = $root.proto = (() => {
          * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ENABLED=87 AI_RICH_RESPONSE_READ_ALOUD_ENABLED value
          * @property {number} AI_RICH_RESPONSE_ITEM_LISTS_ENABLED=88 AI_RICH_RESPONSE_ITEM_LISTS_ENABLED value
          * @property {number} RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH=89 RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH value
+         * @property {number} AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED=90 AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED=91 AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED value
+         * @property {number} HATCH_DEVICE_NODE_HOST=92 HATCH_DEVICE_NODE_HOST value
+         * @property {number} AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED=93 AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_A2UI_CARDS_ENABLED=94 AI_RICH_RESPONSE_A2UI_CARDS_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED=95 AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED value
+         * @property {number} AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED=96 AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED value
          */
         BotCapabilityMetadata.BotCapabilityType = (function() {
             const valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -18272,6 +18349,13 @@ export const proto = $root.proto = (() => {
             values[valuesById[87] = "AI_RICH_RESPONSE_READ_ALOUD_ENABLED"] = 87;
             values[valuesById[88] = "AI_RICH_RESPONSE_ITEM_LISTS_ENABLED"] = 88;
             values[valuesById[89] = "RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH"] = 89;
+            values[valuesById[90] = "AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED"] = 90;
+            values[valuesById[91] = "AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED"] = 91;
+            values[valuesById[92] = "HATCH_DEVICE_NODE_HOST"] = 92;
+            values[valuesById[93] = "AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED"] = 93;
+            values[valuesById[94] = "AI_RICH_RESPONSE_A2UI_CARDS_ENABLED"] = 94;
+            values[valuesById[95] = "AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED"] = 95;
+            values[valuesById[96] = "AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED"] = 96;
             return values;
         })();
 
@@ -44153,6 +44237,7 @@ export const proto = $root.proto = (() => {
          * @property {boolean|null} [isBotJidDbMigrated] ClientPairingProps isBotJidDbMigrated
          * @property {Uint8Array|null} [companionAddPeerPayload] ClientPairingProps companionAddPeerPayload
          * @property {boolean|null} [isCompanionRegistrationFgsEnabled] ClientPairingProps isCompanionRegistrationFgsEnabled
+         * @property {boolean|null} [isCompanionPairingProgressUiEnabled] ClientPairingProps isCompanionPairingProgressUiEnabled
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -44249,6 +44334,14 @@ export const proto = $root.proto = (() => {
         ClientPairingProps.prototype.isCompanionRegistrationFgsEnabled = false;
 
         /**
+         * ClientPairingProps isCompanionPairingProgressUiEnabled.
+         * @member {boolean} isCompanionPairingProgressUiEnabled
+         * @memberof proto.ClientPairingProps
+         * @instance
+         */
+        ClientPairingProps.prototype.isCompanionPairingProgressUiEnabled = false;
+
+        /**
          * Creates a new ClientPairingProps instance using the specified properties.
          * @function create
          * @memberof proto.ClientPairingProps
@@ -44296,6 +44389,8 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 7, wireType 2 =*/58).bytes(message.companionAddPeerPayload);
             if (message.isCompanionRegistrationFgsEnabled != null && $Object.hasOwnProperty.call(message, "isCompanionRegistrationFgsEnabled"))
                 writer.uint32(/* id 8, wireType 0 =*/64).bool(message.isCompanionRegistrationFgsEnabled);
+            if (message.isCompanionPairingProgressUiEnabled != null && $Object.hasOwnProperty.call(message, "isCompanionPairingProgressUiEnabled"))
+                writer.uint32(/* id 10, wireType 0 =*/80).bool(message.isCompanionPairingProgressUiEnabled);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -44391,6 +44486,12 @@ export const proto = $root.proto = (() => {
                         message.isCompanionRegistrationFgsEnabled = reader.bool();
                         continue;
                     }
+                case 10: {
+                        if (wireType !== 0)
+                            break;
+                        message.isCompanionPairingProgressUiEnabled = reader.bool();
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -44458,6 +44559,9 @@ export const proto = $root.proto = (() => {
             if (message.isCompanionRegistrationFgsEnabled != null && $Object.hasOwnProperty.call(message, "isCompanionRegistrationFgsEnabled"))
                 if (typeof message.isCompanionRegistrationFgsEnabled !== "boolean")
                     return "isCompanionRegistrationFgsEnabled: boolean expected";
+            if (message.isCompanionPairingProgressUiEnabled != null && $Object.hasOwnProperty.call(message, "isCompanionPairingProgressUiEnabled"))
+                if (typeof message.isCompanionPairingProgressUiEnabled !== "boolean")
+                    return "isCompanionPairingProgressUiEnabled: boolean expected";
             return null;
         };
 
@@ -44501,6 +44605,8 @@ export const proto = $root.proto = (() => {
                     message.companionAddPeerPayload = object.companionAddPeerPayload;
             if (object.isCompanionRegistrationFgsEnabled != null)
                 message.isCompanionRegistrationFgsEnabled = $Boolean(object.isCompanionRegistrationFgsEnabled);
+            if (object.isCompanionPairingProgressUiEnabled != null)
+                message.isCompanionPairingProgressUiEnabled = $Boolean(object.isCompanionPairingProgressUiEnabled);
             return message;
         };
 
@@ -44542,6 +44648,7 @@ export const proto = $root.proto = (() => {
                         object.companionAddPeerPayload = $util.newBuffer(object.companionAddPeerPayload);
                 }
                 object.isCompanionRegistrationFgsEnabled = false;
+                object.isCompanionPairingProgressUiEnabled = false;
             }
             if (message.isChatDbLidMigrated != null && $Object.hasOwnProperty.call(message, "isChatDbLidMigrated"))
                 object.isChatDbLidMigrated = message.isChatDbLidMigrated;
@@ -44559,6 +44666,8 @@ export const proto = $root.proto = (() => {
                 object.companionAddPeerPayload = options.bytes === $String ? $util.base64.encode(message.companionAddPeerPayload, 0, message.companionAddPeerPayload.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.companionAddPeerPayload) : message.companionAddPeerPayload;
             if (message.isCompanionRegistrationFgsEnabled != null && $Object.hasOwnProperty.call(message, "isCompanionRegistrationFgsEnabled"))
                 object.isCompanionRegistrationFgsEnabled = message.isCompanionRegistrationFgsEnabled;
+            if (message.isCompanionPairingProgressUiEnabled != null && $Object.hasOwnProperty.call(message, "isCompanionPairingProgressUiEnabled"))
+                object.isCompanionPairingProgressUiEnabled = message.isCompanionPairingProgressUiEnabled;
             return object;
         };
 
@@ -61879,6 +61988,8 @@ export const proto = $root.proto = (() => {
          * @property {boolean|null} [isWorkGroup] Conversation isWorkGroup
          * @property {number|null} [nonE2EeType] Conversation nonE2EeType
          * @property {proto.NonE2EEAttestation.AccountType|null} [contactAccountEncryptionAttestationType] Conversation contactAccountEncryptionAttestationType
+         * @property {number|null} [unreadReplyToMyMessageCount] Conversation unreadReplyToMyMessageCount
+         * @property {proto.ConversationDraft.$Properties|null} [draft] Conversation draft
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -61962,6 +62073,8 @@ export const proto = $root.proto = (() => {
          *   isWorkGroup?: boolean|null;
          *   nonE2EeType?: number|null;
          *   contactAccountEncryptionAttestationType?: proto.NonE2EEAttestation.AccountType|null;
+         *   unreadReplyToMyMessageCount?: number|null;
+         *   draft?: proto.ConversationDraft.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} proto.Conversation.$Shape
          */
@@ -62537,6 +62650,22 @@ export const proto = $root.proto = (() => {
         Conversation.prototype.contactAccountEncryptionAttestationType = 0;
 
         /**
+         * Conversation unreadReplyToMyMessageCount.
+         * @member {number} unreadReplyToMyMessageCount
+         * @memberof proto.Conversation
+         * @instance
+         */
+        Conversation.prototype.unreadReplyToMyMessageCount = 0;
+
+        /**
+         * Conversation draft.
+         * @member {proto.ConversationDraft.$Properties|null|undefined} draft
+         * @memberof proto.Conversation
+         * @instance
+         */
+        Conversation.prototype.draft = null;
+
+        /**
          * Creates a new Conversation instance using the specified properties.
          * @function create
          * @memberof proto.Conversation
@@ -62708,6 +62837,10 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 68, wireType 0 =*/544).int32(message.nonE2EeType);
             if (message.contactAccountEncryptionAttestationType != null && $Object.hasOwnProperty.call(message, "contactAccountEncryptionAttestationType"))
                 writer.uint32(/* id 69, wireType 0 =*/552).int32(message.contactAccountEncryptionAttestationType);
+            if (message.unreadReplyToMyMessageCount != null && $Object.hasOwnProperty.call(message, "unreadReplyToMyMessageCount"))
+                writer.uint32(/* id 70, wireType 0 =*/560).uint32(message.unreadReplyToMyMessageCount);
+            if (message.draft != null && $Object.hasOwnProperty.call(message, "draft"))
+                $root.proto.ConversationDraft.encode(message.draft, writer.uint32(/* id 71, wireType 2 =*/570).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -63211,6 +63344,18 @@ export const proto = $root.proto = (() => {
                         }
                         continue;
                     }
+                case 70: {
+                        if (wireType !== 0)
+                            break;
+                        message.unreadReplyToMyMessageCount = reader.uint32();
+                        continue;
+                    }
+                case 71: {
+                        if (wireType !== 2)
+                            break;
+                        message.draft = $root.proto.ConversationDraft.decode(reader, reader.uint32(), $undefined, _depth + 1, message.draft);
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -63527,6 +63672,14 @@ export const proto = $root.proto = (() => {
                 case 2:
                     break;
                 }
+            if (message.unreadReplyToMyMessageCount != null && $Object.hasOwnProperty.call(message, "unreadReplyToMyMessageCount"))
+                if (!$util.isInteger(message.unreadReplyToMyMessageCount))
+                    return "unreadReplyToMyMessageCount: integer expected";
+            if (message.draft != null && $Object.hasOwnProperty.call(message, "draft")) {
+                let error = $root.proto.ConversationDraft.verify(message.draft, _depth + 1);
+                if (error)
+                    return "draft." + error;
+            }
             return null;
         };
 
@@ -63881,6 +64034,13 @@ export const proto = $root.proto = (() => {
                 break;
             default:
             }
+            if (object.unreadReplyToMyMessageCount != null)
+                message.unreadReplyToMyMessageCount = object.unreadReplyToMyMessageCount >>> 0;
+            if (object.draft != null) {
+                if (!$util.isObject(object.draft))
+                    throw $TypeError(".proto.Conversation.draft: object expected");
+                message.draft = $root.proto.ConversationDraft.fromObject(object.draft, _depth + 1);
+            }
             return message;
         };
 
@@ -64021,6 +64181,8 @@ export const proto = $root.proto = (() => {
                 object.isWorkGroup = false;
                 object.nonE2EeType = 0;
                 object.contactAccountEncryptionAttestationType = options.enums === $String ? "E2EE" : 0;
+                object.unreadReplyToMyMessageCount = 0;
+                object.draft = null;
             }
             if (message.id != null && $Object.hasOwnProperty.call(message, "id"))
                 object.id = message.id;
@@ -64214,6 +64376,10 @@ export const proto = $root.proto = (() => {
                 object.nonE2EeType = message.nonE2EeType;
             if (message.contactAccountEncryptionAttestationType != null && $Object.hasOwnProperty.call(message, "contactAccountEncryptionAttestationType"))
                 object.contactAccountEncryptionAttestationType = options.enums === $String ? $root.proto.NonE2EEAttestation.AccountType[message.contactAccountEncryptionAttestationType] === $undefined ? message.contactAccountEncryptionAttestationType : $root.proto.NonE2EEAttestation.AccountType[message.contactAccountEncryptionAttestationType] : message.contactAccountEncryptionAttestationType;
+            if (message.unreadReplyToMyMessageCount != null && $Object.hasOwnProperty.call(message, "unreadReplyToMyMessageCount"))
+                object.unreadReplyToMyMessageCount = message.unreadReplyToMyMessageCount;
+            if (message.draft != null && $Object.hasOwnProperty.call(message, "draft"))
+                object.draft = $root.proto.ConversationDraft.toObject(message.draft, options, _depth + 1);
             return object;
         };
 
@@ -64281,6 +64447,339 @@ export const proto = $root.proto = (() => {
         return Conversation;
     })();
 
+    proto.ConversationDraft = (function() {
+
+        /**
+         * Properties of a ConversationDraft.
+         * @typedef {Object} proto.ConversationDraft.$Properties
+         * @property {proto.Message.$Properties|null} [content] ConversationDraft content
+         * @property {number|Long|null} [editTimestampMs] ConversationDraft editTimestampMs
+         * @property {number|null} [editorDeviceId] ConversationDraft editorDeviceId
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a ConversationDraft.
+         * @memberof proto
+         * @interface IConversationDraft
+         * @augments proto.ConversationDraft.$Properties
+         * @deprecated Use proto.ConversationDraft.$Properties instead.
+         */
+
+        /**
+         * Shape of a ConversationDraft.
+         * @typedef {{
+         *   content?: proto.Message.$Shape|null;
+         *   editTimestampMs?: number|Long|null;
+         *   editorDeviceId?: number|null;
+         *   $unknowns?: Array.<Uint8Array>;
+         * }} proto.ConversationDraft.$Shape
+         */
+
+        /**
+         * Constructs a new ConversationDraft.
+         * @memberof proto
+         * @classdesc Represents a ConversationDraft.
+         * @constructor
+         * @param {proto.ConversationDraft.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const ConversationDraft = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * ConversationDraft content.
+         * @member {proto.Message.$Properties|null|undefined} content
+         * @memberof proto.ConversationDraft
+         * @instance
+         */
+        ConversationDraft.prototype.content = null;
+
+        /**
+         * ConversationDraft editTimestampMs.
+         * @member {number|Long} editTimestampMs
+         * @memberof proto.ConversationDraft
+         * @instance
+         */
+        ConversationDraft.prototype.editTimestampMs = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * ConversationDraft editorDeviceId.
+         * @member {number} editorDeviceId
+         * @memberof proto.ConversationDraft
+         * @instance
+         */
+        ConversationDraft.prototype.editorDeviceId = 0;
+
+        /**
+         * Creates a new ConversationDraft instance using the specified properties.
+         * @function create
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {proto.ConversationDraft.$Properties=} [properties] Properties to set
+         * @returns {proto.ConversationDraft} ConversationDraft instance
+         * @type {{
+         *   (properties: proto.ConversationDraft.$Shape): proto.ConversationDraft & proto.ConversationDraft.$Shape;
+         *   (properties?: proto.ConversationDraft.$Properties): proto.ConversationDraft;
+         * }}
+         */
+        ConversationDraft.create = function(properties) {
+            return new ConversationDraft(properties);
+        };
+
+        /**
+         * Encodes the specified ConversationDraft message. Does not implicitly {@link proto.ConversationDraft.verify|verify} messages.
+         * @function encode
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {proto.ConversationDraft.$Properties} message ConversationDraft message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ConversationDraft.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.content != null && $Object.hasOwnProperty.call(message, "content"))
+                $root.proto.Message.encode(message.content, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.editTimestampMs != null && $Object.hasOwnProperty.call(message, "editTimestampMs"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.editTimestampMs);
+            if (message.editorDeviceId != null && $Object.hasOwnProperty.call(message, "editorDeviceId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.editorDeviceId);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ConversationDraft message, length delimited. Does not implicitly {@link proto.ConversationDraft.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {proto.ConversationDraft.$Properties} message ConversationDraft message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ConversationDraft.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a ConversationDraft message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.ConversationDraft & proto.ConversationDraft.$Shape} ConversationDraft
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ConversationDraft.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.ConversationDraft();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.content = $root.proto.Message.decode(reader, reader.uint32(), $undefined, _depth + 1, message.content);
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.editTimestampMs = reader.int64();
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.editorDeviceId = reader.uint32();
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a ConversationDraft message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.ConversationDraft & proto.ConversationDraft.$Shape} ConversationDraft
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ConversationDraft.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a ConversationDraft message.
+         * @function verify
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ConversationDraft.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            if (message.content != null && $Object.hasOwnProperty.call(message, "content")) {
+                let error = $root.proto.Message.verify(message.content, _depth + 1);
+                if (error)
+                    return "content." + error;
+            }
+            if (message.editTimestampMs != null && $Object.hasOwnProperty.call(message, "editTimestampMs"))
+                if (!$util.isInteger(message.editTimestampMs) && !(message.editTimestampMs && $util.isInteger(message.editTimestampMs.low) && $util.isInteger(message.editTimestampMs.high)))
+                    return "editTimestampMs: integer|Long expected";
+            if (message.editorDeviceId != null && $Object.hasOwnProperty.call(message, "editorDeviceId"))
+                if (!$util.isInteger(message.editorDeviceId))
+                    return "editorDeviceId: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a ConversationDraft message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.ConversationDraft} ConversationDraft
+         */
+        ConversationDraft.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.ConversationDraft)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.ConversationDraft: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.ConversationDraft();
+            if (object.content != null) {
+                if (!$util.isObject(object.content))
+                    throw $TypeError(".proto.ConversationDraft.content: object expected");
+                message.content = $root.proto.Message.fromObject(object.content, _depth + 1);
+            }
+            if (object.editTimestampMs != null)
+                if ($util.Long)
+                    message.editTimestampMs = $util.Long.fromValue(object.editTimestampMs, false);
+                else if (typeof object.editTimestampMs === "string")
+                    message.editTimestampMs = $parseInt(object.editTimestampMs, 10);
+                else if (typeof object.editTimestampMs === "number")
+                    message.editTimestampMs = object.editTimestampMs;
+                else if (typeof object.editTimestampMs === "object")
+                    message.editTimestampMs = new $util.LongBits(object.editTimestampMs.low >>> 0, object.editTimestampMs.high >>> 0).toNumber();
+            if (object.editorDeviceId != null)
+                message.editorDeviceId = object.editorDeviceId >>> 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a ConversationDraft message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {proto.ConversationDraft} message ConversationDraft
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ConversationDraft.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.content = null;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.editTimestampMs = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                } else
+                    object.editTimestampMs = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
+                object.editorDeviceId = 0;
+            }
+            if (message.content != null && $Object.hasOwnProperty.call(message, "content"))
+                object.content = $root.proto.Message.toObject(message.content, options, _depth + 1);
+            if (message.editTimestampMs != null && $Object.hasOwnProperty.call(message, "editTimestampMs"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.editTimestampMs = typeof message.editTimestampMs === "number" ? $BigInt(message.editTimestampMs) : $util.Long.fromBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof message.editTimestampMs === "number")
+                    object.editTimestampMs = options.longs === $String ? $String(message.editTimestampMs) : message.editTimestampMs;
+                else
+                    object.editTimestampMs = options.longs === $String ? $util.Long.prototype.toString.call(message.editTimestampMs) : options.longs === $Number ? new $util.LongBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0).toNumber() : message.editTimestampMs;
+            if (message.editorDeviceId != null && $Object.hasOwnProperty.call(message, "editorDeviceId"))
+                object.editorDeviceId = message.editorDeviceId;
+            return object;
+        };
+
+        /**
+         * Converts this ConversationDraft to JSON.
+         * @function toJSON
+         * @memberof proto.ConversationDraft
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ConversationDraft.prototype.toJSON = function() {
+            return ConversationDraft.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for ConversationDraft
+         * @function getTypeUrl
+         * @memberof proto.ConversationDraft
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        ConversationDraft.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.ConversationDraft";
+        };
+
+        return ConversationDraft;
+    })();
+
     proto.DeviceCapabilities = (function() {
 
         /**
@@ -64300,6 +64799,9 @@ export const proto = $root.proto = (() => {
          * @property {proto.DeviceCapabilities.HostWriteMutationSupport.$Properties|null} [hostWriteMutationSupport] DeviceCapabilities hostWriteMutationSupport
          * @property {proto.DeviceCapabilities.BizAiWebOnboarding.$Properties|null} [bizAiWebOnboarding] DeviceCapabilities bizAiWebOnboarding
          * @property {proto.DeviceCapabilities.PhoneNumberSharing.$Properties|null} [phoneNumberSharing] DeviceCapabilities phoneNumberSharing
+         * @property {proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties|null} [recentConversationsOnDemand] DeviceCapabilities recentConversationsOnDemand
+         * @property {proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties|null} [aiMuseJarvisGzip] DeviceCapabilities aiMuseJarvisGzip
+         * @property {proto.DeviceCapabilities.DraftSync.$Properties|null} [draftSync] DeviceCapabilities draftSync
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -64444,6 +64946,30 @@ export const proto = $root.proto = (() => {
         DeviceCapabilities.prototype.phoneNumberSharing = null;
 
         /**
+         * DeviceCapabilities recentConversationsOnDemand.
+         * @member {proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties|null|undefined} recentConversationsOnDemand
+         * @memberof proto.DeviceCapabilities
+         * @instance
+         */
+        DeviceCapabilities.prototype.recentConversationsOnDemand = null;
+
+        /**
+         * DeviceCapabilities aiMuseJarvisGzip.
+         * @member {proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties|null|undefined} aiMuseJarvisGzip
+         * @memberof proto.DeviceCapabilities
+         * @instance
+         */
+        DeviceCapabilities.prototype.aiMuseJarvisGzip = null;
+
+        /**
+         * DeviceCapabilities draftSync.
+         * @member {proto.DeviceCapabilities.DraftSync.$Properties|null|undefined} draftSync
+         * @memberof proto.DeviceCapabilities
+         * @instance
+         */
+        DeviceCapabilities.prototype.draftSync = null;
+
+        /**
          * Creates a new DeviceCapabilities instance using the specified properties.
          * @function create
          * @memberof proto.DeviceCapabilities
@@ -64503,6 +65029,12 @@ export const proto = $root.proto = (() => {
                 $root.proto.DeviceCapabilities.BizAiWebOnboarding.encode(message.bizAiWebOnboarding, writer.uint32(/* id 13, wireType 2 =*/106).fork(), _depth + 1).ldelim();
             if (message.phoneNumberSharing != null && $Object.hasOwnProperty.call(message, "phoneNumberSharing"))
                 $root.proto.DeviceCapabilities.PhoneNumberSharing.encode(message.phoneNumberSharing, writer.uint32(/* id 14, wireType 2 =*/114).fork(), _depth + 1).ldelim();
+            if (message.recentConversationsOnDemand != null && $Object.hasOwnProperty.call(message, "recentConversationsOnDemand"))
+                $root.proto.DeviceCapabilities.RecentConversationsOnDemand.encode(message.recentConversationsOnDemand, writer.uint32(/* id 15, wireType 2 =*/122).fork(), _depth + 1).ldelim();
+            if (message.aiMuseJarvisGzip != null && $Object.hasOwnProperty.call(message, "aiMuseJarvisGzip"))
+                $root.proto.DeviceCapabilities.AiMuseJarvisGzip.encode(message.aiMuseJarvisGzip, writer.uint32(/* id 16, wireType 2 =*/130).fork(), _depth + 1).ldelim();
+            if (message.draftSync != null && $Object.hasOwnProperty.call(message, "draftSync"))
+                $root.proto.DeviceCapabilities.DraftSync.encode(message.draftSync, writer.uint32(/* id 17, wireType 2 =*/138).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -64646,6 +65178,24 @@ export const proto = $root.proto = (() => {
                         message.phoneNumberSharing = $root.proto.DeviceCapabilities.PhoneNumberSharing.decode(reader, reader.uint32(), $undefined, _depth + 1, message.phoneNumberSharing);
                         continue;
                     }
+                case 15: {
+                        if (wireType !== 2)
+                            break;
+                        message.recentConversationsOnDemand = $root.proto.DeviceCapabilities.RecentConversationsOnDemand.decode(reader, reader.uint32(), $undefined, _depth + 1, message.recentConversationsOnDemand);
+                        continue;
+                    }
+                case 16: {
+                        if (wireType !== 2)
+                            break;
+                        message.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.decode(reader, reader.uint32(), $undefined, _depth + 1, message.aiMuseJarvisGzip);
+                        continue;
+                    }
+                case 17: {
+                        if (wireType !== 2)
+                            break;
+                        message.draftSync = $root.proto.DeviceCapabilities.DraftSync.decode(reader, reader.uint32(), $undefined, _depth + 1, message.draftSync);
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -64767,6 +65317,21 @@ export const proto = $root.proto = (() => {
                 if (error)
                     return "phoneNumberSharing." + error;
             }
+            if (message.recentConversationsOnDemand != null && $Object.hasOwnProperty.call(message, "recentConversationsOnDemand")) {
+                let error = $root.proto.DeviceCapabilities.RecentConversationsOnDemand.verify(message.recentConversationsOnDemand, _depth + 1);
+                if (error)
+                    return "recentConversationsOnDemand." + error;
+            }
+            if (message.aiMuseJarvisGzip != null && $Object.hasOwnProperty.call(message, "aiMuseJarvisGzip")) {
+                let error = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.verify(message.aiMuseJarvisGzip, _depth + 1);
+                if (error)
+                    return "aiMuseJarvisGzip." + error;
+            }
+            if (message.draftSync != null && $Object.hasOwnProperty.call(message, "draftSync")) {
+                let error = $root.proto.DeviceCapabilities.DraftSync.verify(message.draftSync, _depth + 1);
+                if (error)
+                    return "draftSync." + error;
+            }
             return null;
         };
 
@@ -64878,6 +65443,21 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.DeviceCapabilities.phoneNumberSharing: object expected");
                 message.phoneNumberSharing = $root.proto.DeviceCapabilities.PhoneNumberSharing.fromObject(object.phoneNumberSharing, _depth + 1);
             }
+            if (object.recentConversationsOnDemand != null) {
+                if (!$util.isObject(object.recentConversationsOnDemand))
+                    throw $TypeError(".proto.DeviceCapabilities.recentConversationsOnDemand: object expected");
+                message.recentConversationsOnDemand = $root.proto.DeviceCapabilities.RecentConversationsOnDemand.fromObject(object.recentConversationsOnDemand, _depth + 1);
+            }
+            if (object.aiMuseJarvisGzip != null) {
+                if (!$util.isObject(object.aiMuseJarvisGzip))
+                    throw $TypeError(".proto.DeviceCapabilities.aiMuseJarvisGzip: object expected");
+                message.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.fromObject(object.aiMuseJarvisGzip, _depth + 1);
+            }
+            if (object.draftSync != null) {
+                if (!$util.isObject(object.draftSync))
+                    throw $TypeError(".proto.DeviceCapabilities.draftSync: object expected");
+                message.draftSync = $root.proto.DeviceCapabilities.DraftSync.fromObject(object.draftSync, _depth + 1);
+            }
             return message;
         };
 
@@ -64913,6 +65493,9 @@ export const proto = $root.proto = (() => {
                 object.hostWriteMutationSupport = null;
                 object.bizAiWebOnboarding = null;
                 object.phoneNumberSharing = null;
+                object.recentConversationsOnDemand = null;
+                object.aiMuseJarvisGzip = null;
+                object.draftSync = null;
             }
             if (message.chatLockSupportLevel != null && $Object.hasOwnProperty.call(message, "chatLockSupportLevel"))
                 object.chatLockSupportLevel = options.enums === $String ? $root.proto.DeviceCapabilities.ChatLockSupportLevel[message.chatLockSupportLevel] === $undefined ? message.chatLockSupportLevel : $root.proto.DeviceCapabilities.ChatLockSupportLevel[message.chatLockSupportLevel] : message.chatLockSupportLevel;
@@ -64942,6 +65525,12 @@ export const proto = $root.proto = (() => {
                 object.bizAiWebOnboarding = $root.proto.DeviceCapabilities.BizAiWebOnboarding.toObject(message.bizAiWebOnboarding, options, _depth + 1);
             if (message.phoneNumberSharing != null && $Object.hasOwnProperty.call(message, "phoneNumberSharing"))
                 object.phoneNumberSharing = $root.proto.DeviceCapabilities.PhoneNumberSharing.toObject(message.phoneNumberSharing, options, _depth + 1);
+            if (message.recentConversationsOnDemand != null && $Object.hasOwnProperty.call(message, "recentConversationsOnDemand"))
+                object.recentConversationsOnDemand = $root.proto.DeviceCapabilities.RecentConversationsOnDemand.toObject(message.recentConversationsOnDemand, options, _depth + 1);
+            if (message.aiMuseJarvisGzip != null && $Object.hasOwnProperty.call(message, "aiMuseJarvisGzip"))
+                object.aiMuseJarvisGzip = $root.proto.DeviceCapabilities.AiMuseJarvisGzip.toObject(message.aiMuseJarvisGzip, options, _depth + 1);
+            if (message.draftSync != null && $Object.hasOwnProperty.call(message, "draftSync"))
+                object.draftSync = $root.proto.DeviceCapabilities.DraftSync.toObject(message.draftSync, options, _depth + 1);
             return object;
         };
 
@@ -65266,6 +65855,262 @@ export const proto = $root.proto = (() => {
             };
 
             return AiFbidMigration;
+        })();
+
+        DeviceCapabilities.AiMuseJarvisGzip = (function() {
+
+            /**
+             * Properties of an AiMuseJarvisGzip.
+             * @typedef {Object} proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties
+             * @property {number|null} [supportVersion] AiMuseJarvisGzip supportVersion
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of an AiMuseJarvisGzip.
+             * @memberof proto.DeviceCapabilities
+             * @interface IAiMuseJarvisGzip
+             * @augments proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties
+             * @deprecated Use proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties instead.
+             */
+
+            /**
+             * Shape of an AiMuseJarvisGzip.
+             * @typedef {proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties} proto.DeviceCapabilities.AiMuseJarvisGzip.$Shape
+             */
+
+            /**
+             * Constructs a new AiMuseJarvisGzip.
+             * @memberof proto.DeviceCapabilities
+             * @classdesc Represents an AiMuseJarvisGzip.
+             * @constructor
+             * @param {proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const AiMuseJarvisGzip = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * AiMuseJarvisGzip supportVersion.
+             * @member {number} supportVersion
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @instance
+             */
+            AiMuseJarvisGzip.prototype.supportVersion = 0;
+
+            /**
+             * Creates a new AiMuseJarvisGzip instance using the specified properties.
+             * @function create
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties=} [properties] Properties to set
+             * @returns {proto.DeviceCapabilities.AiMuseJarvisGzip} AiMuseJarvisGzip instance
+             * @type {{
+             *   (properties: proto.DeviceCapabilities.AiMuseJarvisGzip.$Shape): proto.DeviceCapabilities.AiMuseJarvisGzip & proto.DeviceCapabilities.AiMuseJarvisGzip.$Shape;
+             *   (properties?: proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties): proto.DeviceCapabilities.AiMuseJarvisGzip;
+             * }}
+             */
+            AiMuseJarvisGzip.create = function(properties) {
+                return new AiMuseJarvisGzip(properties);
+            };
+
+            /**
+             * Encodes the specified AiMuseJarvisGzip message. Does not implicitly {@link proto.DeviceCapabilities.AiMuseJarvisGzip.verify|verify} messages.
+             * @function encode
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties} message AiMuseJarvisGzip message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            AiMuseJarvisGzip.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.supportVersion != null && $Object.hasOwnProperty.call(message, "supportVersion"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.supportVersion);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified AiMuseJarvisGzip message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.AiMuseJarvisGzip.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {proto.DeviceCapabilities.AiMuseJarvisGzip.$Properties} message AiMuseJarvisGzip message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            AiMuseJarvisGzip.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes an AiMuseJarvisGzip message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.DeviceCapabilities.AiMuseJarvisGzip & proto.DeviceCapabilities.AiMuseJarvisGzip.$Shape} AiMuseJarvisGzip
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            AiMuseJarvisGzip.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.DeviceCapabilities.AiMuseJarvisGzip();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            message.supportVersion = reader.uint32();
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes an AiMuseJarvisGzip message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.DeviceCapabilities.AiMuseJarvisGzip & proto.DeviceCapabilities.AiMuseJarvisGzip.$Shape} AiMuseJarvisGzip
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            AiMuseJarvisGzip.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies an AiMuseJarvisGzip message.
+             * @function verify
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            AiMuseJarvisGzip.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.supportVersion != null && $Object.hasOwnProperty.call(message, "supportVersion"))
+                    if (!$util.isInteger(message.supportVersion))
+                        return "supportVersion: integer expected";
+                return null;
+            };
+
+            /**
+             * Creates an AiMuseJarvisGzip message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.DeviceCapabilities.AiMuseJarvisGzip} AiMuseJarvisGzip
+             */
+            AiMuseJarvisGzip.fromObject = function (object, _depth) {
+                if (object instanceof $root.proto.DeviceCapabilities.AiMuseJarvisGzip)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".proto.DeviceCapabilities.AiMuseJarvisGzip: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.proto.DeviceCapabilities.AiMuseJarvisGzip();
+                if (object.supportVersion != null)
+                    message.supportVersion = object.supportVersion >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from an AiMuseJarvisGzip message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {proto.DeviceCapabilities.AiMuseJarvisGzip} message AiMuseJarvisGzip
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            AiMuseJarvisGzip.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.supportVersion = 0;
+                if (message.supportVersion != null && $Object.hasOwnProperty.call(message, "supportVersion"))
+                    object.supportVersion = message.supportVersion;
+                return object;
+            };
+
+            /**
+             * Converts this AiMuseJarvisGzip to JSON.
+             * @function toJSON
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            AiMuseJarvisGzip.prototype.toJSON = function() {
+                return AiMuseJarvisGzip.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for AiMuseJarvisGzip
+             * @function getTypeUrl
+             * @memberof proto.DeviceCapabilities.AiMuseJarvisGzip
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            AiMuseJarvisGzip.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.DeviceCapabilities.AiMuseJarvisGzip";
+            };
+
+            return AiMuseJarvisGzip;
         })();
 
         DeviceCapabilities.AiThread = (function() {
@@ -66731,6 +67576,262 @@ export const proto = $root.proto = (() => {
             return ContactRefresh;
         })();
 
+        DeviceCapabilities.DraftSync = (function() {
+
+            /**
+             * Properties of a DraftSync.
+             * @typedef {Object} proto.DeviceCapabilities.DraftSync.$Properties
+             * @property {number|null} [version] DraftSync version
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a DraftSync.
+             * @memberof proto.DeviceCapabilities
+             * @interface IDraftSync
+             * @augments proto.DeviceCapabilities.DraftSync.$Properties
+             * @deprecated Use proto.DeviceCapabilities.DraftSync.$Properties instead.
+             */
+
+            /**
+             * Shape of a DraftSync.
+             * @typedef {proto.DeviceCapabilities.DraftSync.$Properties} proto.DeviceCapabilities.DraftSync.$Shape
+             */
+
+            /**
+             * Constructs a new DraftSync.
+             * @memberof proto.DeviceCapabilities
+             * @classdesc Represents a DraftSync.
+             * @constructor
+             * @param {proto.DeviceCapabilities.DraftSync.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const DraftSync = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * DraftSync version.
+             * @member {number} version
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @instance
+             */
+            DraftSync.prototype.version = 0;
+
+            /**
+             * Creates a new DraftSync instance using the specified properties.
+             * @function create
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {proto.DeviceCapabilities.DraftSync.$Properties=} [properties] Properties to set
+             * @returns {proto.DeviceCapabilities.DraftSync} DraftSync instance
+             * @type {{
+             *   (properties: proto.DeviceCapabilities.DraftSync.$Shape): proto.DeviceCapabilities.DraftSync & proto.DeviceCapabilities.DraftSync.$Shape;
+             *   (properties?: proto.DeviceCapabilities.DraftSync.$Properties): proto.DeviceCapabilities.DraftSync;
+             * }}
+             */
+            DraftSync.create = function(properties) {
+                return new DraftSync(properties);
+            };
+
+            /**
+             * Encodes the specified DraftSync message. Does not implicitly {@link proto.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @function encode
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {proto.DeviceCapabilities.DraftSync.$Properties} message DraftSync message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            DraftSync.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.version != null && $Object.hasOwnProperty.call(message, "version"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.version);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified DraftSync message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {proto.DeviceCapabilities.DraftSync.$Properties} message DraftSync message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            DraftSync.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.DeviceCapabilities.DraftSync & proto.DeviceCapabilities.DraftSync.$Shape} DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            DraftSync.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.DeviceCapabilities.DraftSync();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            message.version = reader.uint32();
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.DeviceCapabilities.DraftSync & proto.DeviceCapabilities.DraftSync.$Shape} DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            DraftSync.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a DraftSync message.
+             * @function verify
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            DraftSync.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.version != null && $Object.hasOwnProperty.call(message, "version"))
+                    if (!$util.isInteger(message.version))
+                        return "version: integer expected";
+                return null;
+            };
+
+            /**
+             * Creates a DraftSync message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.DeviceCapabilities.DraftSync} DraftSync
+             */
+            DraftSync.fromObject = function (object, _depth) {
+                if (object instanceof $root.proto.DeviceCapabilities.DraftSync)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".proto.DeviceCapabilities.DraftSync: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.proto.DeviceCapabilities.DraftSync();
+                if (object.version != null)
+                    message.version = object.version >>> 0;
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a DraftSync message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {proto.DeviceCapabilities.DraftSync} message DraftSync
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            DraftSync.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.version = 0;
+                if (message.version != null && $Object.hasOwnProperty.call(message, "version"))
+                    object.version = message.version;
+                return object;
+            };
+
+            /**
+             * Converts this DraftSync to JSON.
+             * @function toJSON
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            DraftSync.prototype.toJSON = function() {
+                return DraftSync.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for DraftSync
+             * @function getTypeUrl
+             * @memberof proto.DeviceCapabilities.DraftSync
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            DraftSync.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.DeviceCapabilities.DraftSync";
+            };
+
+            return DraftSync;
+        })();
+
         DeviceCapabilities.HostWriteMutationSupport = (function() {
 
             /**
@@ -67868,6 +68969,262 @@ export const proto = $root.proto = (() => {
             };
 
             return PhoneNumberSharing;
+        })();
+
+        DeviceCapabilities.RecentConversationsOnDemand = (function() {
+
+            /**
+             * Properties of a RecentConversationsOnDemand.
+             * @typedef {Object} proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties
+             * @property {boolean|null} [supported] RecentConversationsOnDemand supported
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a RecentConversationsOnDemand.
+             * @memberof proto.DeviceCapabilities
+             * @interface IRecentConversationsOnDemand
+             * @augments proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties
+             * @deprecated Use proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties instead.
+             */
+
+            /**
+             * Shape of a RecentConversationsOnDemand.
+             * @typedef {proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties} proto.DeviceCapabilities.RecentConversationsOnDemand.$Shape
+             */
+
+            /**
+             * Constructs a new RecentConversationsOnDemand.
+             * @memberof proto.DeviceCapabilities
+             * @classdesc Represents a RecentConversationsOnDemand.
+             * @constructor
+             * @param {proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const RecentConversationsOnDemand = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * RecentConversationsOnDemand supported.
+             * @member {boolean} supported
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @instance
+             */
+            RecentConversationsOnDemand.prototype.supported = false;
+
+            /**
+             * Creates a new RecentConversationsOnDemand instance using the specified properties.
+             * @function create
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties=} [properties] Properties to set
+             * @returns {proto.DeviceCapabilities.RecentConversationsOnDemand} RecentConversationsOnDemand instance
+             * @type {{
+             *   (properties: proto.DeviceCapabilities.RecentConversationsOnDemand.$Shape): proto.DeviceCapabilities.RecentConversationsOnDemand & proto.DeviceCapabilities.RecentConversationsOnDemand.$Shape;
+             *   (properties?: proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties): proto.DeviceCapabilities.RecentConversationsOnDemand;
+             * }}
+             */
+            RecentConversationsOnDemand.create = function(properties) {
+                return new RecentConversationsOnDemand(properties);
+            };
+
+            /**
+             * Encodes the specified RecentConversationsOnDemand message. Does not implicitly {@link proto.DeviceCapabilities.RecentConversationsOnDemand.verify|verify} messages.
+             * @function encode
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties} message RecentConversationsOnDemand message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            RecentConversationsOnDemand.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.supported != null && $Object.hasOwnProperty.call(message, "supported"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).bool(message.supported);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified RecentConversationsOnDemand message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.RecentConversationsOnDemand.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {proto.DeviceCapabilities.RecentConversationsOnDemand.$Properties} message RecentConversationsOnDemand message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            RecentConversationsOnDemand.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a RecentConversationsOnDemand message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.DeviceCapabilities.RecentConversationsOnDemand & proto.DeviceCapabilities.RecentConversationsOnDemand.$Shape} RecentConversationsOnDemand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            RecentConversationsOnDemand.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.DeviceCapabilities.RecentConversationsOnDemand();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            message.supported = reader.bool();
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a RecentConversationsOnDemand message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.DeviceCapabilities.RecentConversationsOnDemand & proto.DeviceCapabilities.RecentConversationsOnDemand.$Shape} RecentConversationsOnDemand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            RecentConversationsOnDemand.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a RecentConversationsOnDemand message.
+             * @function verify
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            RecentConversationsOnDemand.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.supported != null && $Object.hasOwnProperty.call(message, "supported"))
+                    if (typeof message.supported !== "boolean")
+                        return "supported: boolean expected";
+                return null;
+            };
+
+            /**
+             * Creates a RecentConversationsOnDemand message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.DeviceCapabilities.RecentConversationsOnDemand} RecentConversationsOnDemand
+             */
+            RecentConversationsOnDemand.fromObject = function (object, _depth) {
+                if (object instanceof $root.proto.DeviceCapabilities.RecentConversationsOnDemand)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".proto.DeviceCapabilities.RecentConversationsOnDemand: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.proto.DeviceCapabilities.RecentConversationsOnDemand();
+                if (object.supported != null)
+                    message.supported = $Boolean(object.supported);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a RecentConversationsOnDemand message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {proto.DeviceCapabilities.RecentConversationsOnDemand} message RecentConversationsOnDemand
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            RecentConversationsOnDemand.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.supported = false;
+                if (message.supported != null && $Object.hasOwnProperty.call(message, "supported"))
+                    object.supported = message.supported;
+                return object;
+            };
+
+            /**
+             * Converts this RecentConversationsOnDemand to JSON.
+             * @function toJSON
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            RecentConversationsOnDemand.prototype.toJSON = function() {
+                return RecentConversationsOnDemand.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for RecentConversationsOnDemand
+             * @function getTypeUrl
+             * @memberof proto.DeviceCapabilities.RecentConversationsOnDemand
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            RecentConversationsOnDemand.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.DeviceCapabilities.RecentConversationsOnDemand";
+            };
+
+            return RecentConversationsOnDemand;
         })();
 
         DeviceCapabilities.ReverseHistorySync = (function() {
@@ -70262,6 +71619,7 @@ export const proto = $root.proto = (() => {
              * @property {boolean|null} [supportNewsletter] HistorySyncConfig supportNewsletter
              * @property {boolean|null} [supportUniversalReachChat] HistorySyncConfig supportUniversalReachChat
              * @property {boolean|null} [supportOmittedConversationMetadata] HistorySyncConfig supportOmittedConversationMetadata
+             * @property {boolean|null} [supportDraftSync] HistorySyncConfig supportDraftSync
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -70511,6 +71869,14 @@ export const proto = $root.proto = (() => {
             HistorySyncConfig.prototype.supportOmittedConversationMetadata = false;
 
             /**
+             * HistorySyncConfig supportDraftSync.
+             * @member {boolean} supportDraftSync
+             * @memberof proto.DeviceProps.HistorySyncConfig
+             * @instance
+             */
+            HistorySyncConfig.prototype.supportDraftSync = false;
+
+            /**
              * Creates a new HistorySyncConfig instance using the specified properties.
              * @function create
              * @memberof proto.DeviceProps.HistorySyncConfig
@@ -70597,6 +71963,8 @@ export const proto = $root.proto = (() => {
                     writer.uint32(/* id 26, wireType 0 =*/208).bool(message.supportUniversalReachChat);
                 if (message.supportOmittedConversationMetadata != null && $Object.hasOwnProperty.call(message, "supportOmittedConversationMetadata"))
                     writer.uint32(/* id 28, wireType 0 =*/224).bool(message.supportOmittedConversationMetadata);
+                if (message.supportDraftSync != null && $Object.hasOwnProperty.call(message, "supportDraftSync"))
+                    writer.uint32(/* id 29, wireType 0 =*/232).bool(message.supportDraftSync);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -70808,6 +72176,12 @@ export const proto = $root.proto = (() => {
                             message.supportOmittedConversationMetadata = reader.bool();
                             continue;
                         }
+                    case 29: {
+                            if (wireType !== 0)
+                                break;
+                            message.supportDraftSync = reader.bool();
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -70936,6 +72310,9 @@ export const proto = $root.proto = (() => {
                 if (message.supportOmittedConversationMetadata != null && $Object.hasOwnProperty.call(message, "supportOmittedConversationMetadata"))
                     if (typeof message.supportOmittedConversationMetadata !== "boolean")
                         return "supportOmittedConversationMetadata: boolean expected";
+                if (message.supportDraftSync != null && $Object.hasOwnProperty.call(message, "supportDraftSync"))
+                    if (typeof message.supportDraftSync !== "boolean")
+                        return "supportDraftSync: boolean expected";
                 return null;
             };
 
@@ -71016,6 +72393,8 @@ export const proto = $root.proto = (() => {
                     message.supportUniversalReachChat = $Boolean(object.supportUniversalReachChat);
                 if (object.supportOmittedConversationMetadata != null)
                     message.supportOmittedConversationMetadata = $Boolean(object.supportOmittedConversationMetadata);
+                if (object.supportDraftSync != null)
+                    message.supportDraftSync = $Boolean(object.supportDraftSync);
                 return message;
             };
 
@@ -71065,6 +72444,7 @@ export const proto = $root.proto = (() => {
                     object.supportNewsletter = false;
                     object.supportUniversalReachChat = false;
                     object.supportOmittedConversationMetadata = false;
+                    object.supportDraftSync = false;
                 }
                 if (message.fullSyncDaysLimit != null && $Object.hasOwnProperty.call(message, "fullSyncDaysLimit"))
                     object.fullSyncDaysLimit = message.fullSyncDaysLimit;
@@ -71123,6 +72503,8 @@ export const proto = $root.proto = (() => {
                     object.supportUniversalReachChat = message.supportUniversalReachChat;
                 if (message.supportOmittedConversationMetadata != null && $Object.hasOwnProperty.call(message, "supportOmittedConversationMetadata"))
                     object.supportOmittedConversationMetadata = message.supportOmittedConversationMetadata;
+                if (message.supportDraftSync != null && $Object.hasOwnProperty.call(message, "supportDraftSync"))
+                    object.supportDraftSync = message.supportDraftSync;
                 return object;
             };
 
@@ -71669,6 +73051,513 @@ export const proto = $root.proto = (() => {
         })();
 
         return DisappearingMode;
+    })();
+
+    proto.DraftMessageSync = (function() {
+
+        /**
+         * Properties of a DraftMessageSync.
+         * @typedef {Object} proto.DraftMessageSync.$Properties
+         * @property {string|null} [chatJid] DraftMessageSync chatJid
+         * @property {string|null} [altChatJid] DraftMessageSync altChatJid
+         * @property {proto.DraftMessageSync.Action|null} [action] DraftMessageSync action
+         * @property {number|Long|null} [editTimestampMs] DraftMessageSync editTimestampMs
+         * @property {proto.Message.$Properties|null} [draft] DraftMessageSync draft
+         * @property {proto.DraftMessageSync.ClearReason|null} [clearReason] DraftMessageSync clearReason
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a DraftMessageSync.
+         * @memberof proto
+         * @interface IDraftMessageSync
+         * @augments proto.DraftMessageSync.$Properties
+         * @deprecated Use proto.DraftMessageSync.$Properties instead.
+         */
+
+        /**
+         * Shape of a DraftMessageSync.
+         * @typedef {{
+         *   chatJid?: string|null;
+         *   altChatJid?: string|null;
+         *   action?: proto.DraftMessageSync.Action|null;
+         *   editTimestampMs?: number|Long|null;
+         *   draft?: proto.Message.$Shape|null;
+         *   clearReason?: proto.DraftMessageSync.ClearReason|null;
+         *   $unknowns?: Array.<Uint8Array>;
+         * }} proto.DraftMessageSync.$Shape
+         */
+
+        /**
+         * Constructs a new DraftMessageSync.
+         * @memberof proto
+         * @classdesc Represents a DraftMessageSync.
+         * @constructor
+         * @param {proto.DraftMessageSync.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const DraftMessageSync = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * DraftMessageSync chatJid.
+         * @member {string} chatJid
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.chatJid = "";
+
+        /**
+         * DraftMessageSync altChatJid.
+         * @member {string} altChatJid
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.altChatJid = "";
+
+        /**
+         * DraftMessageSync action.
+         * @member {proto.DraftMessageSync.Action} action
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.action = 0;
+
+        /**
+         * DraftMessageSync editTimestampMs.
+         * @member {number|Long} editTimestampMs
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.editTimestampMs = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * DraftMessageSync draft.
+         * @member {proto.Message.$Properties|null|undefined} draft
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.draft = null;
+
+        /**
+         * DraftMessageSync clearReason.
+         * @member {proto.DraftMessageSync.ClearReason} clearReason
+         * @memberof proto.DraftMessageSync
+         * @instance
+         */
+        DraftMessageSync.prototype.clearReason = 0;
+
+        /**
+         * Creates a new DraftMessageSync instance using the specified properties.
+         * @function create
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {proto.DraftMessageSync.$Properties=} [properties] Properties to set
+         * @returns {proto.DraftMessageSync} DraftMessageSync instance
+         * @type {{
+         *   (properties: proto.DraftMessageSync.$Shape): proto.DraftMessageSync & proto.DraftMessageSync.$Shape;
+         *   (properties?: proto.DraftMessageSync.$Properties): proto.DraftMessageSync;
+         * }}
+         */
+        DraftMessageSync.create = function(properties) {
+            return new DraftMessageSync(properties);
+        };
+
+        /**
+         * Encodes the specified DraftMessageSync message. Does not implicitly {@link proto.DraftMessageSync.verify|verify} messages.
+         * @function encode
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {proto.DraftMessageSync.$Properties} message DraftMessageSync message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DraftMessageSync.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.chatJid != null && $Object.hasOwnProperty.call(message, "chatJid"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.chatJid);
+            if (message.altChatJid != null && $Object.hasOwnProperty.call(message, "altChatJid"))
+                writer.uint32(/* id 2, wireType 2 =*/18).string(message.altChatJid);
+            if (message.action != null && $Object.hasOwnProperty.call(message, "action"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.action);
+            if (message.editTimestampMs != null && $Object.hasOwnProperty.call(message, "editTimestampMs"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.editTimestampMs);
+            if (message.draft != null && $Object.hasOwnProperty.call(message, "draft"))
+                $root.proto.Message.encode(message.draft, writer.uint32(/* id 5, wireType 2 =*/42).fork(), _depth + 1).ldelim();
+            if (message.clearReason != null && $Object.hasOwnProperty.call(message, "clearReason"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.clearReason);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified DraftMessageSync message, length delimited. Does not implicitly {@link proto.DraftMessageSync.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {proto.DraftMessageSync.$Properties} message DraftMessageSync message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        DraftMessageSync.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.DraftMessageSync & proto.DraftMessageSync.$Shape} DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DraftMessageSync.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.DraftMessageSync(), value;
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.chatJid = reader.string();
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.altChatJid = reader.string();
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        value = reader.int32();
+                        if ($root.proto.DraftMessageSync.Action[value] !== $undefined)
+                            message.action = value;
+                        else if (!reader.discardUnknown) {
+                            $util.makeProp(message, "$unknowns", false);
+                            (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                        }
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.editTimestampMs = reader.int64();
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 2)
+                            break;
+                        message.draft = $root.proto.Message.decode(reader, reader.uint32(), $undefined, _depth + 1, message.draft);
+                        continue;
+                    }
+                case 6: {
+                        if (wireType !== 0)
+                            break;
+                        value = reader.int32();
+                        if ($root.proto.DraftMessageSync.ClearReason[value] !== $undefined)
+                            message.clearReason = value;
+                        else if (!reader.discardUnknown) {
+                            $util.makeProp(message, "$unknowns", false);
+                            (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                        }
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.DraftMessageSync & proto.DraftMessageSync.$Shape} DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        DraftMessageSync.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a DraftMessageSync message.
+         * @function verify
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        DraftMessageSync.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            if (message.chatJid != null && $Object.hasOwnProperty.call(message, "chatJid"))
+                if (!$util.isString(message.chatJid))
+                    return "chatJid: string expected";
+            if (message.altChatJid != null && $Object.hasOwnProperty.call(message, "altChatJid"))
+                if (!$util.isString(message.altChatJid))
+                    return "altChatJid: string expected";
+            if (message.action != null && $Object.hasOwnProperty.call(message, "action"))
+                switch (message.action) {
+                default:
+                    return "action: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            if (message.editTimestampMs != null && $Object.hasOwnProperty.call(message, "editTimestampMs"))
+                if (!$util.isInteger(message.editTimestampMs) && !(message.editTimestampMs && $util.isInteger(message.editTimestampMs.low) && $util.isInteger(message.editTimestampMs.high)))
+                    return "editTimestampMs: integer|Long expected";
+            if (message.draft != null && $Object.hasOwnProperty.call(message, "draft")) {
+                let error = $root.proto.Message.verify(message.draft, _depth + 1);
+                if (error)
+                    return "draft." + error;
+            }
+            if (message.clearReason != null && $Object.hasOwnProperty.call(message, "clearReason"))
+                switch (message.clearReason) {
+                default:
+                    return "clearReason: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a DraftMessageSync message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.DraftMessageSync} DraftMessageSync
+         */
+        DraftMessageSync.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.DraftMessageSync)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.DraftMessageSync: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.DraftMessageSync();
+            if (object.chatJid != null)
+                message.chatJid = $String(object.chatJid);
+            if (object.altChatJid != null)
+                message.altChatJid = $String(object.altChatJid);
+            switch (object.action) {
+            case "ACTION_UNKNOWN":
+            case 0:
+                message.action = 0;
+                break;
+            case "SET":
+            case 1:
+                message.action = 1;
+                break;
+            case "CLEAR":
+            case 2:
+                message.action = 2;
+                break;
+            default:
+            }
+            if (object.editTimestampMs != null)
+                if ($util.Long)
+                    message.editTimestampMs = $util.Long.fromValue(object.editTimestampMs, false);
+                else if (typeof object.editTimestampMs === "string")
+                    message.editTimestampMs = $parseInt(object.editTimestampMs, 10);
+                else if (typeof object.editTimestampMs === "number")
+                    message.editTimestampMs = object.editTimestampMs;
+                else if (typeof object.editTimestampMs === "object")
+                    message.editTimestampMs = new $util.LongBits(object.editTimestampMs.low >>> 0, object.editTimestampMs.high >>> 0).toNumber();
+            if (object.draft != null) {
+                if (!$util.isObject(object.draft))
+                    throw $TypeError(".proto.DraftMessageSync.draft: object expected");
+                message.draft = $root.proto.Message.fromObject(object.draft, _depth + 1);
+            }
+            switch (object.clearReason) {
+            case "CLEAR_REASON_UNKNOWN":
+            case 0:
+                message.clearReason = 0;
+                break;
+            case "USER_CLEARED":
+            case 1:
+                message.clearReason = 1;
+                break;
+            case "SENT":
+            case 2:
+                message.clearReason = 2;
+                break;
+            case "CHAT_LOCKED":
+            case 3:
+                message.clearReason = 3;
+                break;
+            case "REPLACED_BY_NON_TEXT":
+            case 4:
+                message.clearReason = 4;
+                break;
+            default:
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a DraftMessageSync message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {proto.DraftMessageSync} message DraftMessageSync
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        DraftMessageSync.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.chatJid = "";
+                object.altChatJid = "";
+                object.action = options.enums === $String ? "ACTION_UNKNOWN" : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.editTimestampMs = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                } else
+                    object.editTimestampMs = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
+                object.draft = null;
+                object.clearReason = options.enums === $String ? "CLEAR_REASON_UNKNOWN" : 0;
+            }
+            if (message.chatJid != null && $Object.hasOwnProperty.call(message, "chatJid"))
+                object.chatJid = message.chatJid;
+            if (message.altChatJid != null && $Object.hasOwnProperty.call(message, "altChatJid"))
+                object.altChatJid = message.altChatJid;
+            if (message.action != null && $Object.hasOwnProperty.call(message, "action"))
+                object.action = options.enums === $String ? $root.proto.DraftMessageSync.Action[message.action] === $undefined ? message.action : $root.proto.DraftMessageSync.Action[message.action] : message.action;
+            if (message.editTimestampMs != null && $Object.hasOwnProperty.call(message, "editTimestampMs"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.editTimestampMs = typeof message.editTimestampMs === "number" ? $BigInt(message.editTimestampMs) : $util.Long.fromBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof message.editTimestampMs === "number")
+                    object.editTimestampMs = options.longs === $String ? $String(message.editTimestampMs) : message.editTimestampMs;
+                else
+                    object.editTimestampMs = options.longs === $String ? $util.Long.prototype.toString.call(message.editTimestampMs) : options.longs === $Number ? new $util.LongBits(message.editTimestampMs.low >>> 0, message.editTimestampMs.high >>> 0).toNumber() : message.editTimestampMs;
+            if (message.draft != null && $Object.hasOwnProperty.call(message, "draft"))
+                object.draft = $root.proto.Message.toObject(message.draft, options, _depth + 1);
+            if (message.clearReason != null && $Object.hasOwnProperty.call(message, "clearReason"))
+                object.clearReason = options.enums === $String ? $root.proto.DraftMessageSync.ClearReason[message.clearReason] === $undefined ? message.clearReason : $root.proto.DraftMessageSync.ClearReason[message.clearReason] : message.clearReason;
+            return object;
+        };
+
+        /**
+         * Converts this DraftMessageSync to JSON.
+         * @function toJSON
+         * @memberof proto.DraftMessageSync
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        DraftMessageSync.prototype.toJSON = function() {
+            return DraftMessageSync.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for DraftMessageSync
+         * @function getTypeUrl
+         * @memberof proto.DraftMessageSync
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        DraftMessageSync.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.DraftMessageSync";
+        };
+
+        /**
+         * Action enum.
+         * @name proto.DraftMessageSync.Action
+         * @enum {number}
+         * @property {number} ACTION_UNKNOWN=0 ACTION_UNKNOWN value
+         * @property {number} SET=1 SET value
+         * @property {number} CLEAR=2 CLEAR value
+         */
+        DraftMessageSync.Action = (function() {
+            const valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "ACTION_UNKNOWN"] = 0;
+            values[valuesById[1] = "SET"] = 1;
+            values[valuesById[2] = "CLEAR"] = 2;
+            return values;
+        })();
+
+        /**
+         * ClearReason enum.
+         * @name proto.DraftMessageSync.ClearReason
+         * @enum {number}
+         * @property {number} CLEAR_REASON_UNKNOWN=0 CLEAR_REASON_UNKNOWN value
+         * @property {number} USER_CLEARED=1 USER_CLEARED value
+         * @property {number} SENT=2 SENT value
+         * @property {number} CHAT_LOCKED=3 CHAT_LOCKED value
+         * @property {number} REPLACED_BY_NON_TEXT=4 REPLACED_BY_NON_TEXT value
+         */
+        DraftMessageSync.ClearReason = (function() {
+            const valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "CLEAR_REASON_UNKNOWN"] = 0;
+            values[valuesById[1] = "USER_CLEARED"] = 1;
+            values[valuesById[2] = "SENT"] = 2;
+            values[valuesById[3] = "CHAT_LOCKED"] = 3;
+            values[valuesById[4] = "REPLACED_BY_NON_TEXT"] = 4;
+            return values;
+        })();
+
+        return DraftMessageSync;
     })();
 
     proto.EmbeddedContent = (function() {
@@ -73814,6 +75703,10 @@ export const proto = $root.proto = (() => {
          * Properties of an EventInviteAdditionalMetadata.
          * @typedef {Object} proto.EventInviteAdditionalMetadata.$Properties
          * @property {boolean|null} [isUpdated] EventInviteAdditionalMetadata isUpdated
+         * @property {proto.EventInviteAdditionalMetadata.AccessStatus|null} [selfAccessStatus] EventInviteAdditionalMetadata selfAccessStatus
+         * @property {proto.EventInviteAdditionalMetadata.RsvpStatus|null} [selfRsvpStatus] EventInviteAdditionalMetadata selfRsvpStatus
+         * @property {number|null} [selfAdditionalGuestCount] EventInviteAdditionalMetadata selfAdditionalGuestCount
+         * @property {number|Long|null} [selfInviteeLastUpdatedTsUsec] EventInviteAdditionalMetadata selfInviteeLastUpdatedTsUsec
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -73854,6 +75747,38 @@ export const proto = $root.proto = (() => {
         EventInviteAdditionalMetadata.prototype.isUpdated = false;
 
         /**
+         * EventInviteAdditionalMetadata selfAccessStatus.
+         * @member {proto.EventInviteAdditionalMetadata.AccessStatus} selfAccessStatus
+         * @memberof proto.EventInviteAdditionalMetadata
+         * @instance
+         */
+        EventInviteAdditionalMetadata.prototype.selfAccessStatus = 0;
+
+        /**
+         * EventInviteAdditionalMetadata selfRsvpStatus.
+         * @member {proto.EventInviteAdditionalMetadata.RsvpStatus} selfRsvpStatus
+         * @memberof proto.EventInviteAdditionalMetadata
+         * @instance
+         */
+        EventInviteAdditionalMetadata.prototype.selfRsvpStatus = 0;
+
+        /**
+         * EventInviteAdditionalMetadata selfAdditionalGuestCount.
+         * @member {number} selfAdditionalGuestCount
+         * @memberof proto.EventInviteAdditionalMetadata
+         * @instance
+         */
+        EventInviteAdditionalMetadata.prototype.selfAdditionalGuestCount = 0;
+
+        /**
+         * EventInviteAdditionalMetadata selfInviteeLastUpdatedTsUsec.
+         * @member {number|Long} selfInviteeLastUpdatedTsUsec
+         * @memberof proto.EventInviteAdditionalMetadata
+         * @instance
+         */
+        EventInviteAdditionalMetadata.prototype.selfInviteeLastUpdatedTsUsec = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
          * Creates a new EventInviteAdditionalMetadata instance using the specified properties.
          * @function create
          * @memberof proto.EventInviteAdditionalMetadata
@@ -73887,6 +75812,14 @@ export const proto = $root.proto = (() => {
                 throw $Error("max depth exceeded");
             if (message.isUpdated != null && $Object.hasOwnProperty.call(message, "isUpdated"))
                 writer.uint32(/* id 1, wireType 0 =*/8).bool(message.isUpdated);
+            if (message.selfAccessStatus != null && $Object.hasOwnProperty.call(message, "selfAccessStatus"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.selfAccessStatus);
+            if (message.selfRsvpStatus != null && $Object.hasOwnProperty.call(message, "selfRsvpStatus"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.selfRsvpStatus);
+            if (message.selfAdditionalGuestCount != null && $Object.hasOwnProperty.call(message, "selfAdditionalGuestCount"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.selfAdditionalGuestCount);
+            if (message.selfInviteeLastUpdatedTsUsec != null && $Object.hasOwnProperty.call(message, "selfInviteeLastUpdatedTsUsec"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.selfInviteeLastUpdatedTsUsec);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -73924,7 +75857,7 @@ export const proto = $root.proto = (() => {
                 _depth = 0;
             if (_depth > $Reader.recursionLimit)
                 throw $Error("max depth exceeded");
-            let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.EventInviteAdditionalMetadata();
+            let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.EventInviteAdditionalMetadata(), value;
             while (reader.pos < end) {
                 let start = reader.pos;
                 let tag = reader.tag();
@@ -73938,6 +75871,42 @@ export const proto = $root.proto = (() => {
                         if (wireType !== 0)
                             break;
                         message.isUpdated = reader.bool();
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        value = reader.int32();
+                        if ($root.proto.EventInviteAdditionalMetadata.AccessStatus[value] !== $undefined)
+                            message.selfAccessStatus = value;
+                        else if (!reader.discardUnknown) {
+                            $util.makeProp(message, "$unknowns", false);
+                            (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                        }
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        value = reader.int32();
+                        if ($root.proto.EventInviteAdditionalMetadata.RsvpStatus[value] !== $undefined)
+                            message.selfRsvpStatus = value;
+                        else if (!reader.discardUnknown) {
+                            $util.makeProp(message, "$unknowns", false);
+                            (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                        }
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.selfAdditionalGuestCount = reader.uint32();
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 0)
+                            break;
+                        message.selfInviteeLastUpdatedTsUsec = reader.int64();
                         continue;
                     }
                 }
@@ -73986,6 +75955,34 @@ export const proto = $root.proto = (() => {
             if (message.isUpdated != null && $Object.hasOwnProperty.call(message, "isUpdated"))
                 if (typeof message.isUpdated !== "boolean")
                     return "isUpdated: boolean expected";
+            if (message.selfAccessStatus != null && $Object.hasOwnProperty.call(message, "selfAccessStatus"))
+                switch (message.selfAccessStatus) {
+                default:
+                    return "selfAccessStatus: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                }
+            if (message.selfRsvpStatus != null && $Object.hasOwnProperty.call(message, "selfRsvpStatus"))
+                switch (message.selfRsvpStatus) {
+                default:
+                    return "selfRsvpStatus: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    break;
+                }
+            if (message.selfAdditionalGuestCount != null && $Object.hasOwnProperty.call(message, "selfAdditionalGuestCount"))
+                if (!$util.isInteger(message.selfAdditionalGuestCount))
+                    return "selfAdditionalGuestCount: integer expected";
+            if (message.selfInviteeLastUpdatedTsUsec != null && $Object.hasOwnProperty.call(message, "selfInviteeLastUpdatedTsUsec"))
+                if (!$util.isInteger(message.selfInviteeLastUpdatedTsUsec) && !(message.selfInviteeLastUpdatedTsUsec && $util.isInteger(message.selfInviteeLastUpdatedTsUsec.low) && $util.isInteger(message.selfInviteeLastUpdatedTsUsec.high)))
+                    return "selfInviteeLastUpdatedTsUsec: integer|Long expected";
             return null;
         };
 
@@ -74009,6 +76006,63 @@ export const proto = $root.proto = (() => {
             let message = new $root.proto.EventInviteAdditionalMetadata();
             if (object.isUpdated != null)
                 message.isUpdated = $Boolean(object.isUpdated);
+            switch (object.selfAccessStatus) {
+            case "ACCESS_STATUS_UNKNOWN":
+            case 0:
+                message.selfAccessStatus = 0;
+                break;
+            case "HAS_ACCESS":
+            case 1:
+                message.selfAccessStatus = 1;
+                break;
+            case "LEFT_EVENT":
+            case 2:
+                message.selfAccessStatus = 2;
+                break;
+            case "REMOVED_FROM_INVITE_LIST":
+            case 3:
+                message.selfAccessStatus = 3;
+                break;
+            case "UNAVAILABLE":
+            case 4:
+                message.selfAccessStatus = 4;
+                break;
+            default:
+            }
+            switch (object.selfRsvpStatus) {
+            case "RSVP_STATUS_UNKNOWN":
+            case 0:
+                message.selfRsvpStatus = 0;
+                break;
+            case "GOING":
+            case 1:
+                message.selfRsvpStatus = 1;
+                break;
+            case "NOT_GOING":
+            case 2:
+                message.selfRsvpStatus = 2;
+                break;
+            case "MAYBE":
+            case 3:
+                message.selfRsvpStatus = 3;
+                break;
+            case "NO_RESPONSE":
+            case 4:
+                message.selfRsvpStatus = 4;
+                break;
+            default:
+            }
+            if (object.selfAdditionalGuestCount != null)
+                message.selfAdditionalGuestCount = object.selfAdditionalGuestCount >>> 0;
+            if (object.selfInviteeLastUpdatedTsUsec != null)
+                if ($util.Long)
+                    message.selfInviteeLastUpdatedTsUsec = $util.Long.fromValue(object.selfInviteeLastUpdatedTsUsec, false);
+                else if (typeof object.selfInviteeLastUpdatedTsUsec === "string")
+                    message.selfInviteeLastUpdatedTsUsec = $parseInt(object.selfInviteeLastUpdatedTsUsec, 10);
+                else if (typeof object.selfInviteeLastUpdatedTsUsec === "number")
+                    message.selfInviteeLastUpdatedTsUsec = object.selfInviteeLastUpdatedTsUsec;
+                else if (typeof object.selfInviteeLastUpdatedTsUsec === "object")
+                    message.selfInviteeLastUpdatedTsUsec = new $util.LongBits(object.selfInviteeLastUpdatedTsUsec.low >>> 0, object.selfInviteeLastUpdatedTsUsec.high >>> 0).toNumber();
             return message;
         };
 
@@ -74029,10 +76083,32 @@ export const proto = $root.proto = (() => {
             if (_depth > $util.recursionLimit)
                 throw $Error("max depth exceeded");
             let object = {};
-            if (options.defaults)
+            if (options.defaults) {
                 object.isUpdated = false;
+                object.selfAccessStatus = options.enums === $String ? "ACCESS_STATUS_UNKNOWN" : 0;
+                object.selfRsvpStatus = options.enums === $String ? "RSVP_STATUS_UNKNOWN" : 0;
+                object.selfAdditionalGuestCount = 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.selfInviteeLastUpdatedTsUsec = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                } else
+                    object.selfInviteeLastUpdatedTsUsec = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
+            }
             if (message.isUpdated != null && $Object.hasOwnProperty.call(message, "isUpdated"))
                 object.isUpdated = message.isUpdated;
+            if (message.selfAccessStatus != null && $Object.hasOwnProperty.call(message, "selfAccessStatus"))
+                object.selfAccessStatus = options.enums === $String ? $root.proto.EventInviteAdditionalMetadata.AccessStatus[message.selfAccessStatus] === $undefined ? message.selfAccessStatus : $root.proto.EventInviteAdditionalMetadata.AccessStatus[message.selfAccessStatus] : message.selfAccessStatus;
+            if (message.selfRsvpStatus != null && $Object.hasOwnProperty.call(message, "selfRsvpStatus"))
+                object.selfRsvpStatus = options.enums === $String ? $root.proto.EventInviteAdditionalMetadata.RsvpStatus[message.selfRsvpStatus] === $undefined ? message.selfRsvpStatus : $root.proto.EventInviteAdditionalMetadata.RsvpStatus[message.selfRsvpStatus] : message.selfRsvpStatus;
+            if (message.selfAdditionalGuestCount != null && $Object.hasOwnProperty.call(message, "selfAdditionalGuestCount"))
+                object.selfAdditionalGuestCount = message.selfAdditionalGuestCount;
+            if (message.selfInviteeLastUpdatedTsUsec != null && $Object.hasOwnProperty.call(message, "selfInviteeLastUpdatedTsUsec"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.selfInviteeLastUpdatedTsUsec = typeof message.selfInviteeLastUpdatedTsUsec === "number" ? $BigInt(message.selfInviteeLastUpdatedTsUsec) : $util.Long.fromBits(message.selfInviteeLastUpdatedTsUsec.low >>> 0, message.selfInviteeLastUpdatedTsUsec.high >>> 0, false).toBigInt();
+                else if (typeof message.selfInviteeLastUpdatedTsUsec === "number")
+                    object.selfInviteeLastUpdatedTsUsec = options.longs === $String ? $String(message.selfInviteeLastUpdatedTsUsec) : message.selfInviteeLastUpdatedTsUsec;
+                else
+                    object.selfInviteeLastUpdatedTsUsec = options.longs === $String ? $util.Long.prototype.toString.call(message.selfInviteeLastUpdatedTsUsec) : options.longs === $Number ? new $util.LongBits(message.selfInviteeLastUpdatedTsUsec.low >>> 0, message.selfInviteeLastUpdatedTsUsec.high >>> 0).toNumber() : message.selfInviteeLastUpdatedTsUsec;
             return object;
         };
 
@@ -74060,6 +76136,46 @@ export const proto = $root.proto = (() => {
                 prefix = "type.googleapis.com";
             return prefix + "/proto.EventInviteAdditionalMetadata";
         };
+
+        /**
+         * AccessStatus enum.
+         * @name proto.EventInviteAdditionalMetadata.AccessStatus
+         * @enum {number}
+         * @property {number} ACCESS_STATUS_UNKNOWN=0 ACCESS_STATUS_UNKNOWN value
+         * @property {number} HAS_ACCESS=1 HAS_ACCESS value
+         * @property {number} LEFT_EVENT=2 LEFT_EVENT value
+         * @property {number} REMOVED_FROM_INVITE_LIST=3 REMOVED_FROM_INVITE_LIST value
+         * @property {number} UNAVAILABLE=4 UNAVAILABLE value
+         */
+        EventInviteAdditionalMetadata.AccessStatus = (function() {
+            const valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "ACCESS_STATUS_UNKNOWN"] = 0;
+            values[valuesById[1] = "HAS_ACCESS"] = 1;
+            values[valuesById[2] = "LEFT_EVENT"] = 2;
+            values[valuesById[3] = "REMOVED_FROM_INVITE_LIST"] = 3;
+            values[valuesById[4] = "UNAVAILABLE"] = 4;
+            return values;
+        })();
+
+        /**
+         * RsvpStatus enum.
+         * @name proto.EventInviteAdditionalMetadata.RsvpStatus
+         * @enum {number}
+         * @property {number} RSVP_STATUS_UNKNOWN=0 RSVP_STATUS_UNKNOWN value
+         * @property {number} GOING=1 GOING value
+         * @property {number} NOT_GOING=2 NOT_GOING value
+         * @property {number} MAYBE=3 MAYBE value
+         * @property {number} NO_RESPONSE=4 NO_RESPONSE value
+         */
+        EventInviteAdditionalMetadata.RsvpStatus = (function() {
+            const valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "RSVP_STATUS_UNKNOWN"] = 0;
+            values[valuesById[1] = "GOING"] = 1;
+            values[valuesById[2] = "NOT_GOING"] = 2;
+            values[valuesById[3] = "MAYBE"] = 3;
+            values[valuesById[4] = "NO_RESPONSE"] = 4;
+            return values;
+        })();
 
         return EventInviteAdditionalMetadata;
     })();
@@ -86740,7 +88856,8 @@ export const proto = $root.proto = (() => {
          * @property {proto.ContextInfo.ForwardedNewsletterMessageInfo.$Properties|null} [newsletter] InteractiveAnnotation newsletter
          * @property {boolean|null} [embeddedAction] InteractiveAnnotation embeddedAction
          * @property {proto.TapLinkAction.$Properties|null} [tapAction] InteractiveAnnotation tapAction
-         * @property {"location"|"newsletter"|"embeddedAction"|"tapAction"} [action] InteractiveAnnotation action
+         * @property {proto.StatusPixKey.$Properties|null} [pixKey] InteractiveAnnotation pixKey
+         * @property {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"} [action] InteractiveAnnotation action
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -86763,9 +88880,10 @@ export const proto = $root.proto = (() => {
          *   newsletter?: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape|null;
          *   embeddedAction?: boolean|null;
          *   tapAction?: proto.TapLinkAction.$Shape|null;
+         *   pixKey?: proto.StatusPixKey.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * } & (
-         *   ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape })
+         *   ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape })
          * )} proto.InteractiveAnnotation.$Shape
          */
 
@@ -86849,17 +88967,25 @@ export const proto = $root.proto = (() => {
          */
         InteractiveAnnotation.prototype.tapAction = null;
 
+        /**
+         * InteractiveAnnotation pixKey.
+         * @member {proto.StatusPixKey.$Properties|null|undefined} pixKey
+         * @memberof proto.InteractiveAnnotation
+         * @instance
+         */
+        InteractiveAnnotation.prototype.pixKey = null;
+
         // OneOf field names bound to virtual getters and setters
         let $oneOfFields;
 
         /**
          * InteractiveAnnotation action.
-         * @member {"location"|"newsletter"|"embeddedAction"|"tapAction"|undefined} action
+         * @member {"location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|undefined} action
          * @memberof proto.InteractiveAnnotation
          * @instance
          */
         $Object.defineProperty(InteractiveAnnotation.prototype, "action", {
-            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction"]),
+            get: $util.oneOfGetter($oneOfFields = ["location", "newsletter", "embeddedAction", "tapAction", "pixKey"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -86912,6 +89038,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.TapLinkAction.encode(message.tapAction, writer.uint32(/* id 7, wireType 2 =*/58).fork(), _depth + 1).ldelim();
             if (message.statusLinkType != null && $Object.hasOwnProperty.call(message, "statusLinkType"))
                 writer.uint32(/* id 8, wireType 0 =*/64).int32(message.statusLinkType);
+            if (message.pixKey != null && $Object.hasOwnProperty.call(message, "pixKey"))
+                $root.proto.StatusPixKey.encode(message.pixKey, writer.uint32(/* id 9, wireType 2 =*/74).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -87019,6 +89147,13 @@ export const proto = $root.proto = (() => {
                         message.action = "tapAction";
                         continue;
                     }
+                case 9: {
+                        if (wireType !== 2)
+                            break;
+                        message.pixKey = $root.proto.StatusPixKey.decode(reader, reader.uint32(), $undefined, _depth + 1, message.pixKey);
+                        message.action = "pixKey";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -87124,6 +89259,16 @@ export const proto = $root.proto = (() => {
                         return "tapAction." + error;
                 }
             }
+            if (message.pixKey != null && $Object.hasOwnProperty.call(message, "pixKey")) {
+                if (properties.action === 1)
+                    return "action: multiple values";
+                properties.action = 1;
+                {
+                    let error = $root.proto.StatusPixKey.verify(message.pixKey, _depth + 1);
+                    if (error)
+                        return "pixKey." + error;
+                }
+            }
             return null;
         };
 
@@ -87194,6 +89339,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.InteractiveAnnotation.tapAction: object expected");
                 message.tapAction = $root.proto.TapLinkAction.fromObject(object.tapAction, _depth + 1);
             }
+            if (object.pixKey != null) {
+                if (!$util.isObject(object.pixKey))
+                    throw $TypeError(".proto.InteractiveAnnotation.pixKey: object expected");
+                message.pixKey = $root.proto.StatusPixKey.fromObject(object.pixKey, _depth + 1);
+            }
             return message;
         };
 
@@ -87252,6 +89402,11 @@ export const proto = $root.proto = (() => {
             }
             if (message.statusLinkType != null && $Object.hasOwnProperty.call(message, "statusLinkType"))
                 object.statusLinkType = options.enums === $String ? $root.proto.InteractiveAnnotation.StatusLinkType[message.statusLinkType] === $undefined ? message.statusLinkType : $root.proto.InteractiveAnnotation.StatusLinkType[message.statusLinkType] : message.statusLinkType;
+            if (message.pixKey != null && $Object.hasOwnProperty.call(message, "pixKey")) {
+                object.pixKey = $root.proto.StatusPixKey.toObject(message.pixKey, options, _depth + 1);
+                if (options.oneofs)
+                    object.action = "pixKey";
+            }
             return object;
         };
 
@@ -109086,6 +111241,7 @@ export const proto = $root.proto = (() => {
              * @property {number|null} [thumbnailWidth] DocumentMessage thumbnailWidth
              * @property {string|null} [caption] DocumentMessage caption
              * @property {string|null} [accessibilityLabel] DocumentMessage accessibilityLabel
+             * @property {string|null} [qrUrl] DocumentMessage qrUrl
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -109121,6 +111277,7 @@ export const proto = $root.proto = (() => {
              *   thumbnailWidth?: number|null;
              *   caption?: string|null;
              *   accessibilityLabel?: string|null;
+             *   qrUrl?: string|null;
              *   $unknowns?: Array.<Uint8Array>;
              * }} proto.Message.DocumentMessage.$Shape
              */
@@ -109309,6 +111466,14 @@ export const proto = $root.proto = (() => {
             DocumentMessage.prototype.accessibilityLabel = "";
 
             /**
+             * DocumentMessage qrUrl.
+             * @member {string} qrUrl
+             * @memberof proto.Message.DocumentMessage
+             * @instance
+             */
+            DocumentMessage.prototype.qrUrl = "";
+
+            /**
              * Creates a new DocumentMessage instance using the specified properties.
              * @function create
              * @memberof proto.Message.DocumentMessage
@@ -109382,6 +111547,8 @@ export const proto = $root.proto = (() => {
                     writer.uint32(/* id 20, wireType 2 =*/162).string(message.caption);
                 if (message.accessibilityLabel != null && $Object.hasOwnProperty.call(message, "accessibilityLabel"))
                     writer.uint32(/* id 21, wireType 2 =*/170).string(message.accessibilityLabel);
+                if (message.qrUrl != null && $Object.hasOwnProperty.call(message, "qrUrl"))
+                    writer.uint32(/* id 23, wireType 2 =*/186).string(message.qrUrl);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -109555,6 +111722,12 @@ export const proto = $root.proto = (() => {
                             message.accessibilityLabel = reader.string();
                             continue;
                         }
+                    case 23: {
+                            if (wireType !== 2)
+                                break;
+                            message.qrUrl = reader.string();
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -109663,6 +111836,9 @@ export const proto = $root.proto = (() => {
                 if (message.accessibilityLabel != null && $Object.hasOwnProperty.call(message, "accessibilityLabel"))
                     if (!$util.isString(message.accessibilityLabel))
                         return "accessibilityLabel: string expected";
+                if (message.qrUrl != null && $Object.hasOwnProperty.call(message, "qrUrl"))
+                    if (!$util.isString(message.qrUrl))
+                        return "qrUrl: string expected";
                 return null;
             };
 
@@ -109761,6 +111937,8 @@ export const proto = $root.proto = (() => {
                     message.caption = $String(object.caption);
                 if (object.accessibilityLabel != null)
                     message.accessibilityLabel = $String(object.accessibilityLabel);
+                if (object.qrUrl != null)
+                    message.qrUrl = $String(object.qrUrl);
                 return message;
             };
 
@@ -109847,6 +112025,7 @@ export const proto = $root.proto = (() => {
                     object.thumbnailWidth = 0;
                     object.caption = "";
                     object.accessibilityLabel = "";
+                    object.qrUrl = "";
                 }
                 if (message.url != null && $Object.hasOwnProperty.call(message, "url"))
                     object.url = message.url;
@@ -109900,6 +112079,8 @@ export const proto = $root.proto = (() => {
                     object.caption = message.caption;
                 if (message.accessibilityLabel != null && $Object.hasOwnProperty.call(message, "accessibilityLabel"))
                     object.accessibilityLabel = message.accessibilityLabel;
+                if (message.qrUrl != null && $Object.hasOwnProperty.call(message, "qrUrl"))
+                    object.qrUrl = message.qrUrl;
                 return object;
             };
 
@@ -120262,6 +122443,7 @@ export const proto = $root.proto = (() => {
              * Properties of an InitialSecurityNotificationSettingSync.
              * @typedef {Object} proto.Message.InitialSecurityNotificationSettingSync.$Properties
              * @property {boolean|null} [securityNotificationEnabled] InitialSecurityNotificationSettingSync securityNotificationEnabled
+             * @property {number|null} [initialAppTheme] InitialSecurityNotificationSettingSync initialAppTheme
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -120302,6 +122484,14 @@ export const proto = $root.proto = (() => {
             InitialSecurityNotificationSettingSync.prototype.securityNotificationEnabled = false;
 
             /**
+             * InitialSecurityNotificationSettingSync initialAppTheme.
+             * @member {number} initialAppTheme
+             * @memberof proto.Message.InitialSecurityNotificationSettingSync
+             * @instance
+             */
+            InitialSecurityNotificationSettingSync.prototype.initialAppTheme = 0;
+
+            /**
              * Creates a new InitialSecurityNotificationSettingSync instance using the specified properties.
              * @function create
              * @memberof proto.Message.InitialSecurityNotificationSettingSync
@@ -120335,6 +122525,8 @@ export const proto = $root.proto = (() => {
                     throw $Error("max depth exceeded");
                 if (message.securityNotificationEnabled != null && $Object.hasOwnProperty.call(message, "securityNotificationEnabled"))
                     writer.uint32(/* id 1, wireType 0 =*/8).bool(message.securityNotificationEnabled);
+                if (message.initialAppTheme != null && $Object.hasOwnProperty.call(message, "initialAppTheme"))
+                    writer.uint32(/* id 2, wireType 0 =*/16).int32(message.initialAppTheme);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -120388,6 +122580,12 @@ export const proto = $root.proto = (() => {
                             message.securityNotificationEnabled = reader.bool();
                             continue;
                         }
+                    case 2: {
+                            if (wireType !== 0)
+                                break;
+                            message.initialAppTheme = reader.int32();
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -120434,6 +122632,9 @@ export const proto = $root.proto = (() => {
                 if (message.securityNotificationEnabled != null && $Object.hasOwnProperty.call(message, "securityNotificationEnabled"))
                     if (typeof message.securityNotificationEnabled !== "boolean")
                         return "securityNotificationEnabled: boolean expected";
+                if (message.initialAppTheme != null && $Object.hasOwnProperty.call(message, "initialAppTheme"))
+                    if (!$util.isInteger(message.initialAppTheme))
+                        return "initialAppTheme: integer expected";
                 return null;
             };
 
@@ -120457,6 +122658,8 @@ export const proto = $root.proto = (() => {
                 let message = new $root.proto.Message.InitialSecurityNotificationSettingSync();
                 if (object.securityNotificationEnabled != null)
                     message.securityNotificationEnabled = $Boolean(object.securityNotificationEnabled);
+                if (object.initialAppTheme != null)
+                    message.initialAppTheme = object.initialAppTheme | 0;
                 return message;
             };
 
@@ -120477,10 +122680,14 @@ export const proto = $root.proto = (() => {
                 if (_depth > $util.recursionLimit)
                     throw $Error("max depth exceeded");
                 let object = {};
-                if (options.defaults)
+                if (options.defaults) {
                     object.securityNotificationEnabled = false;
+                    object.initialAppTheme = 0;
+                }
                 if (message.securityNotificationEnabled != null && $Object.hasOwnProperty.call(message, "securityNotificationEnabled"))
                     object.securityNotificationEnabled = message.securityNotificationEnabled;
+                if (message.initialAppTheme != null && $Object.hasOwnProperty.call(message, "initialAppTheme"))
+                    object.initialAppTheme = message.initialAppTheme;
                 return object;
             };
 
@@ -151180,6 +153387,7 @@ export const proto = $root.proto = (() => {
                  * @typedef {Object} proto.Message.PollCreationMessage.Option.$Properties
                  * @property {string|null} [optionName] Option optionName
                  * @property {string|null} [optionHash] Option optionHash
+                 * @property {number|Long|null} [optionDatetime] Option optionDatetime
                  * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
                  */
 
@@ -151228,6 +153436,14 @@ export const proto = $root.proto = (() => {
                 Option.prototype.optionHash = "";
 
                 /**
+                 * Option optionDatetime.
+                 * @member {number|Long} optionDatetime
+                 * @memberof proto.Message.PollCreationMessage.Option
+                 * @instance
+                 */
+                Option.prototype.optionDatetime = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+                /**
                  * Creates a new Option instance using the specified properties.
                  * @function create
                  * @memberof proto.Message.PollCreationMessage.Option
@@ -151263,6 +153479,8 @@ export const proto = $root.proto = (() => {
                         writer.uint32(/* id 1, wireType 2 =*/10).string(message.optionName);
                     if (message.optionHash != null && $Object.hasOwnProperty.call(message, "optionHash"))
                         writer.uint32(/* id 2, wireType 2 =*/18).string(message.optionHash);
+                    if (message.optionDatetime != null && $Object.hasOwnProperty.call(message, "optionDatetime"))
+                        writer.uint32(/* id 3, wireType 0 =*/24).int64(message.optionDatetime);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (let i = 0; i < message.$unknowns.length; ++i)
                             writer.raw(message.$unknowns[i]);
@@ -151322,6 +153540,12 @@ export const proto = $root.proto = (() => {
                                 message.optionHash = reader.string();
                                 continue;
                             }
+                        case 3: {
+                                if (wireType !== 0)
+                                    break;
+                                message.optionDatetime = reader.int64();
+                                continue;
+                            }
                         }
                         reader.skipType(wireType, _depth, tag);
                         if (!reader.discardUnknown) {
@@ -151371,6 +153595,9 @@ export const proto = $root.proto = (() => {
                     if (message.optionHash != null && $Object.hasOwnProperty.call(message, "optionHash"))
                         if (!$util.isString(message.optionHash))
                             return "optionHash: string expected";
+                    if (message.optionDatetime != null && $Object.hasOwnProperty.call(message, "optionDatetime"))
+                        if (!$util.isInteger(message.optionDatetime) && !(message.optionDatetime && $util.isInteger(message.optionDatetime.low) && $util.isInteger(message.optionDatetime.high)))
+                            return "optionDatetime: integer|Long expected";
                     return null;
                 };
 
@@ -151396,6 +153623,15 @@ export const proto = $root.proto = (() => {
                         message.optionName = $String(object.optionName);
                     if (object.optionHash != null)
                         message.optionHash = $String(object.optionHash);
+                    if (object.optionDatetime != null)
+                        if ($util.Long)
+                            message.optionDatetime = $util.Long.fromValue(object.optionDatetime, false);
+                        else if (typeof object.optionDatetime === "string")
+                            message.optionDatetime = $parseInt(object.optionDatetime, 10);
+                        else if (typeof object.optionDatetime === "number")
+                            message.optionDatetime = object.optionDatetime;
+                        else if (typeof object.optionDatetime === "object")
+                            message.optionDatetime = new $util.LongBits(object.optionDatetime.low >>> 0, object.optionDatetime.high >>> 0).toNumber();
                     return message;
                 };
 
@@ -151419,11 +153655,23 @@ export const proto = $root.proto = (() => {
                     if (options.defaults) {
                         object.optionName = "";
                         object.optionHash = "";
+                        if ($util.Long) {
+                            let long = new $util.Long(0, 0, false);
+                            object.optionDatetime = options.longs === $String ? long.toString() : options.longs === $Number ? long.toNumber() : typeof $BigInt !== "undefined" && options.longs === $BigInt ? long.toBigInt() : long;
+                        } else
+                            object.optionDatetime = options.longs === $String ? "0" : typeof $BigInt !== "undefined" && options.longs === $BigInt ? $BigInt("0") : 0;
                     }
                     if (message.optionName != null && $Object.hasOwnProperty.call(message, "optionName"))
                         object.optionName = message.optionName;
                     if (message.optionHash != null && $Object.hasOwnProperty.call(message, "optionHash"))
                         object.optionHash = message.optionHash;
+                    if (message.optionDatetime != null && $Object.hasOwnProperty.call(message, "optionDatetime"))
+                        if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                            object.optionDatetime = typeof message.optionDatetime === "number" ? $BigInt(message.optionDatetime) : $util.Long.fromBits(message.optionDatetime.low >>> 0, message.optionDatetime.high >>> 0, false).toBigInt();
+                        else if (typeof message.optionDatetime === "number")
+                            object.optionDatetime = options.longs === $String ? $String(message.optionDatetime) : message.optionDatetime;
+                        else
+                            object.optionDatetime = options.longs === $String ? $util.Long.prototype.toString.call(message.optionDatetime) : options.longs === $Number ? new $util.LongBits(message.optionDatetime.low >>> 0, message.optionDatetime.high >>> 0).toNumber() : message.optionDatetime;
                     return object;
                 };
 
@@ -154731,6 +156979,8 @@ export const proto = $root.proto = (() => {
              * @property {proto.GroupRootKeyRequest.$Properties|null} [groupRootKeyRequest] ProtocolMessage groupRootKeyRequest
              * @property {proto.MembershipFormKeyFingerprintVerification.$Properties|null} [membershipFormKeyFingerprintVerification] ProtocolMessage membershipFormKeyFingerprintVerification
              * @property {proto.GroupRootKeyShare.$Properties|null} [groupRootKeyShare] ProtocolMessage groupRootKeyShare
+             * @property {proto.Message.ProtocolMessage.MessageEditDisplayType|null} [messageEditDisplayType] ProtocolMessage messageEditDisplayType
+             * @property {proto.DraftMessageSync.$Properties|null} [draftMessageSync] ProtocolMessage draftMessageSync
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -154782,6 +157032,8 @@ export const proto = $root.proto = (() => {
              *   groupRootKeyRequest?: proto.GroupRootKeyRequest.$Shape|null;
              *   membershipFormKeyFingerprintVerification?: proto.MembershipFormKeyFingerprintVerification.$Shape|null;
              *   groupRootKeyShare?: proto.GroupRootKeyShare.$Shape|null;
+             *   messageEditDisplayType?: proto.Message.ProtocolMessage.MessageEditDisplayType|null;
+             *   draftMessageSync?: proto.DraftMessageSync.$Shape|null;
              *   $unknowns?: Array.<Uint8Array>;
              * }} proto.Message.ProtocolMessage.$Shape
              */
@@ -155099,6 +157351,22 @@ export const proto = $root.proto = (() => {
             ProtocolMessage.prototype.groupRootKeyShare = null;
 
             /**
+             * ProtocolMessage messageEditDisplayType.
+             * @member {proto.Message.ProtocolMessage.MessageEditDisplayType} messageEditDisplayType
+             * @memberof proto.Message.ProtocolMessage
+             * @instance
+             */
+            ProtocolMessage.prototype.messageEditDisplayType = 0;
+
+            /**
+             * ProtocolMessage draftMessageSync.
+             * @member {proto.DraftMessageSync.$Properties|null|undefined} draftMessageSync
+             * @memberof proto.Message.ProtocolMessage
+             * @instance
+             */
+            ProtocolMessage.prototype.draftMessageSync = null;
+
+            /**
              * Creates a new ProtocolMessage instance using the specified properties.
              * @function create
              * @memberof proto.Message.ProtocolMessage
@@ -155205,6 +157473,10 @@ export const proto = $root.proto = (() => {
                     $root.proto.MembershipFormKeyFingerprintVerification.encode(message.membershipFormKeyFingerprintVerification, writer.uint32(/* id 40, wireType 2 =*/322).fork(), _depth + 1).ldelim();
                 if (message.groupRootKeyShare != null && $Object.hasOwnProperty.call(message, "groupRootKeyShare"))
                     $root.proto.GroupRootKeyShare.encode(message.groupRootKeyShare, writer.uint32(/* id 41, wireType 2 =*/330).fork(), _depth + 1).ldelim();
+                if (message.messageEditDisplayType != null && $Object.hasOwnProperty.call(message, "messageEditDisplayType"))
+                    writer.uint32(/* id 42, wireType 0 =*/336).int32(message.messageEditDisplayType);
+                if (message.draftMessageSync != null && $Object.hasOwnProperty.call(message, "draftMessageSync"))
+                    $root.proto.DraftMessageSync.encode(message.draftMessageSync, writer.uint32(/* id 43, wireType 2 =*/346).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -155482,6 +157754,24 @@ export const proto = $root.proto = (() => {
                             message.groupRootKeyShare = $root.proto.GroupRootKeyShare.decode(reader, reader.uint32(), $undefined, _depth + 1, message.groupRootKeyShare);
                             continue;
                         }
+                    case 42: {
+                            if (wireType !== 0)
+                                break;
+                            value = reader.int32();
+                            if ($root.proto.Message.ProtocolMessage.MessageEditDisplayType[value] !== $undefined)
+                                message.messageEditDisplayType = value;
+                            else if (!reader.discardUnknown) {
+                                $util.makeProp(message, "$unknowns", false);
+                                (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                            }
+                            continue;
+                        }
+                    case 43: {
+                            if (wireType !== 2)
+                                break;
+                            message.draftMessageSync = $root.proto.DraftMessageSync.decode(reader, reader.uint32(), $undefined, _depth + 1, message.draftMessageSync);
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -155572,6 +157862,7 @@ export const proto = $root.proto = (() => {
                     case 42:
                     case 43:
                     case 44:
+                    case 45:
                         break;
                     }
                 if (message.ephemeralExpiration != null && $Object.hasOwnProperty.call(message, "ephemeralExpiration"))
@@ -155738,6 +158029,19 @@ export const proto = $root.proto = (() => {
                     let error = $root.proto.GroupRootKeyShare.verify(message.groupRootKeyShare, _depth + 1);
                     if (error)
                         return "groupRootKeyShare." + error;
+                }
+                if (message.messageEditDisplayType != null && $Object.hasOwnProperty.call(message, "messageEditDisplayType"))
+                    switch (message.messageEditDisplayType) {
+                    default:
+                        return "messageEditDisplayType: enum value expected";
+                    case 0:
+                    case 1:
+                        break;
+                    }
+                if (message.draftMessageSync != null && $Object.hasOwnProperty.call(message, "draftMessageSync")) {
+                    let error = $root.proto.DraftMessageSync.verify(message.draftMessageSync, _depth + 1);
+                    if (error)
+                        return "draftMessageSync." + error;
                 }
                 return null;
             };
@@ -155918,6 +158222,10 @@ export const proto = $root.proto = (() => {
                 case 44:
                     message.type = 44;
                     break;
+                case "DRAFT_MESSAGE_SYNC":
+                case 45:
+                    message.type = 45;
+                    break;
                 default:
                 }
                 if (object.ephemeralExpiration != null)
@@ -156096,6 +158404,22 @@ export const proto = $root.proto = (() => {
                         throw $TypeError(".proto.Message.ProtocolMessage.groupRootKeyShare: object expected");
                     message.groupRootKeyShare = $root.proto.GroupRootKeyShare.fromObject(object.groupRootKeyShare, _depth + 1);
                 }
+                switch (object.messageEditDisplayType) {
+                case "DEFAULT":
+                case 0:
+                    message.messageEditDisplayType = 0;
+                    break;
+                case "LINK_PREVIEW_ONLY":
+                case 1:
+                    message.messageEditDisplayType = 1;
+                    break;
+                default:
+                }
+                if (object.draftMessageSync != null) {
+                    if (!$util.isObject(object.draftMessageSync))
+                        throw $TypeError(".proto.Message.ProtocolMessage.draftMessageSync: object expected");
+                    message.draftMessageSync = $root.proto.DraftMessageSync.fromObject(object.draftMessageSync, _depth + 1);
+                }
                 return message;
             };
 
@@ -156169,6 +158493,8 @@ export const proto = $root.proto = (() => {
                     object.groupRootKeyRequest = null;
                     object.membershipFormKeyFingerprintVerification = null;
                     object.groupRootKeyShare = null;
+                    object.messageEditDisplayType = options.enums === $String ? "DEFAULT" : 0;
+                    object.draftMessageSync = null;
                 }
                 if (message.key != null && $Object.hasOwnProperty.call(message, "key"))
                     object.key = $root.proto.MessageKey.toObject(message.key, options, _depth + 1);
@@ -156257,6 +158583,10 @@ export const proto = $root.proto = (() => {
                     object.membershipFormKeyFingerprintVerification = $root.proto.MembershipFormKeyFingerprintVerification.toObject(message.membershipFormKeyFingerprintVerification, options, _depth + 1);
                 if (message.groupRootKeyShare != null && $Object.hasOwnProperty.call(message, "groupRootKeyShare"))
                     object.groupRootKeyShare = $root.proto.GroupRootKeyShare.toObject(message.groupRootKeyShare, options, _depth + 1);
+                if (message.messageEditDisplayType != null && $Object.hasOwnProperty.call(message, "messageEditDisplayType"))
+                    object.messageEditDisplayType = options.enums === $String ? $root.proto.Message.ProtocolMessage.MessageEditDisplayType[message.messageEditDisplayType] === $undefined ? message.messageEditDisplayType : $root.proto.Message.ProtocolMessage.MessageEditDisplayType[message.messageEditDisplayType] : message.messageEditDisplayType;
+                if (message.draftMessageSync != null && $Object.hasOwnProperty.call(message, "draftMessageSync"))
+                    object.draftMessageSync = $root.proto.DraftMessageSync.toObject(message.draftMessageSync, options, _depth + 1);
                 return object;
             };
 
@@ -156284,6 +158614,20 @@ export const proto = $root.proto = (() => {
                     prefix = "type.googleapis.com";
                 return prefix + "/proto.Message.ProtocolMessage";
             };
+
+            /**
+             * MessageEditDisplayType enum.
+             * @name proto.Message.ProtocolMessage.MessageEditDisplayType
+             * @enum {number}
+             * @property {number} DEFAULT=0 DEFAULT value
+             * @property {number} LINK_PREVIEW_ONLY=1 LINK_PREVIEW_ONLY value
+             */
+            ProtocolMessage.MessageEditDisplayType = (function() {
+                const valuesById = $Object.create(null), values = $Object.create(valuesById);
+                values[valuesById[0] = "DEFAULT"] = 0;
+                values[valuesById[1] = "LINK_PREVIEW_ONLY"] = 1;
+                return values;
+            })();
 
             /**
              * Type enum.
@@ -156327,6 +158671,7 @@ export const proto = $root.proto = (() => {
              * @property {number} GROUP_ROOT_KEY_REQUEST=42 GROUP_ROOT_KEY_REQUEST value
              * @property {number} MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION=43 MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION value
              * @property {number} GROUP_ROOT_KEY_SHARE=44 GROUP_ROOT_KEY_SHARE value
+             * @property {number} DRAFT_MESSAGE_SYNC=45 DRAFT_MESSAGE_SYNC value
              */
             ProtocolMessage.Type = (function() {
                 const valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -156368,6 +158713,7 @@ export const proto = $root.proto = (() => {
                 values[valuesById[42] = "GROUP_ROOT_KEY_REQUEST"] = 42;
                 values[valuesById[43] = "MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION"] = 43;
                 values[valuesById[44] = "GROUP_ROOT_KEY_SHARE"] = 44;
+                values[valuesById[45] = "DRAFT_MESSAGE_SYNC"] = 45;
                 return values;
             })();
 
@@ -166357,6 +168703,7 @@ export const proto = $root.proto = (() => {
                  * @property {boolean|null} [isLottie] Sticker isLottie
                  * @property {string|null} [mimetype] Sticker mimetype
                  * @property {number|null} [premium] Sticker premium
+                 * @property {proto.Message.StickerPackMessage.Sticker.Audio.$Properties|null} [audio] Sticker audio
                  * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
                  */
 
@@ -166446,6 +168793,14 @@ export const proto = $root.proto = (() => {
                 Sticker.prototype.premium = 0;
 
                 /**
+                 * Sticker audio.
+                 * @member {proto.Message.StickerPackMessage.Sticker.Audio.$Properties|null|undefined} audio
+                 * @memberof proto.Message.StickerPackMessage.Sticker
+                 * @instance
+                 */
+                Sticker.prototype.audio = null;
+
+                /**
                  * Creates a new Sticker instance using the specified properties.
                  * @function create
                  * @memberof proto.Message.StickerPackMessage.Sticker
@@ -166492,6 +168847,8 @@ export const proto = $root.proto = (() => {
                         writer.uint32(/* id 6, wireType 2 =*/50).string(message.mimetype);
                     if (message.premium != null && $Object.hasOwnProperty.call(message, "premium"))
                         writer.uint32(/* id 7, wireType 0 =*/56).int32(message.premium);
+                    if (message.audio != null && $Object.hasOwnProperty.call(message, "audio"))
+                        $root.proto.Message.StickerPackMessage.Sticker.Audio.encode(message.audio, writer.uint32(/* id 8, wireType 2 =*/66).fork(), _depth + 1).ldelim();
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (let i = 0; i < message.$unknowns.length; ++i)
                             writer.raw(message.$unknowns[i]);
@@ -166583,6 +168940,12 @@ export const proto = $root.proto = (() => {
                                 message.premium = reader.int32();
                                 continue;
                             }
+                        case 8: {
+                                if (wireType !== 2)
+                                    break;
+                                message.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.decode(reader, reader.uint32(), $undefined, _depth + 1, message.audio);
+                                continue;
+                            }
                         }
                         reader.skipType(wireType, _depth, tag);
                         if (!reader.discardUnknown) {
@@ -166651,6 +169014,11 @@ export const proto = $root.proto = (() => {
                     if (message.premium != null && $Object.hasOwnProperty.call(message, "premium"))
                         if (!$util.isInteger(message.premium))
                             return "premium: integer expected";
+                    if (message.audio != null && $Object.hasOwnProperty.call(message, "audio")) {
+                        let error = $root.proto.Message.StickerPackMessage.Sticker.Audio.verify(message.audio, _depth + 1);
+                        if (error)
+                            return "audio." + error;
+                    }
                     return null;
                 };
 
@@ -166691,6 +169059,11 @@ export const proto = $root.proto = (() => {
                         message.mimetype = $String(object.mimetype);
                     if (object.premium != null)
                         message.premium = object.premium | 0;
+                    if (object.audio != null) {
+                        if (!$util.isObject(object.audio))
+                            throw $TypeError(".proto.Message.StickerPackMessage.Sticker.audio: object expected");
+                        message.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.fromObject(object.audio, _depth + 1);
+                    }
                     return message;
                 };
 
@@ -166720,6 +169093,7 @@ export const proto = $root.proto = (() => {
                         object.isLottie = false;
                         object.mimetype = "";
                         object.premium = 0;
+                        object.audio = null;
                     }
                     if (message.fileName != null && $Object.hasOwnProperty.call(message, "fileName"))
                         object.fileName = message.fileName;
@@ -166738,6 +169112,8 @@ export const proto = $root.proto = (() => {
                         object.mimetype = message.mimetype;
                     if (message.premium != null && $Object.hasOwnProperty.call(message, "premium"))
                         object.premium = message.premium;
+                    if (message.audio != null && $Object.hasOwnProperty.call(message, "audio"))
+                        object.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.toObject(message.audio, options, _depth + 1);
                     return object;
                 };
 
@@ -166765,6 +169141,356 @@ export const proto = $root.proto = (() => {
                         prefix = "type.googleapis.com";
                     return prefix + "/proto.Message.StickerPackMessage.Sticker";
                 };
+
+                Sticker.Audio = (function() {
+
+                    /**
+                     * Properties of an Audio.
+                     * @typedef {Object} proto.Message.StickerPackMessage.Sticker.Audio.$Properties
+                     * @property {string|null} [fileName] Audio fileName
+                     * @property {Uint8Array|null} [fileSha256] Audio fileSha256
+                     * @property {string|null} [mimetype] Audio mimetype
+                     * @property {Uint8Array|null} [waveform] Audio waveform
+                     * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                     */
+
+                    /**
+                     * Properties of an Audio.
+                     * @memberof proto.Message.StickerPackMessage.Sticker
+                     * @interface IAudio
+                     * @augments proto.Message.StickerPackMessage.Sticker.Audio.$Properties
+                     * @deprecated Use proto.Message.StickerPackMessage.Sticker.Audio.$Properties instead.
+                     */
+
+                    /**
+                     * Shape of an Audio.
+                     * @typedef {proto.Message.StickerPackMessage.Sticker.Audio.$Properties} proto.Message.StickerPackMessage.Sticker.Audio.$Shape
+                     */
+
+                    /**
+                     * Constructs a new Audio.
+                     * @memberof proto.Message.StickerPackMessage.Sticker
+                     * @classdesc Represents an Audio.
+                     * @constructor
+                     * @param {proto.Message.StickerPackMessage.Sticker.Audio.$Properties=} [properties] Properties to set
+                     * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                     */
+                    const Audio = function (properties) {
+                        if (properties)
+                            for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                                if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                    this[keys[i]] = properties[keys[i]];
+                    };
+
+                    /**
+                     * Audio fileName.
+                     * @member {string} fileName
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.fileName = "";
+
+                    /**
+                     * Audio fileSha256.
+                     * @member {Uint8Array} fileSha256
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.fileSha256 = $util.newBuffer([]);
+
+                    /**
+                     * Audio mimetype.
+                     * @member {string} mimetype
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.mimetype = "";
+
+                    /**
+                     * Audio waveform.
+                     * @member {Uint8Array} waveform
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     */
+                    Audio.prototype.waveform = $util.newBuffer([]);
+
+                    /**
+                     * Creates a new Audio instance using the specified properties.
+                     * @function create
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {proto.Message.StickerPackMessage.Sticker.Audio.$Properties=} [properties] Properties to set
+                     * @returns {proto.Message.StickerPackMessage.Sticker.Audio} Audio instance
+                     * @type {{
+                     *   (properties: proto.Message.StickerPackMessage.Sticker.Audio.$Shape): proto.Message.StickerPackMessage.Sticker.Audio & proto.Message.StickerPackMessage.Sticker.Audio.$Shape;
+                     *   (properties?: proto.Message.StickerPackMessage.Sticker.Audio.$Properties): proto.Message.StickerPackMessage.Sticker.Audio;
+                     * }}
+                     */
+                    Audio.create = function(properties) {
+                        return new Audio(properties);
+                    };
+
+                    /**
+                     * Encodes the specified Audio message. Does not implicitly {@link proto.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @function encode
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {proto.Message.StickerPackMessage.Sticker.Audio.$Properties} message Audio message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    Audio.encode = function (message, writer, _depth) {
+                        if (!writer)
+                            writer = $Writer.create();
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        if (message.fileName != null && $Object.hasOwnProperty.call(message, "fileName"))
+                            writer.uint32(/* id 1, wireType 2 =*/10).string(message.fileName);
+                        if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
+                            writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.fileSha256);
+                        if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype"))
+                            writer.uint32(/* id 3, wireType 2 =*/26).string(message.mimetype);
+                        if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform"))
+                            writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.waveform);
+                        if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                            for (let i = 0; i < message.$unknowns.length; ++i)
+                                writer.raw(message.$unknowns[i]);
+                        return writer;
+                    };
+
+                    /**
+                     * Encodes the specified Audio message, length delimited. Does not implicitly {@link proto.Message.StickerPackMessage.Sticker.Audio.verify|verify} messages.
+                     * @function encodeDelimited
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {proto.Message.StickerPackMessage.Sticker.Audio.$Properties} message Audio message or plain object to encode
+                     * @param {$protobuf.Writer} [writer] Writer to encode to
+                     * @returns {$protobuf.Writer} Writer
+                     */
+                    Audio.encodeDelimited = function(message, writer) {
+                        return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+                    };
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer.
+                     * @function decode
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @param {number} [length] Message length if known beforehand
+                     * @returns {proto.Message.StickerPackMessage.Sticker.Audio & proto.Message.StickerPackMessage.Sticker.Audio.$Shape} Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    Audio.decode = function (reader, length, _end, _depth, _target) {
+                        if (!(reader instanceof $Reader))
+                            reader = $Reader.create(reader);
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $Reader.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+                        while (reader.pos < end) {
+                            let start = reader.pos;
+                            let tag = reader.tag();
+                            if (tag === _end) {
+                                _end = $undefined;
+                                break;
+                            }
+                            let wireType = tag & 7;
+                            switch (tag >>>= 3) {
+                            case 1: {
+                                    if (wireType !== 2)
+                                        break;
+                                    message.fileName = reader.string();
+                                    continue;
+                                }
+                            case 2: {
+                                    if (wireType !== 2)
+                                        break;
+                                    message.fileSha256 = reader.bytes();
+                                    continue;
+                                }
+                            case 3: {
+                                    if (wireType !== 2)
+                                        break;
+                                    message.mimetype = reader.string();
+                                    continue;
+                                }
+                            case 4: {
+                                    if (wireType !== 2)
+                                        break;
+                                    message.waveform = reader.bytes();
+                                    continue;
+                                }
+                            }
+                            reader.skipType(wireType, _depth, tag);
+                            if (!reader.discardUnknown) {
+                                $util.makeProp(message, "$unknowns", false);
+                                (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                            }
+                        }
+                        if (_end !== $undefined)
+                            throw $Error("missing end group");
+                        return message;
+                    };
+
+                    /**
+                     * Decodes an Audio message from the specified reader or buffer, length delimited.
+                     * @function decodeDelimited
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                     * @returns {proto.Message.StickerPackMessage.Sticker.Audio & proto.Message.StickerPackMessage.Sticker.Audio.$Shape} Audio
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    Audio.decodeDelimited = function(reader) {
+                        if (!(reader instanceof $Reader))
+                            reader = new $Reader(reader);
+                        return this.decode(reader, reader.uint32());
+                    };
+
+                    /**
+                     * Verifies an Audio message.
+                     * @function verify
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {Object.<string,*>} message Plain object to verify
+                     * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                     */
+                    Audio.verify = function (message, _depth) {
+                        if (typeof message !== "object" || message === null)
+                            return "object expected";
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $util.recursionLimit)
+                            return "max depth exceeded";
+                        if (message.fileName != null && $Object.hasOwnProperty.call(message, "fileName"))
+                            if (!$util.isString(message.fileName))
+                                return "fileName: string expected";
+                        if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
+                            if (!(message.fileSha256 && typeof message.fileSha256.length === "number" || $util.isString(message.fileSha256)))
+                                return "fileSha256: buffer expected";
+                        if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype"))
+                            if (!$util.isString(message.mimetype))
+                                return "mimetype: string expected";
+                        if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform"))
+                            if (!(message.waveform && typeof message.waveform.length === "number" || $util.isString(message.waveform)))
+                                return "waveform: buffer expected";
+                        return null;
+                    };
+
+                    /**
+                     * Creates an Audio message from a plain object. Also converts values to their respective internal types.
+                     * @function fromObject
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {Object.<string,*>} object Plain object
+                     * @returns {proto.Message.StickerPackMessage.Sticker.Audio} Audio
+                     */
+                    Audio.fromObject = function (object, _depth) {
+                        if (object instanceof $root.proto.Message.StickerPackMessage.Sticker.Audio)
+                            return object;
+                        if (!$util.isObject(object))
+                            throw $TypeError(".proto.Message.StickerPackMessage.Sticker.Audio: object expected");
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        let message = new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+                        if (object.fileName != null)
+                            message.fileName = $String(object.fileName);
+                        if (object.fileSha256 != null)
+                            if (typeof object.fileSha256 === "string")
+                                $util.base64.decode(object.fileSha256, message.fileSha256 = $util.newBuffer($util.base64.length(object.fileSha256)), 0);
+                            else if (object.fileSha256.length >= 0)
+                                message.fileSha256 = object.fileSha256;
+                        if (object.mimetype != null)
+                            message.mimetype = $String(object.mimetype);
+                        if (object.waveform != null)
+                            if (typeof object.waveform === "string")
+                                $util.base64.decode(object.waveform, message.waveform = $util.newBuffer($util.base64.length(object.waveform)), 0);
+                            else if (object.waveform.length >= 0)
+                                message.waveform = object.waveform;
+                        return message;
+                    };
+
+                    /**
+                     * Creates a plain object from an Audio message. Also converts values to other types if specified.
+                     * @function toObject
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {proto.Message.StickerPackMessage.Sticker.Audio} message Audio
+                     * @param {$protobuf.IConversionOptions} [options] Conversion options
+                     * @returns {Object.<string,*>} Plain object
+                     */
+                    Audio.toObject = function (message, options, _depth) {
+                        if (!options)
+                            options = {};
+                        if (_depth === $undefined)
+                            _depth = 0;
+                        if (_depth > $util.recursionLimit)
+                            throw $Error("max depth exceeded");
+                        let object = {};
+                        if (options.defaults) {
+                            object.fileName = "";
+                            if (options.bytes === $String)
+                                object.fileSha256 = "";
+                            else {
+                                object.fileSha256 = [];
+                                if (options.bytes !== $Array)
+                                    object.fileSha256 = $util.newBuffer(object.fileSha256);
+                            }
+                            object.mimetype = "";
+                            if (options.bytes === $String)
+                                object.waveform = "";
+                            else {
+                                object.waveform = [];
+                                if (options.bytes !== $Array)
+                                    object.waveform = $util.newBuffer(object.waveform);
+                            }
+                        }
+                        if (message.fileName != null && $Object.hasOwnProperty.call(message, "fileName"))
+                            object.fileName = message.fileName;
+                        if (message.fileSha256 != null && $Object.hasOwnProperty.call(message, "fileSha256"))
+                            object.fileSha256 = options.bytes === $String ? $util.base64.encode(message.fileSha256, 0, message.fileSha256.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.fileSha256) : message.fileSha256;
+                        if (message.mimetype != null && $Object.hasOwnProperty.call(message, "mimetype"))
+                            object.mimetype = message.mimetype;
+                        if (message.waveform != null && $Object.hasOwnProperty.call(message, "waveform"))
+                            object.waveform = options.bytes === $String ? $util.base64.encode(message.waveform, 0, message.waveform.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.waveform) : message.waveform;
+                        return object;
+                    };
+
+                    /**
+                     * Converts this Audio to JSON.
+                     * @function toJSON
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @instance
+                     * @returns {Object.<string,*>} JSON object
+                     */
+                    Audio.prototype.toJSON = function() {
+                        return Audio.toObject(this, $protobuf.util.toJSONOptions);
+                    };
+
+                    /**
+                     * Gets the type url for Audio
+                     * @function getTypeUrl
+                     * @memberof proto.Message.StickerPackMessage.Sticker.Audio
+                     * @static
+                     * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+                     * @returns {string} The type url
+                     */
+                    Audio.getTypeUrl = function(prefix) {
+                        if (prefix === $undefined)
+                            prefix = "type.googleapis.com";
+                        return prefix + "/proto.Message.StickerPackMessage.Sticker.Audio";
+                    };
+
+                    return Audio;
+                })();
 
                 return Sticker;
             })();
@@ -171037,8 +173763,8 @@ export const proto = $root.proto = (() => {
              * Properties of a VpcRequestMessage.
              * @typedef {Object} proto.Message.VpcRequestMessage.$Properties
              * @property {number|null} [payloadSchemaVersion] VpcRequestMessage payloadSchemaVersion
-             * @property {string|null} [requestId] VpcRequestMessage requestId
              * @property {proto.Message.VpcRequestMessage.ScopeHint|null} [scopeHint] VpcRequestMessage scopeHint
+             * @property {Uint8Array|null} [token] VpcRequestMessage token
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -171079,20 +173805,20 @@ export const proto = $root.proto = (() => {
             VpcRequestMessage.prototype.payloadSchemaVersion = 0;
 
             /**
-             * VpcRequestMessage requestId.
-             * @member {string} requestId
-             * @memberof proto.Message.VpcRequestMessage
-             * @instance
-             */
-            VpcRequestMessage.prototype.requestId = "";
-
-            /**
              * VpcRequestMessage scopeHint.
              * @member {proto.Message.VpcRequestMessage.ScopeHint} scopeHint
              * @memberof proto.Message.VpcRequestMessage
              * @instance
              */
             VpcRequestMessage.prototype.scopeHint = 0;
+
+            /**
+             * VpcRequestMessage token.
+             * @member {Uint8Array} token
+             * @memberof proto.Message.VpcRequestMessage
+             * @instance
+             */
+            VpcRequestMessage.prototype.token = $util.newBuffer([]);
 
             /**
              * Creates a new VpcRequestMessage instance using the specified properties.
@@ -171128,10 +173854,10 @@ export const proto = $root.proto = (() => {
                     throw $Error("max depth exceeded");
                 if (message.payloadSchemaVersion != null && $Object.hasOwnProperty.call(message, "payloadSchemaVersion"))
                     writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.payloadSchemaVersion);
-                if (message.requestId != null && $Object.hasOwnProperty.call(message, "requestId"))
-                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.requestId);
                 if (message.scopeHint != null && $Object.hasOwnProperty.call(message, "scopeHint"))
                     writer.uint32(/* id 3, wireType 0 =*/24).int32(message.scopeHint);
+                if (message.token != null && $Object.hasOwnProperty.call(message, "token"))
+                    writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.token);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -171185,12 +173911,6 @@ export const proto = $root.proto = (() => {
                             message.payloadSchemaVersion = reader.uint32();
                             continue;
                         }
-                    case 2: {
-                            if (wireType !== 2)
-                                break;
-                            message.requestId = reader.string();
-                            continue;
-                        }
                     case 3: {
                             if (wireType !== 0)
                                 break;
@@ -171201,6 +173921,12 @@ export const proto = $root.proto = (() => {
                                 $util.makeProp(message, "$unknowns", false);
                                 (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
                             }
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 2)
+                                break;
+                            message.token = reader.bytes();
                             continue;
                         }
                     }
@@ -171249,9 +173975,6 @@ export const proto = $root.proto = (() => {
                 if (message.payloadSchemaVersion != null && $Object.hasOwnProperty.call(message, "payloadSchemaVersion"))
                     if (!$util.isInteger(message.payloadSchemaVersion))
                         return "payloadSchemaVersion: integer expected";
-                if (message.requestId != null && $Object.hasOwnProperty.call(message, "requestId"))
-                    if (!$util.isString(message.requestId))
-                        return "requestId: string expected";
                 if (message.scopeHint != null && $Object.hasOwnProperty.call(message, "scopeHint"))
                     switch (message.scopeHint) {
                     default:
@@ -171264,6 +173987,9 @@ export const proto = $root.proto = (() => {
                     case 5:
                         break;
                     }
+                if (message.token != null && $Object.hasOwnProperty.call(message, "token"))
+                    if (!(message.token && typeof message.token.length === "number" || $util.isString(message.token)))
+                        return "token: buffer expected";
                 return null;
             };
 
@@ -171287,8 +174013,6 @@ export const proto = $root.proto = (() => {
                 let message = new $root.proto.Message.VpcRequestMessage();
                 if (object.payloadSchemaVersion != null)
                     message.payloadSchemaVersion = object.payloadSchemaVersion >>> 0;
-                if (object.requestId != null)
-                    message.requestId = $String(object.requestId);
                 switch (object.scopeHint) {
                 case "UNKNOWN":
                 case 0:
@@ -171316,6 +174040,11 @@ export const proto = $root.proto = (() => {
                     break;
                 default:
                 }
+                if (object.token != null)
+                    if (typeof object.token === "string")
+                        $util.base64.decode(object.token, message.token = $util.newBuffer($util.base64.length(object.token)), 0);
+                    else if (object.token.length >= 0)
+                        message.token = object.token;
                 return message;
             };
 
@@ -171338,15 +174067,21 @@ export const proto = $root.proto = (() => {
                 let object = {};
                 if (options.defaults) {
                     object.payloadSchemaVersion = 0;
-                    object.requestId = "";
                     object.scopeHint = options.enums === $String ? "UNKNOWN" : 0;
+                    if (options.bytes === $String)
+                        object.token = "";
+                    else {
+                        object.token = [];
+                        if (options.bytes !== $Array)
+                            object.token = $util.newBuffer(object.token);
+                    }
                 }
                 if (message.payloadSchemaVersion != null && $Object.hasOwnProperty.call(message, "payloadSchemaVersion"))
                     object.payloadSchemaVersion = message.payloadSchemaVersion;
-                if (message.requestId != null && $Object.hasOwnProperty.call(message, "requestId"))
-                    object.requestId = message.requestId;
                 if (message.scopeHint != null && $Object.hasOwnProperty.call(message, "scopeHint"))
                     object.scopeHint = options.enums === $String ? $root.proto.Message.VpcRequestMessage.ScopeHint[message.scopeHint] === $undefined ? message.scopeHint : $root.proto.Message.VpcRequestMessage.ScopeHint[message.scopeHint] : message.scopeHint;
+                if (message.token != null && $Object.hasOwnProperty.call(message, "token"))
+                    object.token = options.bytes === $String ? $util.base64.encode(message.token, 0, message.token.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.token) : message.token;
                 return object;
             };
 
@@ -172834,7 +175569,6 @@ export const proto = $root.proto = (() => {
          * @property {Uint8Array|null} [associatedPrimaryIdentityKey] MessageContextInfo associatedPrimaryIdentityKey
          * @property {string|null} [teeContextAnchorMessageId] MessageContextInfo teeContextAnchorMessageId
          * @property {proto.ACP2Setting.$Properties|null} [acp2Setting] MessageContextInfo acp2Setting
-         * @property {boolean|null} [lightE2Ee] MessageContextInfo lightE2Ee
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -173036,14 +175770,6 @@ export const proto = $root.proto = (() => {
         MessageContextInfo.prototype.acp2Setting = null;
 
         /**
-         * MessageContextInfo lightE2Ee.
-         * @member {boolean} lightE2Ee
-         * @memberof proto.MessageContextInfo
-         * @instance
-         */
-        MessageContextInfo.prototype.lightE2Ee = false;
-
-        /**
          * Creates a new MessageContextInfo instance using the specified properties.
          * @function create
          * @memberof proto.MessageContextInfo
@@ -173118,8 +175844,6 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 20, wireType 2 =*/162).string(message.teeContextAnchorMessageId);
             if (message.acp2Setting != null && $Object.hasOwnProperty.call(message, "acp2Setting"))
                 $root.proto.ACP2Setting.encode(message.acp2Setting, writer.uint32(/* id 21, wireType 2 =*/170).fork(), _depth + 1).ldelim();
-            if (message.lightE2Ee != null && $Object.hasOwnProperty.call(message, "lightE2Ee"))
-                writer.uint32(/* id 22, wireType 0 =*/176).bool(message.lightE2Ee);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -173307,12 +176031,6 @@ export const proto = $root.proto = (() => {
                         message.acp2Setting = $root.proto.ACP2Setting.decode(reader, reader.uint32(), $undefined, _depth + 1, message.acp2Setting);
                         continue;
                     }
-                case 22: {
-                        if (wireType !== 0)
-                            break;
-                        message.lightE2Ee = reader.bool();
-                        continue;
-                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -173449,9 +176167,6 @@ export const proto = $root.proto = (() => {
                 if (error)
                     return "acp2Setting." + error;
             }
-            if (message.lightE2Ee != null && $Object.hasOwnProperty.call(message, "lightE2Ee"))
-                if (typeof message.lightE2Ee !== "boolean")
-                    return "lightE2Ee: boolean expected";
             return null;
         };
 
@@ -173577,8 +176292,6 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.MessageContextInfo.acp2Setting: object expected");
                 message.acp2Setting = $root.proto.ACP2Setting.fromObject(object.acp2Setting, _depth + 1);
             }
-            if (object.lightE2Ee != null)
-                message.lightE2Ee = $Boolean(object.lightE2Ee);
             return message;
         };
 
@@ -173652,7 +176365,6 @@ export const proto = $root.proto = (() => {
                 }
                 object.teeContextAnchorMessageId = "";
                 object.acp2Setting = null;
-                object.lightE2Ee = false;
             }
             if (message.deviceListMetadata != null && $Object.hasOwnProperty.call(message, "deviceListMetadata"))
                 object.deviceListMetadata = $root.proto.DeviceListMetadata.toObject(message.deviceListMetadata, options, _depth + 1);
@@ -173699,8 +176411,6 @@ export const proto = $root.proto = (() => {
                 object.teeContextAnchorMessageId = message.teeContextAnchorMessageId;
             if (message.acp2Setting != null && $Object.hasOwnProperty.call(message, "acp2Setting"))
                 object.acp2Setting = $root.proto.ACP2Setting.toObject(message.acp2Setting, options, _depth + 1);
-            if (message.lightE2Ee != null && $Object.hasOwnProperty.call(message, "lightE2Ee"))
-                object.lightE2Ee = message.lightE2Ee;
             return object;
         };
 
@@ -180054,6 +182764,7 @@ export const proto = $root.proto = (() => {
      * @property {number} COMMUNITY_NESTING_STATE_ACTION=99 COMMUNITY_NESTING_STATE_ACTION value
      * @property {number} SHARED_DEVICE_SECRET_ACTION=100 SHARED_DEVICE_SECRET_ACTION value
      * @property {number} HATCH_CVM_SECRET_ACTION=101 HATCH_CVM_SECRET_ACTION value
+     * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION=102 BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION value
      * @property {number} SHARE_OWN_PN=10001 SHARE_OWN_PN value
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
@@ -180155,6 +182866,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[99] = "COMMUNITY_NESTING_STATE_ACTION"] = 99;
         values[valuesById[100] = "SHARED_DEVICE_SECRET_ACTION"] = 100;
         values[valuesById[101] = "HATCH_CVM_SECRET_ACTION"] = 101;
+        values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -196486,6 +199198,7 @@ export const proto = $root.proto = (() => {
          * Properties of a ServerErrorReceipt.
          * @typedef {Object} proto.ServerErrorReceipt.$Properties
          * @property {string|null} [stanzaId] ServerErrorReceipt stanzaId
+         * @property {boolean|null} [keepMediaKey] ServerErrorReceipt keepMediaKey
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -196526,6 +199239,14 @@ export const proto = $root.proto = (() => {
         ServerErrorReceipt.prototype.stanzaId = "";
 
         /**
+         * ServerErrorReceipt keepMediaKey.
+         * @member {boolean} keepMediaKey
+         * @memberof proto.ServerErrorReceipt
+         * @instance
+         */
+        ServerErrorReceipt.prototype.keepMediaKey = false;
+
+        /**
          * Creates a new ServerErrorReceipt instance using the specified properties.
          * @function create
          * @memberof proto.ServerErrorReceipt
@@ -196559,6 +199280,8 @@ export const proto = $root.proto = (() => {
                 throw $Error("max depth exceeded");
             if (message.stanzaId != null && $Object.hasOwnProperty.call(message, "stanzaId"))
                 writer.uint32(/* id 1, wireType 2 =*/10).string(message.stanzaId);
+            if (message.keepMediaKey != null && $Object.hasOwnProperty.call(message, "keepMediaKey"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.keepMediaKey);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -196612,6 +199335,12 @@ export const proto = $root.proto = (() => {
                         message.stanzaId = reader.string();
                         continue;
                     }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.keepMediaKey = reader.bool();
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -196658,6 +199387,9 @@ export const proto = $root.proto = (() => {
             if (message.stanzaId != null && $Object.hasOwnProperty.call(message, "stanzaId"))
                 if (!$util.isString(message.stanzaId))
                     return "stanzaId: string expected";
+            if (message.keepMediaKey != null && $Object.hasOwnProperty.call(message, "keepMediaKey"))
+                if (typeof message.keepMediaKey !== "boolean")
+                    return "keepMediaKey: boolean expected";
             return null;
         };
 
@@ -196681,6 +199413,8 @@ export const proto = $root.proto = (() => {
             let message = new $root.proto.ServerErrorReceipt();
             if (object.stanzaId != null)
                 message.stanzaId = $String(object.stanzaId);
+            if (object.keepMediaKey != null)
+                message.keepMediaKey = $Boolean(object.keepMediaKey);
             return message;
         };
 
@@ -196701,10 +199435,14 @@ export const proto = $root.proto = (() => {
             if (_depth > $util.recursionLimit)
                 throw $Error("max depth exceeded");
             let object = {};
-            if (options.defaults)
+            if (options.defaults) {
                 object.stanzaId = "";
+                object.keepMediaKey = false;
+            }
             if (message.stanzaId != null && $Object.hasOwnProperty.call(message, "stanzaId"))
                 object.stanzaId = message.stanzaId;
+            if (message.keepMediaKey != null && $Object.hasOwnProperty.call(message, "keepMediaKey"))
+                object.keepMediaKey = message.keepMediaKey;
             return object;
         };
 
@@ -204254,6 +206992,375 @@ export const proto = $root.proto = (() => {
         return StatusPSA;
     })();
 
+    proto.StatusPixKey = (function() {
+
+        /**
+         * Properties of a StatusPixKey.
+         * @typedef {Object} proto.StatusPixKey.$Properties
+         * @property {string|null} [key] StatusPixKey key
+         * @property {proto.StatusPixKey.KeyType|null} [keyType] StatusPixKey keyType
+         * @property {string|null} [displayName] StatusPixKey displayName
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a StatusPixKey.
+         * @memberof proto
+         * @interface IStatusPixKey
+         * @augments proto.StatusPixKey.$Properties
+         * @deprecated Use proto.StatusPixKey.$Properties instead.
+         */
+
+        /**
+         * Shape of a StatusPixKey.
+         * @typedef {proto.StatusPixKey.$Properties} proto.StatusPixKey.$Shape
+         */
+
+        /**
+         * Constructs a new StatusPixKey.
+         * @memberof proto
+         * @classdesc Represents a StatusPixKey.
+         * @constructor
+         * @param {proto.StatusPixKey.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const StatusPixKey = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * StatusPixKey key.
+         * @member {string} key
+         * @memberof proto.StatusPixKey
+         * @instance
+         */
+        StatusPixKey.prototype.key = "";
+
+        /**
+         * StatusPixKey keyType.
+         * @member {proto.StatusPixKey.KeyType} keyType
+         * @memberof proto.StatusPixKey
+         * @instance
+         */
+        StatusPixKey.prototype.keyType = 0;
+
+        /**
+         * StatusPixKey displayName.
+         * @member {string} displayName
+         * @memberof proto.StatusPixKey
+         * @instance
+         */
+        StatusPixKey.prototype.displayName = "";
+
+        /**
+         * Creates a new StatusPixKey instance using the specified properties.
+         * @function create
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {proto.StatusPixKey.$Properties=} [properties] Properties to set
+         * @returns {proto.StatusPixKey} StatusPixKey instance
+         * @type {{
+         *   (properties: proto.StatusPixKey.$Shape): proto.StatusPixKey & proto.StatusPixKey.$Shape;
+         *   (properties?: proto.StatusPixKey.$Properties): proto.StatusPixKey;
+         * }}
+         */
+        StatusPixKey.create = function(properties) {
+            return new StatusPixKey(properties);
+        };
+
+        /**
+         * Encodes the specified StatusPixKey message. Does not implicitly {@link proto.StatusPixKey.verify|verify} messages.
+         * @function encode
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {proto.StatusPixKey.$Properties} message StatusPixKey message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StatusPixKey.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.key != null && $Object.hasOwnProperty.call(message, "key"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.key);
+            if (message.keyType != null && $Object.hasOwnProperty.call(message, "keyType"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.keyType);
+            if (message.displayName != null && $Object.hasOwnProperty.call(message, "displayName"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.displayName);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified StatusPixKey message, length delimited. Does not implicitly {@link proto.StatusPixKey.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {proto.StatusPixKey.$Properties} message StatusPixKey message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        StatusPixKey.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a StatusPixKey message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.StatusPixKey & proto.StatusPixKey.$Shape} StatusPixKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StatusPixKey.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.StatusPixKey(), value;
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.key = reader.string();
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        value = reader.int32();
+                        if ($root.proto.StatusPixKey.KeyType[value] !== $undefined)
+                            message.keyType = value;
+                        else if (!reader.discardUnknown) {
+                            $util.makeProp(message, "$unknowns", false);
+                            (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                        }
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.displayName = reader.string();
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a StatusPixKey message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.StatusPixKey & proto.StatusPixKey.$Shape} StatusPixKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        StatusPixKey.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a StatusPixKey message.
+         * @function verify
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        StatusPixKey.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            if (message.key != null && $Object.hasOwnProperty.call(message, "key"))
+                if (!$util.isString(message.key))
+                    return "key: string expected";
+            if (message.keyType != null && $Object.hasOwnProperty.call(message, "keyType"))
+                switch (message.keyType) {
+                default:
+                    return "keyType: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                    break;
+                }
+            if (message.displayName != null && $Object.hasOwnProperty.call(message, "displayName"))
+                if (!$util.isString(message.displayName))
+                    return "displayName: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a StatusPixKey message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.StatusPixKey} StatusPixKey
+         */
+        StatusPixKey.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.StatusPixKey)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.StatusPixKey: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.StatusPixKey();
+            if (object.key != null)
+                message.key = $String(object.key);
+            switch (object.keyType) {
+            case "UNKNOWN":
+            case 0:
+                message.keyType = 0;
+                break;
+            case "CPF":
+            case 1:
+                message.keyType = 1;
+                break;
+            case "CNPJ":
+            case 2:
+                message.keyType = 2;
+                break;
+            case "PHONE":
+            case 3:
+                message.keyType = 3;
+                break;
+            case "EMAIL":
+            case 4:
+                message.keyType = 4;
+                break;
+            case "EVP":
+            case 5:
+                message.keyType = 5;
+                break;
+            default:
+            }
+            if (object.displayName != null)
+                message.displayName = $String(object.displayName);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a StatusPixKey message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {proto.StatusPixKey} message StatusPixKey
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        StatusPixKey.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.key = "";
+                object.keyType = options.enums === $String ? "UNKNOWN" : 0;
+                object.displayName = "";
+            }
+            if (message.key != null && $Object.hasOwnProperty.call(message, "key"))
+                object.key = message.key;
+            if (message.keyType != null && $Object.hasOwnProperty.call(message, "keyType"))
+                object.keyType = options.enums === $String ? $root.proto.StatusPixKey.KeyType[message.keyType] === $undefined ? message.keyType : $root.proto.StatusPixKey.KeyType[message.keyType] : message.keyType;
+            if (message.displayName != null && $Object.hasOwnProperty.call(message, "displayName"))
+                object.displayName = message.displayName;
+            return object;
+        };
+
+        /**
+         * Converts this StatusPixKey to JSON.
+         * @function toJSON
+         * @memberof proto.StatusPixKey
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        StatusPixKey.prototype.toJSON = function() {
+            return StatusPixKey.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for StatusPixKey
+         * @function getTypeUrl
+         * @memberof proto.StatusPixKey
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        StatusPixKey.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.StatusPixKey";
+        };
+
+        /**
+         * KeyType enum.
+         * @name proto.StatusPixKey.KeyType
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} CPF=1 CPF value
+         * @property {number} CNPJ=2 CNPJ value
+         * @property {number} PHONE=3 PHONE value
+         * @property {number} EMAIL=4 EMAIL value
+         * @property {number} EVP=5 EVP value
+         */
+        StatusPixKey.KeyType = (function() {
+            const valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "CPF"] = 1;
+            values[valuesById[2] = "CNPJ"] = 2;
+            values[valuesById[3] = "PHONE"] = 3;
+            values[valuesById[4] = "EMAIL"] = 4;
+            values[valuesById[5] = "EVP"] = 5;
+            return values;
+        })();
+
+        return StatusPixKey;
+    })();
+
     proto.StickerMetadata = (function() {
 
         /**
@@ -205353,6 +208460,7 @@ export const proto = $root.proto = (() => {
          * @property {proto.SyncActionValue.CommunityNestingStateAction.$Properties|null} [communityNestingStateAction] SyncActionValue communityNestingStateAction
          * @property {proto.SyncActionValue.SharedDeviceSecretAction.$Properties|null} [sharedDeviceSecretAction] SyncActionValue sharedDeviceSecretAction
          * @property {proto.SyncActionValue.HatchCVMSecretAction.$Properties|null} [hatchCvmSecretAction] SyncActionValue hatchCvmSecretAction
+         * @property {proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null} [businessFolderChatPreferenceAction] SyncActionValue businessFolderChatPreferenceAction
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -205459,6 +208567,7 @@ export const proto = $root.proto = (() => {
          *   communityNestingStateAction?: proto.SyncActionValue.CommunityNestingStateAction.$Shape|null;
          *   sharedDeviceSecretAction?: proto.SyncActionValue.SharedDeviceSecretAction.$Shape|null;
          *   hatchCvmSecretAction?: proto.SyncActionValue.HatchCVMSecretAction.$Shape|null;
+         *   businessFolderChatPreferenceAction?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} proto.SyncActionValue.$Shape
          */
@@ -206215,6 +209324,14 @@ export const proto = $root.proto = (() => {
         SyncActionValue.prototype.hatchCvmSecretAction = null;
 
         /**
+         * SyncActionValue businessFolderChatPreferenceAction.
+         * @member {proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null|undefined} businessFolderChatPreferenceAction
+         * @memberof proto.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.businessFolderChatPreferenceAction = null;
+
+        /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @function create
          * @memberof proto.SyncActionValue
@@ -206430,6 +209547,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.SyncActionValue.SharedDeviceSecretAction.encode(message.sharedDeviceSecretAction, writer.uint32(/* id 100, wireType 2 =*/802).fork(), _depth + 1).ldelim();
             if (message.hatchCvmSecretAction != null && $Object.hasOwnProperty.call(message, "hatchCvmSecretAction"))
                 $root.proto.SyncActionValue.HatchCVMSecretAction.encode(message.hatchCvmSecretAction, writer.uint32(/* id 101, wireType 2 =*/810).fork(), _depth + 1).ldelim();
+            if (message.businessFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "businessFolderChatPreferenceAction"))
+                $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.encode(message.businessFolderChatPreferenceAction, writer.uint32(/* id 102, wireType 2 =*/818).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -207029,6 +210148,12 @@ export const proto = $root.proto = (() => {
                         message.hatchCvmSecretAction = $root.proto.SyncActionValue.HatchCVMSecretAction.decode(reader, reader.uint32(), $undefined, _depth + 1, message.hatchCvmSecretAction);
                         continue;
                     }
+                case 102: {
+                        if (wireType !== 2)
+                            break;
+                        message.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.decode(reader, reader.uint32(), $undefined, _depth + 1, message.businessFolderChatPreferenceAction);
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -207530,6 +210655,11 @@ export const proto = $root.proto = (() => {
                 if (error)
                     return "hatchCvmSecretAction." + error;
             }
+            if (message.businessFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "businessFolderChatPreferenceAction")) {
+                let error = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.verify(message.businessFolderChatPreferenceAction, _depth + 1);
+                if (error)
+                    return "businessFolderChatPreferenceAction." + error;
+            }
             return null;
         };
 
@@ -208015,6 +211145,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.SyncActionValue.hatchCvmSecretAction: object expected");
                 message.hatchCvmSecretAction = $root.proto.SyncActionValue.HatchCVMSecretAction.fromObject(object.hatchCvmSecretAction, _depth + 1);
             }
+            if (object.businessFolderChatPreferenceAction != null) {
+                if (!$util.isObject(object.businessFolderChatPreferenceAction))
+                    throw $TypeError(".proto.SyncActionValue.businessFolderChatPreferenceAction: object expected");
+                message.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.fromObject(object.businessFolderChatPreferenceAction, _depth + 1);
+            }
             return message;
         };
 
@@ -208132,6 +211267,7 @@ export const proto = $root.proto = (() => {
                 object.communityNestingStateAction = null;
                 object.sharedDeviceSecretAction = null;
                 object.hatchCvmSecretAction = null;
+                object.businessFolderChatPreferenceAction = null;
             }
             if (message.timestamp != null && $Object.hasOwnProperty.call(message, "timestamp"))
                 if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
@@ -208322,6 +211458,8 @@ export const proto = $root.proto = (() => {
                 object.sharedDeviceSecretAction = $root.proto.SyncActionValue.SharedDeviceSecretAction.toObject(message.sharedDeviceSecretAction, options, _depth + 1);
             if (message.hatchCvmSecretAction != null && $Object.hasOwnProperty.call(message, "hatchCvmSecretAction"))
                 object.hatchCvmSecretAction = $root.proto.SyncActionValue.HatchCVMSecretAction.toObject(message.hatchCvmSecretAction, options, _depth + 1);
+            if (message.businessFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "businessFolderChatPreferenceAction"))
+                object.businessFolderChatPreferenceAction = $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.toObject(message.businessFolderChatPreferenceAction, options, _depth + 1);
             return object;
         };
 
@@ -213488,6 +216626,310 @@ export const proto = $root.proto = (() => {
             return BusinessFolderActivationAction;
         })();
 
+        SyncActionValue.BusinessFolderChatPreferenceAction = (function() {
+
+            /**
+             * Properties of a BusinessFolderChatPreferenceAction.
+             * @typedef {Object} proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties
+             * @property {proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference|null} [preference] BusinessFolderChatPreferenceAction preference
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a BusinessFolderChatPreferenceAction.
+             * @memberof proto.SyncActionValue
+             * @interface IBusinessFolderChatPreferenceAction
+             * @augments proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties
+             * @deprecated Use proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties instead.
+             */
+
+            /**
+             * Shape of a BusinessFolderChatPreferenceAction.
+             * @typedef {proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties} proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape
+             */
+
+            /**
+             * Constructs a new BusinessFolderChatPreferenceAction.
+             * @memberof proto.SyncActionValue
+             * @classdesc Represents a BusinessFolderChatPreferenceAction.
+             * @constructor
+             * @param {proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const BusinessFolderChatPreferenceAction = function (properties) {
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * BusinessFolderChatPreferenceAction preference.
+             * @member {proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference} preference
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @instance
+             */
+            BusinessFolderChatPreferenceAction.prototype.preference = 0;
+
+            /**
+             * Creates a new BusinessFolderChatPreferenceAction instance using the specified properties.
+             * @function create
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties=} [properties] Properties to set
+             * @returns {proto.SyncActionValue.BusinessFolderChatPreferenceAction} BusinessFolderChatPreferenceAction instance
+             * @type {{
+             *   (properties: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape): proto.SyncActionValue.BusinessFolderChatPreferenceAction & proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape;
+             *   (properties?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties): proto.SyncActionValue.BusinessFolderChatPreferenceAction;
+             * }}
+             */
+            BusinessFolderChatPreferenceAction.create = function(properties) {
+                return new BusinessFolderChatPreferenceAction(properties);
+            };
+
+            /**
+             * Encodes the specified BusinessFolderChatPreferenceAction message. Does not implicitly {@link proto.SyncActionValue.BusinessFolderChatPreferenceAction.verify|verify} messages.
+             * @function encode
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties} message BusinessFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            BusinessFolderChatPreferenceAction.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).int32(message.preference);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified BusinessFolderChatPreferenceAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.BusinessFolderChatPreferenceAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties} message BusinessFolderChatPreferenceAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            BusinessFolderChatPreferenceAction.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a BusinessFolderChatPreferenceAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.SyncActionValue.BusinessFolderChatPreferenceAction & proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape} BusinessFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            BusinessFolderChatPreferenceAction.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end = length === $undefined ? reader.len : reader.pos + length, message = _target || new $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction(), value;
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            value = reader.int32();
+                            if ($root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference[value] !== $undefined)
+                                message.preference = value;
+                            else if (!reader.discardUnknown) {
+                                $util.makeProp(message, "$unknowns", false);
+                                (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                            }
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a BusinessFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.SyncActionValue.BusinessFolderChatPreferenceAction & proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape} BusinessFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            BusinessFolderChatPreferenceAction.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.uint32());
+            };
+
+            /**
+             * Verifies a BusinessFolderChatPreferenceAction message.
+             * @function verify
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            BusinessFolderChatPreferenceAction.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference"))
+                    switch (message.preference) {
+                    default:
+                        return "preference: enum value expected";
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                        break;
+                    }
+                return null;
+            };
+
+            /**
+             * Creates a BusinessFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.SyncActionValue.BusinessFolderChatPreferenceAction} BusinessFolderChatPreferenceAction
+             */
+            BusinessFolderChatPreferenceAction.fromObject = function (object, _depth) {
+                if (object instanceof $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".proto.SyncActionValue.BusinessFolderChatPreferenceAction: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction();
+                switch (object.preference) {
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN":
+                case 0:
+                    message.preference = 0;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC":
+                case 1:
+                    message.preference = 1;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX":
+                case 2:
+                    message.preference = 2;
+                    break;
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS":
+                case 3:
+                    message.preference = 3;
+                    break;
+                default:
+                }
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a BusinessFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {proto.SyncActionValue.BusinessFolderChatPreferenceAction} message BusinessFolderChatPreferenceAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            BusinessFolderChatPreferenceAction.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.defaults)
+                    object.preference = options.enums === $String ? "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN" : 0;
+                if (message.preference != null && $Object.hasOwnProperty.call(message, "preference"))
+                    object.preference = options.enums === $String ? $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference[message.preference] === $undefined ? message.preference : $root.proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference[message.preference] : message.preference;
+                return object;
+            };
+
+            /**
+             * Converts this BusinessFolderChatPreferenceAction to JSON.
+             * @function toJSON
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            BusinessFolderChatPreferenceAction.prototype.toJSON = function() {
+                return BusinessFolderChatPreferenceAction.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for BusinessFolderChatPreferenceAction
+             * @function getTypeUrl
+             * @memberof proto.SyncActionValue.BusinessFolderChatPreferenceAction
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            BusinessFolderChatPreferenceAction.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.SyncActionValue.BusinessFolderChatPreferenceAction";
+            };
+
+            /**
+             * BusinessFolderChatPreference enum.
+             * @name proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
+             * @enum {number}
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC=1 BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX=2 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS=3 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS value
+             */
+            BusinessFolderChatPreferenceAction.BusinessFolderChatPreference = (function() {
+                const valuesById = $Object.create(null), values = $Object.create(valuesById);
+                values[valuesById[0] = "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
+                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC"] = 1;
+                values[valuesById[2] = "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX"] = 2;
+                values[valuesById[3] = "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS"] = 3;
+                return values;
+            })();
+
+            return BusinessFolderChatPreferenceAction;
+        })();
+
         SyncActionValue.CallLogAction = (function() {
 
             /**
@@ -215103,6 +218545,7 @@ export const proto = $root.proto = (() => {
              * @property {string|null} [pnJid] ContactAction pnJid
              * @property {string|null} [username] ContactAction username
              * @property {string|null} [birthday] ContactAction birthday
+             * @property {number|null} [nonE2EeType] ContactAction nonE2EeType
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -215191,6 +218634,14 @@ export const proto = $root.proto = (() => {
             ContactAction.prototype.birthday = "";
 
             /**
+             * ContactAction nonE2EeType.
+             * @member {number} nonE2EeType
+             * @memberof proto.SyncActionValue.ContactAction
+             * @instance
+             */
+            ContactAction.prototype.nonE2EeType = 0;
+
+            /**
              * Creates a new ContactAction instance using the specified properties.
              * @function create
              * @memberof proto.SyncActionValue.ContactAction
@@ -215236,6 +218687,8 @@ export const proto = $root.proto = (() => {
                     writer.uint32(/* id 6, wireType 2 =*/50).string(message.username);
                 if (message.birthday != null && $Object.hasOwnProperty.call(message, "birthday"))
                     writer.uint32(/* id 7, wireType 2 =*/58).string(message.birthday);
+                if (message.nonE2EeType != null && $Object.hasOwnProperty.call(message, "nonE2EeType"))
+                    writer.uint32(/* id 8, wireType 0 =*/64).int32(message.nonE2EeType);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -215325,6 +218778,12 @@ export const proto = $root.proto = (() => {
                             message.birthday = reader.string();
                             continue;
                         }
+                    case 8: {
+                            if (wireType !== 0)
+                                break;
+                            message.nonE2EeType = reader.int32();
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -215389,6 +218848,9 @@ export const proto = $root.proto = (() => {
                 if (message.birthday != null && $Object.hasOwnProperty.call(message, "birthday"))
                     if (!$util.isString(message.birthday))
                         return "birthday: string expected";
+                if (message.nonE2EeType != null && $Object.hasOwnProperty.call(message, "nonE2EeType"))
+                    if (!$util.isInteger(message.nonE2EeType))
+                        return "nonE2EeType: integer expected";
                 return null;
             };
 
@@ -215424,6 +218886,8 @@ export const proto = $root.proto = (() => {
                     message.username = $String(object.username);
                 if (object.birthday != null)
                     message.birthday = $String(object.birthday);
+                if (object.nonE2EeType != null)
+                    message.nonE2EeType = object.nonE2EeType | 0;
                 return message;
             };
 
@@ -215452,6 +218916,7 @@ export const proto = $root.proto = (() => {
                     object.pnJid = "";
                     object.username = "";
                     object.birthday = "";
+                    object.nonE2EeType = 0;
                 }
                 if (message.fullName != null && $Object.hasOwnProperty.call(message, "fullName"))
                     object.fullName = message.fullName;
@@ -215467,6 +218932,8 @@ export const proto = $root.proto = (() => {
                     object.username = message.username;
                 if (message.birthday != null && $Object.hasOwnProperty.call(message, "birthday"))
                     object.birthday = message.birthday;
+                if (message.nonE2EeType != null && $Object.hasOwnProperty.call(message, "nonE2EeType"))
+                    object.nonE2EeType = message.nonE2EeType;
                 return object;
             };
 
@@ -222270,6 +225737,7 @@ export const proto = $root.proto = (() => {
              * @property {string|null} [firstName] LidContactAction firstName
              * @property {string|null} [username] LidContactAction username
              * @property {string|null} [birthday] LidContactAction birthday
+             * @property {number|null} [nonE2EeType] LidContactAction nonE2EeType
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -222334,6 +225802,14 @@ export const proto = $root.proto = (() => {
             LidContactAction.prototype.birthday = "";
 
             /**
+             * LidContactAction nonE2EeType.
+             * @member {number} nonE2EeType
+             * @memberof proto.SyncActionValue.LidContactAction
+             * @instance
+             */
+            LidContactAction.prototype.nonE2EeType = 0;
+
+            /**
              * Creates a new LidContactAction instance using the specified properties.
              * @function create
              * @memberof proto.SyncActionValue.LidContactAction
@@ -222373,6 +225849,8 @@ export const proto = $root.proto = (() => {
                     writer.uint32(/* id 3, wireType 2 =*/26).string(message.username);
                 if (message.birthday != null && $Object.hasOwnProperty.call(message, "birthday"))
                     writer.uint32(/* id 4, wireType 2 =*/34).string(message.birthday);
+                if (message.nonE2EeType != null && $Object.hasOwnProperty.call(message, "nonE2EeType"))
+                    writer.uint32(/* id 5, wireType 0 =*/40).int32(message.nonE2EeType);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -222444,6 +225922,12 @@ export const proto = $root.proto = (() => {
                             message.birthday = reader.string();
                             continue;
                         }
+                    case 5: {
+                            if (wireType !== 0)
+                                break;
+                            message.nonE2EeType = reader.int32();
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -222499,6 +225983,9 @@ export const proto = $root.proto = (() => {
                 if (message.birthday != null && $Object.hasOwnProperty.call(message, "birthday"))
                     if (!$util.isString(message.birthday))
                         return "birthday: string expected";
+                if (message.nonE2EeType != null && $Object.hasOwnProperty.call(message, "nonE2EeType"))
+                    if (!$util.isInteger(message.nonE2EeType))
+                        return "nonE2EeType: integer expected";
                 return null;
             };
 
@@ -222528,6 +226015,8 @@ export const proto = $root.proto = (() => {
                     message.username = $String(object.username);
                 if (object.birthday != null)
                     message.birthday = $String(object.birthday);
+                if (object.nonE2EeType != null)
+                    message.nonE2EeType = object.nonE2EeType | 0;
                 return message;
             };
 
@@ -222553,6 +226042,7 @@ export const proto = $root.proto = (() => {
                     object.firstName = "";
                     object.username = "";
                     object.birthday = "";
+                    object.nonE2EeType = 0;
                 }
                 if (message.fullName != null && $Object.hasOwnProperty.call(message, "fullName"))
                     object.fullName = message.fullName;
@@ -222562,6 +226052,8 @@ export const proto = $root.proto = (() => {
                     object.username = message.username;
                 if (message.birthday != null && $Object.hasOwnProperty.call(message, "birthday"))
                     object.birthday = message.birthday;
+                if (message.nonE2EeType != null && $Object.hasOwnProperty.call(message, "nonE2EeType"))
+                    object.nonE2EeType = message.nonE2EeType;
                 return object;
             };
 
@@ -252402,6 +255894,7 @@ export const proto = $root.proto = (() => {
                 case 289:
                 case 290:
                 case 291:
+                case 292:
                 case 293:
                     break;
                 }
@@ -253855,6 +257348,10 @@ export const proto = $root.proto = (() => {
             case 291:
                 message.messageStubType = 291;
                 break;
+            case "POLL_OPTION_ADDED":
+            case 292:
+                message.messageStubType = 292;
+                break;
             case "GROUP_CUSTOM_REACTIONS":
             case 293:
                 message.messageStubType = 293;
@@ -254875,6 +258372,7 @@ export const proto = $root.proto = (() => {
          * @property {number} SPLIT_PAYMENT_MARKED_AS_PAID=289 SPLIT_PAYMENT_MARKED_AS_PAID value
          * @property {number} POLL_OPTIONS_REMOVED=290 POLL_OPTIONS_REMOVED value
          * @property {number} POLL_ADDED_OPTION_REMOVED=291 POLL_ADDED_OPTION_REMOVED value
+         * @property {number} POLL_OPTION_ADDED=292 POLL_OPTION_ADDED value
          * @property {number} GROUP_CUSTOM_REACTIONS=293 GROUP_CUSTOM_REACTIONS value
          */
         WebMessageInfo.StubType = (function() {
@@ -255146,6 +258644,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[289] = "SPLIT_PAYMENT_MARKED_AS_PAID"] = 289;
             values[valuesById[290] = "POLL_OPTIONS_REMOVED"] = 290;
             values[valuesById[291] = "POLL_ADDED_OPTION_REMOVED"] = 291;
+            values[valuesById[292] = "POLL_OPTION_ADDED"] = 292;
             values[valuesById[293] = "GROUP_CUSTOM_REACTIONS"] = 293;
             return values;
         })();
