@@ -1,5 +1,5 @@
 // Based on velowa (https://github.com/7ucg/velowa) by Baron - velowa License
-import { CallEngine, RelayChannel, type VoipConfig } from '@skidy89/signal-protocol'
+import { CallEngine, RelayChannel, type VoipConfig, type VoipOutput } from '@skidy89/signal-protocol'
 import { spawn } from 'node:child_process'
 import { Duplex, type DuplexOptions } from 'node:stream'
 import { createSocket, type Socket } from 'node:dgram'
@@ -212,14 +212,18 @@ export class CallMediaStream extends Duplex {
 				else this.#audio[0] = first.subarray(length)
 			}
 		}
-		const pcm = Array.from(frame, sample =>
-			Math.max(-32768, Math.min(32767, Math.round(sample * (this.#paused ? 0 : this.#gain))))
-		)
+		for (let i = 0; i < frame.length; i++) {
+			frame[i] = Math.max(-32768, Math.min(32767, Math.round(frame[i]! * (this.#paused ? 0 : this.#gain))))
+		}
 		if (this.#encoder?.stdin) {
-			this.#encoder.stdin.write(Buffer.from(Int16Array.from(pcm).buffer))
+			this.#encoder.stdin.write(Buffer.from(frame.buffer))
 			return
 		}
-		this.#engine.handleMicFrame(this.#now(), pcm)
+		// shortcut: the published addon still expects number[], remove the fallback after the native package is updated.
+		this.#engine.handleMicFrame(
+			this.#now(),
+			'pump' in this.#channel ? (frame as unknown as number[]) : Array.from(frame)
+		)
 		this.#pcmFramesSent++
 		this.#drain()
 	}
@@ -338,7 +342,21 @@ export class CallMediaStream extends Duplex {
 		const now = this.#now()
 		for (let i = 0; i < 1000; i++) {
 			let moved = false
-			for (let packet = this.#channel.pollTransmit(); packet; packet = this.#channel.pollTransmit()) {
+			let pump: { transmit: Buffer[]; outputs: VoipOutput[] }
+			try {
+				pump = this.#started
+					? 'pump' in this.#channel
+						? (
+								this.#channel as RelayChannel & {
+									pump(engine: CallEngine, now: number): { transmit: Buffer[]; outputs: VoipOutput[] }
+								}
+							).pump(this.#engine, now)
+						: this.#pumpLegacy(now)
+					: { transmit: [], outputs: [] }
+			} catch (error) {
+				return this.destroy(new Error(`Call relay: ${error}`))
+			}
+			for (const packet of this.#started ? pump.transmit : this.#drainHandshake()) {
 				moved = true
 				this.#socket.send(packet, this.#relay.port, this.#relay.address, error => {
 					if (error) {
@@ -356,64 +374,54 @@ export class CallMediaStream extends Duplex {
 				this.#engine.start(now, Date.now())
 				moved = true
 			}
-			for (let packet = this.#channel.pollInbound(); packet; packet = this.#channel.pollInbound()) {
-				this.#engine.handleRelayPacket(now, packet)
-				moved = true
-			}
 			if (this.#started && this.#engine.isAllocated()) this.#markConnected(now)
 			if (this.#started) {
-				const output = this.#engine.pollOutput()
-				if (output.kind) moved = true
-				if (output.kind === 1 && output.data) {
-					const error = this.#channel.write(now, output.data)
-					if (error) {
-						this.logger?.error({ error }, 'Failed to write engine output to relay channel')
-						return this.destroy(new Error(`Call relay: ${error}`))
+				for (const output of pump.outputs) {
+					if (output.kind) moved = true
+					if (output.kind === 2 && output.pcm?.length) {
+						this.#incomingPcmFrames++
+						const samples = output.pcm
+						const pcm =
+							samples instanceof Int16Array
+								? Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength)
+								: Buffer.from(Int16Array.from(samples).buffer)
+						this.#readQueue.push(pcm)
+						this.#readQueueBytes += pcm.length
+						if (this.#readQueueBytes > MAX_QUEUED_AUDIO_BYTES) {
+							this.logger?.debug(
+								{ queuedBytes: this.#readQueueBytes, maxBytes: MAX_QUEUED_AUDIO_BYTES },
+								'Incoming audio queue is full, dropping oldest audio'
+							)
+						}
+						while (this.#readQueueBytes > MAX_QUEUED_AUDIO_BYTES) {
+							const dropped = this.#readQueue.shift()!.length
+							this.#readQueueBytes -= dropped
+							this.#incomingDroppedBytes += dropped
+						}
+						this._read()
+						moved = true
+					} else if (output.kind === 3 && output.event) {
+						this.logger?.info({ event: output.event }, 'Media event received')
+						this.emit('media-event', output.event)
+						if (output.event === 'MediaConnected' || output.event === 'RelayAllocated') {
+							this.#markConnected(now, output.event)
+						}
+						if (
+							output.event === 'RelayAllocateFailed' ||
+							output.event === 'RelayAllocateTimedOut' ||
+							output.event === 'MediaSetupFailed'
+						) {
+							this.logger?.error({ event: output.event }, 'Call media setup failed')
+							this.destroy(new Error(`Call media setup failed: ${output.event}`))
+							return
+						}
+					} else if (output.kind === 4 && output.data) {
+						const frame = output.data
+						this.logger?.trace({ bytes: frame.length }, 'Received video frame from peer')
+						this.#onVideo?.(frame)
+						this.emit('video', frame)
+						moved = true
 					}
-					moved = true
-				} else if (output.kind === 2 && output.pcm?.length) {
-					this.#incomingPcmFrames++
-					const pcm = Buffer.allocUnsafe(output.pcm.length * 2)
-					for (let j = 0; j < output.pcm.length; j++) {
-						const sample = Math.max(-32768, Math.min(32767, Math.round(output.pcm[j]!)))
-						pcm.writeInt16LE(sample, j * 2)
-					}
-					this.#readQueue.push(pcm)
-					this.#readQueueBytes += pcm.length
-					if (this.#readQueueBytes > MAX_QUEUED_AUDIO_BYTES) {
-						this.logger?.debug(
-							{ queuedBytes: this.#readQueueBytes, maxBytes: MAX_QUEUED_AUDIO_BYTES },
-							'Incoming audio queue is full, dropping oldest audio'
-						)
-					}
-					while (this.#readQueueBytes > MAX_QUEUED_AUDIO_BYTES) {
-						const dropped = this.#readQueue.shift()!.length
-						this.#readQueueBytes -= dropped
-						this.#incomingDroppedBytes += dropped
-					}
-					this._read()
-					moved = true
-				} else if (output.kind === 3 && output.event) {
-					this.logger?.info({ event: output.event }, 'Media event received')
-					this.emit('media-event', output.event)
-					if (output.event === 'MediaConnected' || output.event === 'RelayAllocated') {
-						this.#markConnected(now, output.event)
-					}
-					if (
-						output.event === 'RelayAllocateFailed' ||
-						output.event === 'RelayAllocateTimedOut' ||
-						output.event === 'MediaSetupFailed'
-					) {
-						this.logger?.error({ event: output.event }, 'Call media setup failed')
-						this.destroy(new Error(`Call media setup failed: ${output.event}`))
-						return
-					}
-				} else if (output.kind === 4 && output.data) {
-					const frame = Buffer.from(output.data)
-					this.logger?.trace({ bytes: frame.length }, 'Received video frame from peer')
-					this.#onVideo?.(frame)
-					this.emit('video', frame)
-					moved = true
 				}
 			}
 			if (!moved) break
@@ -439,6 +447,25 @@ export class CallMediaStream extends Duplex {
 				Math.max(0, Math.min(...timeouts) - this.#now())
 			)
 		}
+	}
+
+	*#drainHandshake(): Generator<Buffer> {
+		for (let packet = this.#channel.pollTransmit(); packet; packet = this.#channel.pollTransmit()) yield packet
+	}
+
+	#pumpLegacy(now: number): { transmit: Buffer[]; outputs: VoipOutput[] } {
+		const transmit: Buffer[] = []
+		for (const packet of this.#drainHandshake()) transmit.push(packet)
+		for (let packet = this.#channel.pollInbound(); packet; packet = this.#channel.pollInbound()) {
+			this.#engine.handleRelayPacket(now, packet)
+		}
+		const output = this.#engine.pollOutput()
+		if (output.kind === 1 && output.data) {
+			const error = this.#channel.write(now, output.data)
+			if (error) throw new Error(error)
+			for (const packet of this.#drainHandshake()) transmit.push(packet)
+		}
+		return { transmit, outputs: output.kind && output.kind !== 1 ? [output] : [] }
 	}
 
 	/** Send one H.264 Annex-B access unit; call `enableVideo()` first. */

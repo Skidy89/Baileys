@@ -25,6 +25,7 @@ const spawn = jest.fn(() => {
 const handleEncodedAudio = jest.fn()
 const handleMicFrame = jest.fn()
 const handleVideoFrame = jest.fn()
+const pump = jest.fn(() => ({ transmit: [], outputs: [] }))
 let relayOpen = false
 let engineAllocated = false
 const sockets: EventEmitter[] = []
@@ -42,6 +43,7 @@ const engine = {
 jest.unstable_mockModule('@skidy89/signal-protocol', () => ({
 	CallEngine: { create: () => engine },
 	RelayChannel: class {
+		pump = pump
 		isOpen() {
 			return relayOpen
 		}
@@ -88,6 +90,7 @@ describe('CallMediaStream startup', () => {
 		const media = new CallMediaStream({ engine: engine as never, relayIp: '127.0.0.1', relayPort: 5000 })
 		try {
 			await Promise.resolve()
+			expect(pump).toHaveBeenCalledWith(engine, expect.any(Number))
 			now = 70
 			jest.advanceTimersByTime(60)
 			now = 120
