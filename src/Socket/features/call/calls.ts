@@ -30,6 +30,8 @@ export type CallState = {
 	groupRelay?: BinaryNode
 	groupEpoch?: { transactionId: number; key: Buffer }
 	groupEpochTransaction?: number
+	groupLatencyTx?: string
+	groupHinted?: Set<string>
 	peerDevice?: string
 	videoRequest?: boolean
 }
@@ -42,6 +44,7 @@ export type GroupCallSnapshot = {
 	transactionId: number
 	media: string
 	rekeyRequested: boolean
+	rekeyOwed: boolean
 	hasRelay: boolean
 	epochRecipients: string[]
 	members: string[]
@@ -410,6 +413,57 @@ export const buildGroupEncRekey = (o: {
 		]
 	}
 }
+
+export const buildGroupRelayLatency = (
+	callId: string,
+	creator: string,
+	id: string,
+	transactionId: string,
+	relayName: string,
+	rtt: number,
+	address: Uint8Array
+): BinaryNode => {
+	if (!/^\d+$/.test(transactionId) || !relayName || address.length !== 6 || !Number.isFinite(rtt))
+		throw new Error('Invalid group relay latency report')
+	return {
+		tag: 'call',
+		attrs: { to: `${callId}@call`, id },
+		content: [
+			{
+				tag: 'relaylatency',
+				attrs: { 'call-id': callId, 'call-creator': creator, 'transaction-id': transactionId },
+				content: [
+					{
+						tag: 'te',
+						attrs: {
+							relay_name: relayName,
+							latency: String(0x2000000 + Math.min(0x1ffffff, Math.max(0, Math.round(rtt))))
+						},
+						content: address
+					}
+				]
+			}
+		]
+	}
+}
+
+export const buildGroupTransportHint = (callId: string, creator: string, to: string, id: string): BinaryNode => ({
+	tag: 'call',
+	attrs: { to, id },
+	content: [
+		{
+			tag: 'transport',
+			attrs: { 'call-id': callId, 'call-creator': creator, 'transport-message-type': '4' },
+			content: [{ tag: 'net', attrs: { medium: '2', protocol: '0' } }]
+		}
+	]
+})
+
+export const buildGroupMuteState = (callId: string, creator: string, id: string): BinaryNode => ({
+	tag: 'call',
+	attrs: { to: `${callId}@call`, id },
+	content: [{ tag: 'mute_v2', attrs: { 'call-id': callId, 'call-creator': creator, 'mute-state': '0' } }]
+})
 
 const bytes = (node: BinaryNode | undefined): Buffer | undefined => {
 	if (!node?.content) return undefined

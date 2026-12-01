@@ -1,6 +1,11 @@
 import { binaryUnmarshalPackedNode, GroupSession } from '@skidy89/signal-protocol'
 import { type BinaryNode } from '../../WABinary'
-import { packGroupCallNode } from '../../Socket/features/call/calls'
+import {
+	buildGroupRelayLatency,
+	buildGroupTransportHint,
+	buildGroupMuteState,
+	packGroupCallNode
+} from '../../Socket/features/call/calls'
 
 const callId = 'group-call'
 const creator = '100001:1@lid'
@@ -46,6 +51,26 @@ const groupInfo = (transactionId?: string): BinaryNode => ({
 })
 
 describe('native group call media contract', () => {
+	it('builds relay coordination messages for the group call service and participant', () => {
+		const address = Buffer.from([127, 0, 0, 1, 0x0d, 0x98])
+		const latency = buildGroupRelayLatency(callId, creator, 'id', '7', 'relay-a', 12.4, address)
+		expect(latency.attrs.to).toBe(`${callId}@call`)
+		expect((latency.content as BinaryNode[])[0]).toMatchObject({
+			tag: 'relaylatency',
+			attrs: { 'transaction-id': '7' },
+			content: [{ tag: 'te', attrs: { relay_name: 'relay-a', latency: String(0x2000000 + 12) }, content: address }]
+		})
+		expect(buildGroupTransportHint(callId, creator, self, 'id').content).toMatchObject([
+			{
+				tag: 'transport',
+				attrs: { 'transport-message-type': '4' },
+				content: [{ tag: 'net', attrs: { protocol: '0' } }]
+			}
+		])
+		expect(buildGroupMuteState(callId, creator, 'id').content).toMatchObject([
+			{ tag: 'mute_v2', attrs: { 'mute-state': '0' } }
+		])
+	})
 	it('accepts an incoming invite snapshot before relay media is ready', () => {
 		const session = new GroupSession(callId, creator, self)
 		const invite: BinaryNode = {
@@ -81,5 +106,19 @@ describe('native group call media contract', () => {
 		})
 		expect(session.pushToEngine(engine, 0)).toBeTruthy()
 		expect(engine.applyGroupEpoch(7, Buffer.alloc(32, 0x42))).toEqual(expect.any(String))
+	})
+
+	it('keeps an acknowledgement rekey request until the first ordered roster', () => {
+		const session = new GroupSession(callId, creator, self)
+		const requested = groupInfo()
+		requested.attrs.rekey = '1'
+		const ack: BinaryNode = { tag: 'ack', attrs: {}, content: [requested, relay] }
+		expect(JSON.parse(session.applyAck(packGroupCallNode(ack))).rekeyOwed).toBe(false)
+		const update: BinaryNode = {
+			tag: 'group_update',
+			attrs: { 'call-id': callId, 'call-creator': creator },
+			content: [groupInfo('7'), relay]
+		}
+		expect(JSON.parse(session.applyUpdate(packGroupCallNode(update))).rekeyOwed).toBe(true)
 	})
 })

@@ -106,6 +106,9 @@ import {
 	buildPreaccept,
 	buildTerminate,
 	buildGroupEncRekey,
+	buildGroupRelayLatency,
+	buildGroupTransportHint,
+	buildGroupMuteState,
 	buildVideoState,
 	getCallOfferEnc,
 	getCallKey,
@@ -190,6 +193,8 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		}
 		return false
 	}
+	const isGroupMember = async (call: CallState, jid: string) =>
+		(await Promise.all((call.groupState?.members ?? []).map(member => callUserMatches(jid, member)))).some(Boolean)
 
 	/** this mutex ensures that each retryRequest will wait for the previous one to finish */
 	const retryMutex = makeMutex()
@@ -737,11 +742,11 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			!call.groupSession ||
 			!state ||
 			!state.transactionId ||
-			state.transactionId === call.groupEpochTransaction
+			state.transactionId <= (call.groupEpochTransaction ?? 0)
 		)
 			return
-		if (!state.rekeyRequested && call.groupEpochTransaction !== undefined) return
-		const recipients = state.epochRecipients
+		if (!state.rekeyRequested && !state.rekeyOwed) return
+		const recipients = state.epochRecipients.filter(jid => state.members.includes(jidNormalizedUser(jid)))
 		if (!recipients.length) return
 		const epoch = randomBytes(32)
 		const clear = encodeWAMessage({ call: { callKey: epoch } })
@@ -785,6 +790,50 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		} finally {
 			epoch.fill(0)
 			clear.fill(0)
+		}
+	}
+
+	const reportGroupRelayLatency = async (call: CallState, relay: BinaryNode) => {
+		const transactionId = relay.attrs['transaction-id']
+		if (!transactionId || call.groupLatencyTx === transactionId) return
+		const seen = new Set<string>()
+		const reports = getBinaryNodeChildren(relay, 'te2').flatMap(endpoint => {
+			const name = endpoint.attrs.relay_name
+			if (!name || seen.has(name) || !(endpoint.content instanceof Uint8Array) || endpoint.content.length !== 6)
+				return []
+			seen.add(name)
+			return [
+				buildGroupRelayLatency(
+					call.callId,
+					call.creator,
+					generateMessageID(),
+					transactionId,
+					name,
+					Number(endpoint.attrs.c2r_rtt ?? 0) || 0,
+					endpoint.content
+				)
+			]
+		})
+		call.groupLatencyTx = transactionId
+		await Promise.all(reports.map(report => sendNode(report)))
+	}
+
+	const hintGroupTransport = async (call: CallState) => {
+		if (call.direction !== 'outgoing' || !call.groupState) return
+		const hinted = (call.groupHinted ??= new Set<string>())
+		const fresh = call.groupState.epochRecipients.filter(
+			jid => call.groupState!.members.includes(jidNormalizedUser(jid)) && !hinted.has(jid)
+		)
+		if (!fresh.length) return
+		for (const jid of fresh) hinted.add(jid)
+		try {
+			await Promise.all(
+				fresh.map(jid => sendNode(buildGroupTransportHint(call.callId, call.creator, jid, generateMessageID())))
+			)
+			await sendNode(buildGroupMuteState(call.callId, call.creator, generateMessageID()))
+		} catch (error) {
+			for (const jid of fresh) hinted.delete(jid)
+			throw error
 		}
 	}
 
@@ -957,6 +1006,8 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			)
 			call.groupRelay = getBinaryNodeChild(ack, 'relay')
 			if (call.groupRelay) attachGroupMedia(call, false)
+			await sendGroupEpoch(call)
+			void hintGroupTransport(call).catch(error => logger?.warn({ error, callId }, 'group transport hint failed'))
 			const beat = () =>
 				void sendNode({
 					tag: 'call',
@@ -2706,7 +2757,8 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 					current?.group &&
 					current.direction === 'outgoing' &&
 					call.from !== current.callId + '@call' &&
-					!current.devices.some(device => jidNormalizedUser(device) === jidNormalizedUser(call.from))
+					!current.devices.some(device => jidNormalizedUser(device) === jidNormalizedUser(call.from)) &&
+					!(await isGroupMember(current, call.from))
 				)
 					return
 				if (call.status === 'terminate') {
@@ -2792,6 +2844,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 							const groupState: GroupCallSnapshot = JSON.parse(
 								current.groupSession.applyUpdate(packGroupCallNode(action))
 							)
+							if (groupState.applied !== 'applied') return
 							current.groupState = groupState
 							logger?.debug(
 								{
@@ -2806,12 +2859,19 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 							)
 							const relay = getBinaryNodeChild(action, 'relay')
 							if (relay) current.groupRelay = relay
+							if (relay)
+								void reportGroupRelayLatency(current, relay).catch(error =>
+									logger?.warn({ error, callId: call.id }, 'group relay latency report failed')
+								)
 							const hadMedia = !!current.media
 							attachGroupMedia(current, current.direction === 'incoming')
 							if (hadMedia && current.groupEngine)
 								current.groupSession.pushToEngine(current.groupEngine, current.media?.elapsedMs ?? 0)
 							applyPendingGroupEpoch(current)
 							if (current.direction === 'outgoing') await sendGroupEpoch(current)
+							void hintGroupTransport(current).catch(error =>
+								logger?.warn({ error, callId: call.id }, 'group transport hint failed')
+							)
 						} catch (error) {
 							finishCall(current)
 							throw error
@@ -2820,8 +2880,8 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 				} else if (current?.groupSession && call.status === 'enc_rekey' && action) {
 					const transactionId = Number(action.attrs['transaction-id'])
 					if (Number.isInteger(transactionId) && transactionId > 0 && transactionId <= 0xffffffff) {
-						if (call.creator !== current.creator || !(await callUserMatches(call.from, current.creator)))
-							throw new Boom('Group epoch sender is not the call creator')
+						if (call.creator !== current.creator || !(await isGroupMember(current, call.from)))
+							throw new Boom('Group epoch sender is not a call participant')
 						const own = authState.creds.me
 						const enc = getCallOfferEnc(
 							action,
