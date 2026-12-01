@@ -230,7 +230,7 @@ export function makeLibSignalRepository(
 			return parsedKeys.transactWith({ records: [{ type: 'session', id: wireJid }] }, async () => {
 				const { type: sigType, body } = await cipher.encrypt(data as Buffer)
 				const type = sigType === 3 ? 'pkmsg' : 'msg'
-				return { type, ciphertext: Buffer.isBuffer(body) ? body : Buffer.from(body, 'binary') }
+				return { type, ciphertext: body }
 			})
 		},
 

@@ -219,11 +219,7 @@ export class CallMediaStream extends Duplex {
 			this.#encoder.stdin.write(Buffer.from(frame.buffer))
 			return
 		}
-		// shortcut: the published addon still expects number[], remove the fallback after the native package is updated.
-		this.#engine.handleMicFrame(
-			this.#now(),
-			'pump' in this.#channel ? (frame as unknown as number[]) : Array.from(frame)
-		)
+		this.#engine.handleMicFrame(this.#now(), frame)
 		this.#pcmFramesSent++
 		this.#drain()
 	}
@@ -344,15 +340,7 @@ export class CallMediaStream extends Duplex {
 			let moved = false
 			let pump: { transmit: Buffer[]; outputs: VoipOutput[] }
 			try {
-				pump = this.#started
-					? 'pump' in this.#channel
-						? (
-								this.#channel as RelayChannel & {
-									pump(engine: CallEngine, now: number): { transmit: Buffer[]; outputs: VoipOutput[] }
-								}
-							).pump(this.#engine, now)
-						: this.#pumpLegacy(now)
-					: { transmit: [], outputs: [] }
+				pump = this.#started ? this.#channel.pump(this.#engine, now) : { transmit: [], outputs: [] }
 			} catch (error) {
 				return this.destroy(new Error(`Call relay: ${error}`))
 			}
@@ -381,10 +369,7 @@ export class CallMediaStream extends Duplex {
 					if (output.kind === 2 && output.pcm?.length) {
 						this.#incomingPcmFrames++
 						const samples = output.pcm
-						const pcm =
-							samples instanceof Int16Array
-								? Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength)
-								: Buffer.from(Int16Array.from(samples).buffer)
+						const pcm = Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength)
 						this.#readQueue.push(pcm)
 						this.#readQueueBytes += pcm.length
 						if (this.#readQueueBytes > MAX_QUEUED_AUDIO_BYTES) {
@@ -451,21 +436,6 @@ export class CallMediaStream extends Duplex {
 
 	*#drainHandshake(): Generator<Buffer> {
 		for (let packet = this.#channel.pollTransmit(); packet; packet = this.#channel.pollTransmit()) yield packet
-	}
-
-	#pumpLegacy(now: number): { transmit: Buffer[]; outputs: VoipOutput[] } {
-		const transmit: Buffer[] = []
-		for (const packet of this.#drainHandshake()) transmit.push(packet)
-		for (let packet = this.#channel.pollInbound(); packet; packet = this.#channel.pollInbound()) {
-			this.#engine.handleRelayPacket(now, packet)
-		}
-		const output = this.#engine.pollOutput()
-		if (output.kind === 1 && output.data) {
-			const error = this.#channel.write(now, output.data)
-			if (error) throw new Error(error)
-			for (const packet of this.#drainHandshake()) transmit.push(packet)
-		}
-		return { transmit, outputs: output.kind && output.kind !== 1 ? [output] : [] }
 	}
 
 	/** Send one H.264 Annex-B access unit; call `enableVideo()` first. */
