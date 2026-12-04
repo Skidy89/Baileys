@@ -1,6 +1,8 @@
 import { proto } from '../../../WAProto/index.js';
 import type { ILogger } from '../logger.js';
 export type RichResponseFragment = {
+    submessage: proto.AIRichResponseSubMessage.$Properties;
+} | {
     text: string;
 } | {
     table: string[][];
@@ -26,6 +28,9 @@ export type RichResponseFragment = {
 };
 export type RichResponseMessageContent = {
     richResponse: RichResponseFragment[];
+    messageType?: proto.AIRichResponseMessageType;
+    unifiedResponse?: proto.AIRichResponseUnifiedResponse.$Properties;
+    originalRecipientMetadata?: proto.AIRichResponseUnifiedResponse.$Properties;
     /** Additional Unified Response primitives, passed through without changing their fields. */
     unifiedPrimitives?: (Record<string, unknown> & {
         __typename: string;

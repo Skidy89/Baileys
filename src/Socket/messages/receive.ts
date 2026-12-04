@@ -2941,8 +2941,8 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			onUnexpectedError(error instanceof Error ? error : new Error(String(error)), 'processing call stanza')
 		}
 	})
-	ws.on('CB:status', (node: BinaryNode) => {
-		sendMessageAck(node).catch(error => onUnexpectedError(error, 'acking status'))
+	ws.on('CB:status', async (node: BinaryNode) => {
+		await processNode('message', node, 'processing status', handleMessage)
 	})
 	ws.on('CB:ack,class:message', (node: BinaryNode) => {
 		handleBadAck(node).catch(error => onUnexpectedError(error, 'handling bad ack'))

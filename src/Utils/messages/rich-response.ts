@@ -3,6 +3,7 @@ import { proto } from '../../../WAProto/index.js'
 import type { ILogger } from '../logger'
 
 export type RichResponseFragment =
+	| { submessage: proto.AIRichResponseSubMessage.$Properties }
 	| { text: string }
 	| { table: string[][]; title?: string; hasHeader?: boolean }
 	| { code: string; language?: string }
@@ -16,6 +17,9 @@ export type RichResponseFragment =
 
 export type RichResponseMessageContent = {
 	richResponse: RichResponseFragment[]
+	messageType?: proto.AIRichResponseMessageType
+	unifiedResponse?: proto.AIRichResponseUnifiedResponse.$Properties
+	originalRecipientMetadata?: proto.AIRichResponseUnifiedResponse.$Properties
 	/** Additional Unified Response primitives, passed through without changing their fields. */
 	unifiedPrimitives?: (Record<string, unknown> & { __typename: string })[]
 	contextInfo?: proto.IContextInfo
@@ -25,6 +29,7 @@ export type RichResponseMessageContent = {
 export const generateRichResponseMessage = (content: RichResponseMessageContent, logger?: ILogger): proto.IMessage => {
 	const responseId = randomUUID()
 	const submessages: proto.AIRichResponseSubMessage.$Properties[] = content.richResponse.map(fragment => {
+		if ('submessage' in fragment) return fragment.submessage
 		if ('text' in fragment) {
 			return { messageType: proto.AIRichResponseSubMessageType.AI_RICH_RESPONSE_TEXT, messageText: fragment.text }
 		}
@@ -127,10 +132,11 @@ export const generateRichResponseMessage = (content: RichResponseMessageContent,
 		sections.push({ view_model: { primitive, __typename: 'GenAISingleLayoutViewModel' } })
 	}
 	const richResponse = proto.AIRichResponseMessage.create({
-		messageType: proto.AIRichResponseMessageType.AI_RICH_RESPONSE_TYPE_STANDARD,
+		messageType: content.messageType ?? proto.AIRichResponseMessageType.AI_RICH_RESPONSE_TYPE_STANDARD,
 		submessages,
-		unifiedResponse: { data: Buffer.from(JSON.stringify({ response_id: responseId, sections })) },
-		contextInfo: content.contextInfo
+		unifiedResponse: content.unifiedResponse ?? { data: Buffer.from(JSON.stringify({ response_id: responseId, sections })) },
+		contextInfo: content.contextInfo,
+		originalRecipientMetadata: content.originalRecipientMetadata
 	})
 	logger?.debug(
 		{ responseId, fragmentCount: submessages.length, unifiedPrimitiveCount: content.unifiedPrimitives?.length || 0 },
