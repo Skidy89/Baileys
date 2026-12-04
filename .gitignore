@@ -28,6 +28,7 @@ TestData
 wa-logs*
 coverage
 *.txt
+!Example/example.txt
 sticker/
 .github
 *_session

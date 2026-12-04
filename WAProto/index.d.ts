@@ -22302,6 +22302,9 @@ export namespace proto {
             /** FeatureEligibilities canReceiveMultiReact. */
             canReceiveMultiReact: boolean;
 
+            /** FeatureEligibilities canReceivePersonalizedQuickReplyEmojis. */
+            canReceivePersonalizedQuickReplyEmojis: boolean;
+
             /**
              * Creates a new FeatureEligibilities instance using the specified properties.
              * @param [properties] Properties to set
@@ -22400,6 +22403,9 @@ export namespace proto {
 
                 /** FeatureEligibilities canReceiveMultiReact */
                 canReceiveMultiReact?: (boolean|null);
+
+                /** FeatureEligibilities canReceivePersonalizedQuickReplyEmojis */
+                canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -22754,7 +22760,10 @@ export namespace proto {
             ORIGINAL_VIDEO_CHILD = 13,
 
             /** ORIGINAL_IMAGE_CHILD value */
-            ORIGINAL_IMAGE_CHILD = 14
+            ORIGINAL_IMAGE_CHILD = 14,
+
+            /** STREAMED_HEVC_VIDEO_CHILD value */
+            STREAMED_HEVC_VIDEO_CHILD = 15
         }
 
         /**
@@ -31276,6 +31285,9 @@ export namespace proto {
         /** HistorySync omittedConversationMetadataSnapshotId. */
         omittedConversationMetadataSnapshotId: string;
 
+        /** HistorySync spieKey. */
+        spieKey: Uint8Array;
+
         /**
          * Creates a new HistorySync instance using the specified properties.
          * @param [properties] Properties to set
@@ -31429,6 +31441,9 @@ export namespace proto {
             /** HistorySync omittedConversationMetadataSnapshotId */
             omittedConversationMetadataSnapshotId?: (string|null);
 
+            /** HistorySync spieKey */
+            spieKey?: (Uint8Array|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -31458,6 +31473,7 @@ export namespace proto {
           favoriteStickers?: proto.StickerMetadata.$Shape[]|null;
           omittedConversationMetadata?: proto.OmittedConversationMetadata.$Shape|null;
           omittedConversationMetadataSnapshotId?: string|null;
+          spieKey?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -33203,8 +33219,11 @@ export namespace proto {
         /** InteractiveAnnotation pixKey. */
         pixKey?: (proto.StatusPixKey.$Properties|null);
 
+        /** InteractiveAnnotation sticker. */
+        sticker?: (proto.Message.StickerMessage.$Properties|null);
+
         /** InteractiveAnnotation action. */
-        action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+        action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
 
         /**
          * Creates a new InteractiveAnnotation instance using the specified properties.
@@ -33317,8 +33336,11 @@ export namespace proto {
             /** InteractiveAnnotation pixKey */
             pixKey?: (proto.StatusPixKey.$Properties|null);
 
+            /** InteractiveAnnotation sticker */
+            sticker?: (proto.Message.StickerMessage.$Properties|null);
+
             /** InteractiveAnnotation action */
-            action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+            action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -33335,9 +33357,10 @@ export namespace proto {
           embeddedAction?: boolean|null;
           tapAction?: proto.TapLinkAction.$Shape|null;
           pixKey?: proto.StatusPixKey.$Shape|null;
+          sticker?: proto.Message.StickerMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         } & (
-          ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape })
+          ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null; sticker?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape; sticker?: null }|{ action?: "sticker"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker: proto.Message.StickerMessage.$Shape })
         );
 
         /** StatusLinkType enum. */
@@ -35721,6 +35744,9 @@ export namespace proto {
         /** Message paymentDetailsMessage. */
         paymentDetailsMessage?: (proto.Message.PaymentDetailsMessage.$Properties|null);
 
+        /** Message audioStickerPackMessage. */
+        audioStickerPackMessage?: (proto.Message.FutureProofMessage.$Properties|null);
+
         /**
          * Creates a new Message instance using the specified properties.
          * @param [properties] Properties to set
@@ -36165,6 +36191,9 @@ export namespace proto {
             /** Message paymentDetailsMessage */
             paymentDetailsMessage?: (proto.Message.PaymentDetailsMessage.$Properties|null);
 
+            /** Message audioStickerPackMessage */
+            audioStickerPackMessage?: (proto.Message.FutureProofMessage.$Properties|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -36291,6 +36320,7 @@ export namespace proto {
           vpcRequestMessage?: proto.Message.VpcRequestMessage.$Shape|null;
           instantVideoMessage?: proto.Message.VideoMessage.$Shape|null;
           paymentDetailsMessage?: proto.Message.PaymentDetailsMessage.$Shape|null;
+          audioStickerPackMessage?: proto.Message.FutureProofMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -37350,6 +37380,9 @@ export namespace proto {
             /** AudioMessage accessibilityLabel. */
             accessibilityLabel: string;
 
+            /** AudioMessage caption. */
+            caption: string;
+
             /**
              * Creates a new AudioMessage instance using the specified properties.
              * @param [properties] Properties to set
@@ -37482,6 +37515,9 @@ export namespace proto {
                 /** AudioMessage accessibilityLabel */
                 accessibilityLabel?: (string|null);
 
+                /** AudioMessage caption */
+                caption?: (string|null);
+
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
             }
@@ -37504,6 +37540,7 @@ export namespace proto {
               backgroundArgb?: number|null;
               viewOnce?: boolean|null;
               accessibilityLabel?: string|null;
+              caption?: string|null;
               $unknowns?: Uint8Array[];
             };
         }
@@ -56810,6 +56847,9 @@ export namespace proto {
             /** PollCreationMessage allowAddOption. */
             allowAddOption: boolean;
 
+            /** PollCreationMessage shuffleOptions. */
+            shuffleOptions: boolean;
+
             /**
              * Creates a new PollCreationMessage instance using the specified properties.
              * @param [properties] Properties to set
@@ -56927,6 +56967,9 @@ export namespace proto {
                 /** PollCreationMessage allowAddOption */
                 allowAddOption?: (boolean|null);
 
+                /** PollCreationMessage shuffleOptions */
+                shuffleOptions?: (boolean|null);
+
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
             }
@@ -56944,6 +56987,7 @@ export namespace proto {
               endTime?: number|Long|null;
               hideParticipantName?: boolean|null;
               allowAddOption?: boolean|null;
+              shuffleOptions?: boolean|null;
               $unknowns?: Uint8Array[];
             };
 
@@ -59796,7 +59840,10 @@ export namespace proto {
                 CHAT_OPEN = 0,
 
                 /** COMPANION_PAIRING value */
-                COMPANION_PAIRING = 1
+                COMPANION_PAIRING = 1,
+
+                /** NON_META_AI_ACTIVATION value */
+                NON_META_AI_ACTIVATION = 2
             }
         }
 
@@ -60386,6 +60433,9 @@ export namespace proto {
             /** SendPaymentMessage transactionData. */
             transactionData: string;
 
+            /** SendPaymentMessage gift. */
+            gift?: (proto.PaymentGift.$Properties|null);
+
             /**
              * Creates a new SendPaymentMessage instance using the specified properties.
              * @param [properties] Properties to set
@@ -60482,6 +60532,9 @@ export namespace proto {
                 /** SendPaymentMessage transactionData */
                 transactionData?: (string|null);
 
+                /** SendPaymentMessage gift */
+                gift?: (proto.PaymentGift.$Properties|null);
+
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
             }
@@ -60492,6 +60545,7 @@ export namespace proto {
               requestMessageKey?: proto.MessageKey.$Shape|null;
               background?: proto.PaymentBackground.$Shape|null;
               transactionData?: string|null;
+              gift?: proto.PaymentGift.$Shape|null;
               $unknowns?: Uint8Array[];
             };
         }
@@ -65053,7 +65107,10 @@ export namespace proto {
             ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
 
             /** ORIGINAL_IMAGE_DUAL_UPLOAD value */
-            ORIGINAL_IMAGE_DUAL_UPLOAD = 24
+            ORIGINAL_IMAGE_DUAL_UPLOAD = 24,
+
+            /** STREAMED_HEVC_VIDEO_DUAL_UPLOAD value */
+            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25
         }
     }
 
@@ -65905,6 +65962,9 @@ export namespace proto {
         /** MsgOpaqueData sharableEventInviteLastUpdatedTsUsec. */
         sharableEventInviteLastUpdatedTsUsec: (number|Long);
 
+        /** MsgOpaqueData reportingTokenContentInfo. */
+        reportingTokenContentInfo?: (proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @param [properties] Properties to set
@@ -66177,6 +66237,9 @@ export namespace proto {
 
             /** MsgOpaqueData sharableEventInviteLastUpdatedTsUsec */
             sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
+
+            /** MsgOpaqueData reportingTokenContentInfo */
+            reportingTokenContentInfo?: (proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -67235,6 +67298,129 @@ export namespace proto {
 
             /** Shape of a PollVotesSnapshot. */
             type $Shape = proto.MsgOpaqueData.PollVotesSnapshot.$Properties;
+        }
+
+        /**
+         * Properties of a ReportingTokenContentInfo.
+         * @deprecated Use proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties instead.
+         */
+        interface IReportingTokenContentInfo extends proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties {
+        }
+
+        /** Represents a ReportingTokenContentInfo. */
+        class ReportingTokenContentInfo {
+
+            /**
+             * Constructs a new ReportingTokenContentInfo.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** ReportingTokenContentInfo content. */
+            content: Uint8Array;
+
+            /** ReportingTokenContentInfo version. */
+            version: number;
+
+            /**
+             * Creates a new ReportingTokenContentInfo instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns ReportingTokenContentInfo instance
+             */
+            static create(properties: proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape): proto.MsgOpaqueData.ReportingTokenContentInfo & proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape;
+            static create(properties?: proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties): proto.MsgOpaqueData.ReportingTokenContentInfo;
+
+            /**
+             * Encodes the specified ReportingTokenContentInfo message. Does not implicitly {@link proto.MsgOpaqueData.ReportingTokenContentInfo.verify|verify} messages.
+             * @param message ReportingTokenContentInfo message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified ReportingTokenContentInfo message, length delimited. Does not implicitly {@link proto.MsgOpaqueData.ReportingTokenContentInfo.verify|verify} messages.
+             * @param message ReportingTokenContentInfo message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a ReportingTokenContentInfo message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {proto.MsgOpaqueData.ReportingTokenContentInfo & proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape} ReportingTokenContentInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MsgOpaqueData.ReportingTokenContentInfo & proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape;
+
+            /**
+             * Decodes a ReportingTokenContentInfo message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {proto.MsgOpaqueData.ReportingTokenContentInfo & proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape} ReportingTokenContentInfo
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MsgOpaqueData.ReportingTokenContentInfo & proto.MsgOpaqueData.ReportingTokenContentInfo.$Shape;
+
+            /**
+             * Verifies a ReportingTokenContentInfo message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a ReportingTokenContentInfo message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns ReportingTokenContentInfo
+             */
+            static fromObject(object: { [k: string]: any }): proto.MsgOpaqueData.ReportingTokenContentInfo;
+
+            /**
+             * Creates a plain object from a ReportingTokenContentInfo message. Also converts values to other types if specified.
+             * @param message ReportingTokenContentInfo
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: proto.MsgOpaqueData.ReportingTokenContentInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this ReportingTokenContentInfo to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for ReportingTokenContentInfo
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace ReportingTokenContentInfo {
+
+            /** Properties of a ReportingTokenContentInfo. */
+            interface $Properties {
+
+                /** ReportingTokenContentInfo content */
+                content?: (Uint8Array|null);
+
+                /** ReportingTokenContentInfo version */
+                version?: (number|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a ReportingTokenContentInfo. */
+            type $Shape = proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties;
         }
     }
 
@@ -69426,6 +69612,163 @@ export namespace proto {
 
             /** DEFAULT value */
             DEFAULT = 1
+        }
+    }
+
+    /**
+     * Properties of a PaymentGift.
+     * @deprecated Use proto.PaymentGift.$Properties instead.
+     */
+    interface IPaymentGift extends proto.PaymentGift.$Properties {
+    }
+
+    /** Represents a PaymentGift. */
+    class PaymentGift {
+
+        /**
+         * Constructs a new PaymentGift.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PaymentGift.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PaymentGift version. */
+        version: number;
+
+        /** PaymentGift look. */
+        look: string;
+
+        /** PaymentGift design. */
+        design: number;
+
+        /** PaymentGift seed. */
+        seed: (number|Long);
+
+        /** PaymentGift occasion. */
+        occasion: proto.PaymentGift.Occasion;
+
+        /**
+         * Creates a new PaymentGift instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PaymentGift instance
+         */
+        static create(properties: proto.PaymentGift.$Shape): proto.PaymentGift & proto.PaymentGift.$Shape;
+        static create(properties?: proto.PaymentGift.$Properties): proto.PaymentGift;
+
+        /**
+         * Encodes the specified PaymentGift message. Does not implicitly {@link proto.PaymentGift.verify|verify} messages.
+         * @param message PaymentGift message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PaymentGift.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PaymentGift message, length delimited. Does not implicitly {@link proto.PaymentGift.verify|verify} messages.
+         * @param message PaymentGift message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PaymentGift.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PaymentGift message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PaymentGift & proto.PaymentGift.$Shape} PaymentGift
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PaymentGift & proto.PaymentGift.$Shape;
+
+        /**
+         * Decodes a PaymentGift message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PaymentGift & proto.PaymentGift.$Shape} PaymentGift
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PaymentGift & proto.PaymentGift.$Shape;
+
+        /**
+         * Verifies a PaymentGift message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PaymentGift message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PaymentGift
+         */
+        static fromObject(object: { [k: string]: any }): proto.PaymentGift;
+
+        /**
+         * Creates a plain object from a PaymentGift message. Also converts values to other types if specified.
+         * @param message PaymentGift
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PaymentGift, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PaymentGift to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PaymentGift
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PaymentGift {
+
+        /** Properties of a PaymentGift. */
+        interface $Properties {
+
+            /** PaymentGift version */
+            version?: (number|null);
+
+            /** PaymentGift look */
+            look?: (string|null);
+
+            /** PaymentGift design */
+            design?: (number|null);
+
+            /** PaymentGift seed */
+            seed?: (number|Long|null);
+
+            /** PaymentGift occasion */
+            occasion?: (proto.PaymentGift.Occasion|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PaymentGift. */
+        type $Shape = proto.PaymentGift.$Properties;
+
+        /** Occasion enum. */
+        enum Occasion {
+
+            /** UNKNOWN value */
+            UNKNOWN = 0,
+
+            /** BIRTHDAY value */
+            BIRTHDAY = 1,
+
+            /** NEW_YEAR value */
+            NEW_YEAR = 2,
+
+            /** CHRISTMAS value */
+            CHRISTMAS = 3
         }
     }
 
@@ -76171,7 +76514,10 @@ export namespace proto {
                 OAKLEY_META_GLASSES = 2,
 
                 /** HYPERNOVA_GLASSES value */
-                HYPERNOVA_GLASSES = 3
+                HYPERNOVA_GLASSES = 3,
+
+                /** META_GLASSES value */
+                META_GLASSES = 4
             }
         }
 
@@ -76480,6 +76826,12 @@ export namespace proto {
             /** StatusTemplate thumbnailUrl. */
             thumbnailUrl: string;
 
+            /** StatusTemplate isAiGenerated. */
+            isAiGenerated: boolean;
+
+            /** StatusTemplate categoryId. */
+            categoryId: string;
+
             /**
              * Creates a new StatusTemplate instance using the specified properties.
              * @param [properties] Properties to set
@@ -76572,6 +76924,12 @@ export namespace proto {
 
                 /** StatusTemplate thumbnailUrl */
                 thumbnailUrl?: (string|null);
+
+                /** StatusTemplate isAiGenerated */
+                isAiGenerated?: (boolean|null);
+
+                /** StatusTemplate categoryId */
+                categoryId?: (string|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -77023,6 +77381,177 @@ export namespace proto {
     }
 
     /**
+     * Properties of a StickerAudio.
+     * @deprecated Use proto.StickerAudio.$Properties instead.
+     */
+    interface IStickerAudio extends proto.StickerAudio.$Properties {
+    }
+
+    /** Represents a StickerAudio. */
+    class StickerAudio {
+
+        /**
+         * Constructs a new StickerAudio.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.StickerAudio.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** StickerAudio url. */
+        url: string;
+
+        /** StickerAudio mimetype. */
+        mimetype: string;
+
+        /** StickerAudio fileSha256. */
+        fileSha256: Uint8Array;
+
+        /** StickerAudio fileLength. */
+        fileLength: (number|Long);
+
+        /** StickerAudio seconds. */
+        seconds: number;
+
+        /** StickerAudio mediaKey. */
+        mediaKey: Uint8Array;
+
+        /** StickerAudio fileEncSha256. */
+        fileEncSha256: Uint8Array;
+
+        /** StickerAudio directPath. */
+        directPath: string;
+
+        /** StickerAudio mediaKeyTimestamp. */
+        mediaKeyTimestamp: (number|Long);
+
+        /** StickerAudio waveform. */
+        waveform: Uint8Array;
+
+        /**
+         * Creates a new StickerAudio instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns StickerAudio instance
+         */
+        static create(properties: proto.StickerAudio.$Shape): proto.StickerAudio & proto.StickerAudio.$Shape;
+        static create(properties?: proto.StickerAudio.$Properties): proto.StickerAudio;
+
+        /**
+         * Encodes the specified StickerAudio message. Does not implicitly {@link proto.StickerAudio.verify|verify} messages.
+         * @param message StickerAudio message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.StickerAudio.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified StickerAudio message, length delimited. Does not implicitly {@link proto.StickerAudio.verify|verify} messages.
+         * @param message StickerAudio message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.StickerAudio.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.StickerAudio & proto.StickerAudio.$Shape} StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.StickerAudio & proto.StickerAudio.$Shape;
+
+        /**
+         * Decodes a StickerAudio message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.StickerAudio & proto.StickerAudio.$Shape} StickerAudio
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.StickerAudio & proto.StickerAudio.$Shape;
+
+        /**
+         * Verifies a StickerAudio message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a StickerAudio message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns StickerAudio
+         */
+        static fromObject(object: { [k: string]: any }): proto.StickerAudio;
+
+        /**
+         * Creates a plain object from a StickerAudio message. Also converts values to other types if specified.
+         * @param message StickerAudio
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.StickerAudio, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this StickerAudio to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for StickerAudio
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace StickerAudio {
+
+        /** Properties of a StickerAudio. */
+        interface $Properties {
+
+            /** StickerAudio url */
+            url?: (string|null);
+
+            /** StickerAudio mimetype */
+            mimetype?: (string|null);
+
+            /** StickerAudio fileSha256 */
+            fileSha256?: (Uint8Array|null);
+
+            /** StickerAudio fileLength */
+            fileLength?: (number|Long|null);
+
+            /** StickerAudio seconds */
+            seconds?: (number|null);
+
+            /** StickerAudio mediaKey */
+            mediaKey?: (Uint8Array|null);
+
+            /** StickerAudio fileEncSha256 */
+            fileEncSha256?: (Uint8Array|null);
+
+            /** StickerAudio directPath */
+            directPath?: (string|null);
+
+            /** StickerAudio mediaKeyTimestamp */
+            mediaKeyTimestamp?: (number|Long|null);
+
+            /** StickerAudio waveform */
+            waveform?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a StickerAudio. */
+        type $Shape = proto.StickerAudio.$Properties;
+    }
+
+    /**
      * Properties of a StickerMetadata.
      * @deprecated Use proto.StickerMetadata.$Properties instead.
      */
@@ -77082,6 +77611,9 @@ export namespace proto {
 
         /** StickerMetadata isAvatarSticker. */
         isAvatarSticker: boolean;
+
+        /** StickerMetadata audio. */
+        audio?: (proto.StickerAudio.$Properties|null);
 
         /**
          * Creates a new StickerMetadata instance using the specified properties.
@@ -77208,6 +77740,9 @@ export namespace proto {
 
             /** StickerMetadata isAvatarSticker */
             isAvatarSticker?: (boolean|null);
+
+            /** StickerMetadata audio */
+            audio?: (proto.StickerAudio.$Properties|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -89185,6 +89720,9 @@ export namespace proto {
             /** StickerAction isAvatarSticker. */
             isAvatarSticker: boolean;
 
+            /** StickerAction audio. */
+            audio?: (proto.StickerAudio.$Properties|null);
+
             /**
              * Creates a new StickerAction instance using the specified properties.
              * @param [properties] Properties to set
@@ -89307,6 +89845,9 @@ export namespace proto {
 
                 /** StickerAction isAvatarSticker */
                 isAvatarSticker?: (boolean|null);
+
+                /** StickerAction audio */
+                audio?: (proto.StickerAudio.$Properties|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -90487,6 +91028,9 @@ export namespace proto {
             /** UnarchiveChatsSetting unarchiveChats. */
             unarchiveChats: boolean;
 
+            /** UnarchiveChatsSetting unarchiveChannels. */
+            unarchiveChannels: boolean;
+
             /**
              * Creates a new UnarchiveChatsSetting instance using the specified properties.
              * @param [properties] Properties to set
@@ -90573,6 +91117,9 @@ export namespace proto {
 
                 /** UnarchiveChatsSetting unarchiveChats */
                 unarchiveChats?: (boolean|null);
+
+                /** UnarchiveChatsSetting unarchiveChannels */
+                unarchiveChannels?: (boolean|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -96262,7 +96809,10 @@ export namespace proto {
             POLL_OPTION_ADDED = 292,
 
             /** GROUP_CUSTOM_REACTIONS value */
-            GROUP_CUSTOM_REACTIONS = 293
+            GROUP_CUSTOM_REACTIONS = 293,
+
+            /** SCHEDULED_MESSAGE_DELETED value */
+            SCHEDULED_MESSAGE_DELETED = 294
         }
     }
 
