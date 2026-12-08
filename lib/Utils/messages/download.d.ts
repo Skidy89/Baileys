@@ -1,8 +1,8 @@
 import type { Transform } from 'stream';
 import { proto } from '../../../WAProto/index.js';
-import type { WAMessage } from '../../Types';
-import { type MediaDownloadOptions } from './media';
-import type { ILogger } from '../logger';
+import type { WAMessage } from '../../Types/index.js';
+import { type MediaDownloadOptions } from './media/index.js';
+import type { ILogger } from '../logger.js';
 type DownloadMediaMessageContext = {
     reuploadRequest: (msg: WAMessage) => Promise<WAMessage>;
     logger: ILogger;

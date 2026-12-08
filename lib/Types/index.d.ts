@@ -1,14 +1,14 @@
-export * from './auth-types';
-export * from './chats';
-export * from './event-types';
-export * from './groups';
-export * from './labels';
-export * from './messages';
-export * from './products';
-export * from './signal-types';
-export * from './socket-types';
-import type { AuthenticationState } from './auth-types';
-import type { SocketConfig } from './socket-types';
+export * from './auth-types/index.js';
+export * from './chats/index.js';
+export * from './event-types/index.js';
+export * from './groups/index.js';
+export * from './labels/index.js';
+export * from './messages/index.js';
+export * from './products/index.js';
+export * from './signal-types/index.js';
+export * from './socket-types/index.js';
+import type { AuthenticationState } from './auth-types/index.js';
+import type { SocketConfig } from './socket-types/index.js';
 export type UserFacingSocketConfig = Partial<SocketConfig> & {
     auth: AuthenticationState;
 };

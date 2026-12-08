@@ -1,2 +1,2 @@
-export * from './app-state/patches';
+export * from './app-state/patches.js';
 //# sourceMappingURL=chat-utils.d.ts.map

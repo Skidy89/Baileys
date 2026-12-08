@@ -1,5 +1,5 @@
-import { type BinaryNode } from '../WABinary';
-import type { ILogger } from './logger';
+import { type BinaryNode } from '../WABinary/index.js';
+import type { ILogger } from './logger.js';
 export type ServerEncryptNotificationResult = {
     action: 'in_flight';
 } | {

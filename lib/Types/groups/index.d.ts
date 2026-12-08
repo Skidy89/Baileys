@@ -1,2 +1,2 @@
-export * from './GroupMetadata';
+export * from './GroupMetadata.js';
 //# sourceMappingURL=index.d.ts.map

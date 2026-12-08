@@ -1,2 +1,2 @@
-export * from './chats/State';
+export * from './chats/State.js';
 //# sourceMappingURL=State.d.ts.map

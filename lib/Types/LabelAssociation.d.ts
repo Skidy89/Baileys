@@ -1,2 +1,2 @@
-export * from './labels/LabelAssociation';
+export * from './labels/LabelAssociation.js';
 //# sourceMappingURL=LabelAssociation.d.ts.map

@@ -1,2 +1,2 @@
-export * from './messages/send';
+export * from './messages/send.js';
 //# sourceMappingURL=messages-send.d.ts.map

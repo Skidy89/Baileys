@@ -1,6 +1,6 @@
-import type { USyncQueryProtocol } from '../../Types/USync';
-import { type BinaryNode } from '../../WABinary';
-import type { USyncUser } from '../USyncUser';
+import type { USyncQueryProtocol } from '../../Types/USync.js';
+import { type BinaryNode } from '../../WABinary/index.js';
+import type { USyncUser } from '../USyncUser.js';
 export type KeyIndexData = {
     timestamp: number;
     signedKeyIndex?: Uint8Array;

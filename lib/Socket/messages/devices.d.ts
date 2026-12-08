@@ -1,11 +1,11 @@
 import type NodeCache from '@cacheable/node-cache';
-import type { AuthenticationState, PossiblyExtendedCacheStore } from '../../Types';
-import type { SignalRepositoryWithLIDStore } from '../../Types/Signal';
-import type { ILogger } from '../../Utils/logger';
-import type { Mutex } from '../../Utils/make-mutex';
-import { type JidWithDevice } from '../../WABinary';
-import { USyncQuery } from '../../WAUSync';
-import type { USyncQueryResult } from '../../WAUSync/USyncQuery';
+import type { AuthenticationState, PossiblyExtendedCacheStore } from '../../Types/index.js';
+import type { SignalRepositoryWithLIDStore } from '../../Types/Signal.js';
+import type { ILogger } from '../../Utils/logger.js';
+import type { Mutex } from '../../Utils/make-mutex.js';
+import { type JidWithDevice } from '../../WABinary/index.js';
+import { USyncQuery } from '../../WAUSync/index.js';
+import type { USyncQueryResult } from '../../WAUSync/USyncQuery.js';
 export type DeviceWithJid = JidWithDevice & {
     jid: string;
 };

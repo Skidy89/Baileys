@@ -1,7 +1,7 @@
 import { Boom } from '@hapi/boom';
 import { proto } from '../../../../WAProto/index.js';
-import type { WAMessageKey } from '../../../Types';
-import { type BinaryNode } from '../../../WABinary';
+import type { WAMessageKey } from '../../../Types/index.js';
+import { type BinaryNode } from '../../../WABinary/index.js';
 /**
  * Generate a binary node that will request the phone to re-upload the media & return the newly uploaded URL
  */

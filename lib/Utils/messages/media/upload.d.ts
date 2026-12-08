@@ -1,8 +1,8 @@
 import { Readable } from 'stream';
 import { URL } from 'url';
-import { type MediaType } from '../../../Defaults';
-import type { MediaDecryptionKeyInfo, WAMediaUpload, WAMessageContent } from '../../../Types';
-import type { ILogger } from '../../logger';
+import { type MediaType } from '../../../Defaults/index.js';
+import type { MediaDecryptionKeyInfo, WAMediaUpload, WAMessageContent } from '../../../Types/index.js';
+import type { ILogger } from '../../logger.js';
 export declare const hkdfInfoKey: (type: MediaType) => string;
 export declare const getRawMediaUploadData: (media: WAMediaUpload, mediaType: MediaType, logger?: ILogger) => Promise<{
     filePath: string;

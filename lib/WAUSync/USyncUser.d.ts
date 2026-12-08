@@ -1,4 +1,4 @@
-import type { ILogger } from '../Utils/logger';
+import type { ILogger } from '../Utils/logger.js';
 export declare class USyncUser {
     id?: string;
     lid?: string;

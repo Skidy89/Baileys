@@ -1,5 +1,5 @@
-import type { WACallEvent } from '../../../Types';
-import type { BinaryNode } from '../../../WABinary';
+import type { WACallEvent } from '../../../Types/index.js';
+import type { BinaryNode } from '../../../WABinary/index.js';
 export declare const parseCall: (node: BinaryNode) => WACallEvent | undefined;
 export declare const callAckOrReceipt: (node: BinaryNode) => BinaryNode | undefined;
 export declare const callReceipt: (node: BinaryNode) => BinaryNode | undefined;

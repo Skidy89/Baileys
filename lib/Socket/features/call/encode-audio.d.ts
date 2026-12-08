@@ -1,6 +1,6 @@
-import type { ILogger } from '../../../Utils/logger';
-import type { CallState } from './calls';
-import type { ResolvedCallFiles } from './media-file';
+import type { ILogger } from '../../../Utils/logger.js';
+import type { CallState } from './calls.js';
+import type { ResolvedCallFiles } from './media-file.js';
 export interface EncodeAudioOptions {
     /** Destination folder. Created recursively if it does not exist. */
     dir: string;

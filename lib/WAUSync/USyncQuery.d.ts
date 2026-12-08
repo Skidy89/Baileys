@@ -1,7 +1,7 @@
-import type { USyncQueryProtocol } from '../Types/USync';
-import { type BinaryNode } from '../WABinary';
-import type { ILogger } from '../Utils/logger';
-import { USyncUser } from './USyncUser';
+import type { USyncQueryProtocol } from '../Types/USync.js';
+import { type BinaryNode } from '../WABinary/index.js';
+import type { ILogger } from '../Utils/logger.js';
+import { USyncUser } from './USyncUser.js';
 export type USyncQueryResultList = {
     [protocol: string]: unknown;
     id: string;

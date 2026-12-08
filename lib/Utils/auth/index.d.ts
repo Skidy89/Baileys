@@ -1,5 +1,5 @@
-export * from './utils';
-export * from './multi-file';
-export * from './sqlite';
-export * from './migrate';
+export * from './utils.js';
+export * from './multi-file.js';
+export * from './sqlite.js';
+export * from './migrate.js';
 //# sourceMappingURL=index.d.ts.map
