@@ -734,6 +734,7 @@ await sock.sendMessage(jid, {
 
 ### Thumbnail in Media Messages
 - For media messages, thumbnails for images and stickers are generated automatically using the native `@napi-rs/image` dependency.
+- When using Bun AOT, build on the target platform with its native image package installed and smoke-test thumbnail and profile-picture generation. On Windows x64 with Bun 1.4.6-canary, both work in a standalone executable without `--aot-allow-code-from-disk`.
 - Thumbnails for videos can also be generated automatically, though, you need to have `ffmpeg` installed on your system.
 
 ### Downloading Media Messages

@@ -103,7 +103,7 @@ export const processHistoryMessage = (item: proto.IHistorySync, logger?: ILogger
 				}
 
 				const msgs = chat.messages || []
-				delete chat.messages
+				chat.messages = undefined
 				let pnFromReceipt: string | undefined
 
 				for (const item of msgs) {

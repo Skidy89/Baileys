@@ -680,7 +680,7 @@ function append(
 			if (logger) logger.debug({ chatId: chat.id }, 'decrementing chat counter')
 			chat.unreadCount -= 1
 			if (chat.unreadCount === 0) {
-				delete chat.unreadCount
+				chat.unreadCount = undefined
 			}
 		}
 	}
@@ -720,11 +720,11 @@ function consolidateEvents(data: BufferedEventData) {
 
 	const messages: WAMessage[] = []
 	let messageUpsertType: BaileysEventMap['messages.upsert']['type'] | undefined
-	for (const key in data.messageUpserts) {
-		const upsert = data.messageUpserts[key]!
+	for (const upsert of Object.values(data.messageUpserts)) {
 		if (!messages.length) messageUpsertType = upsert.type
 		messages.push(upsert.message)
 	}
+
 	if (messages.length) {
 		map['messages.upsert'] = {
 			messages,
@@ -743,19 +743,19 @@ function consolidateEvents(data: BufferedEventData) {
 	}
 
 	const messageReactionList: BaileysEventMap['messages.reaction'] = []
-	for (const id in data.messageReactions) {
-		const { key, reactions } = data.messageReactions[id]!
+	for (const { key, reactions } of Object.values(data.messageReactions)) {
 		for (const reaction of reactions) messageReactionList.push({ key, reaction })
 	}
+
 	if (messageReactionList.length) {
 		map['messages.reaction'] = messageReactionList
 	}
 
 	const messageReceiptList: BaileysEventMap['message-receipt.update'] = []
-	for (const id in data.messageReceipts) {
-		const { key, userReceipt } = data.messageReceipts[id]!
+	for (const { key, userReceipt } of Object.values(data.messageReceipts)) {
 		for (const receipt of userReceipt) messageReceiptList.push({ key, receipt })
 	}
+
 	if (messageReceiptList.length) {
 		map['message-receipt.update'] = messageReceiptList
 	}
@@ -814,7 +814,8 @@ const updateBufferedReaction = (
 	if (authors.has(author)) {
 		updateMessageWithReaction(target, reaction)
 	} else {
-		reaction.text = reaction.text || ''
+		const text = reaction.text
+		if (!text) reaction.text = ''
 		const reactions = target.reactions || (target.reactions = [])
 		reactions.push(reaction)
 		authors.add(author)
@@ -832,6 +833,7 @@ const updateBufferedReceipt = (
 		for (const existing of target.userReceipt || []) {
 			if (!index.has(existing.userJid)) index.set(existing.userJid, existing)
 		}
+
 		indexes.set(target, index)
 	}
 

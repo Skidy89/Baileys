@@ -17,6 +17,16 @@ type Dependencies = {
 
 type RecipientMessage = { recipientJid?: string; message: proto.IMessage }
 
+export const participantContent = (participants: BinaryNode[], is1on1: boolean): BinaryNode[] => {
+	const only = participants[0]
+	const recipient = only?.attrs.jid && jidDecode(only.attrs.jid)
+	if (is1on1 && participants.length === 1 && recipient && !recipient.device) {
+		return only.content as BinaryNode[]
+	}
+
+	return [{ tag: 'participants', attrs: {}, content: participants }]
+}
+
 export const makeParticipantNodeCreator =
 	({ patchMessageBeforeSending, authState, signalRepository, encryptionMutex, logger }: Dependencies) =>
 	async (

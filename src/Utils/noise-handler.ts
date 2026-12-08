@@ -57,7 +57,7 @@ export const makeNoiseHandler = ({
 	}
 
 	const localHKDF = async (data: Uint8Array) => {
-		const key = await hkdf(Buffer.from(data), 64, { salt, info: '' })
+		const key = await hkdf(data, 64, { salt, info: '' })
 		return [key.slice(0, 32), key.slice(32)]
 	}
 
@@ -147,26 +147,27 @@ export const makeNoiseHandler = ({
 				data = encrypt(data)
 			}
 
-			let header: Buffer
-
-			if (routingInfo) {
-				header = Buffer.alloc(7)
-				header.write('ED', 0, 'utf8')
-				header.writeUint8(0, 2)
-				header.writeUint8(1, 3)
-				header.writeUint8(routingInfo.byteLength >> 16, 4)
-				header.writeUint16BE(routingInfo.byteLength & 65535, 5)
-				header = Buffer.concat([header, routingInfo, NOISE_HEADER])
-			} else {
-				header = Buffer.from(NOISE_HEADER)
+			let header: Buffer | undefined
+			if (!sentIntro) {
+				if (routingInfo) {
+					header = Buffer.alloc(7)
+					header.write('ED', 0, 'utf8')
+					header.writeUint8(0, 2)
+					header.writeUint8(1, 3)
+					header.writeUint8(routingInfo.byteLength >> 16, 4)
+					header.writeUint16BE(routingInfo.byteLength & 65535, 5)
+					header = Buffer.concat([header, routingInfo, NOISE_HEADER])
+				} else {
+					header = Buffer.from(NOISE_HEADER)
+				}
 			}
 
-			const frame = encodeNativeFrame(Buffer.from(data), sentIntro ? undefined : header)
+			const frame = encodeNativeFrame(Buffer.isBuffer(data) ? data : Buffer.from(data), header)
 			sentIntro = true
 			return frame
 		},
 		decodeFrame: async (newData: Buffer | Uint8Array, onFrame: (buff: Uint8Array | BinaryNode) => void) => {
-			if (logger) {
+			if (logger?.level === 'trace') {
 				logger.trace(`recv ${newData.length} bytes`)
 			}
 
@@ -180,7 +181,7 @@ export const makeNoiseHandler = ({
 					decodedFrame = await decodeBinaryNode(result)
 				}
 
-				if (logger) logger.trace({ msg: (decodedFrame as BinaryNode)?.attrs?.id }, 'recv frame')
+				if (logger?.level === 'trace') logger.trace({ msg: (decodedFrame as BinaryNode)?.attrs?.id }, 'recv frame')
 
 				onFrame(decodedFrame)
 			}

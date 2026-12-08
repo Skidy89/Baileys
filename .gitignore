@@ -37,8 +37,19 @@ call-test.ts
 # Generated synthetic payloads for the Rust migration audit
 /bench/rust-audit/generated/
 /.d/
+/graphify-out/
 ./d/*
 SECURITY-AUDIT.md
 tasks/
 scripts/
 .codebase-memory/
+
+# Local agent state
+/.agents/
+*.exe
+bench-*.ts
+check-*.ts
+bun-*.md
+observe-parse.mjs
+test-e2e.mjs
+.codex

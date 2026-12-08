@@ -16,7 +16,6 @@ const compat = new FlatCompat({
 
 export default defineConfig([
 	globalIgnores([
-		'src/Tests/*',
 		'**/lib',
 		'**/coverage',
 		'**/*.lock',
@@ -40,7 +39,7 @@ export default defineConfig([
 			sourceType: 'module',
 
 			parserOptions: {
-				project: './tsconfig.json'
+				project: './tsconfig.eslint.json'
 			}
 		},
 

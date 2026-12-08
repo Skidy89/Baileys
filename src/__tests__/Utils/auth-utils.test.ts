@@ -62,6 +62,38 @@ describe('auth key store transactions', () => {
 })
 
 describe('cacheable auth key store', () => {
+	it('waits for an in-flight durable write before returning a cached hit', async () => {
+		let value = Uint8Array.from([1])
+		let finishWrite!: () => void
+		let signalWriteStarted!: () => void
+		const writeBarrier = new Promise<void>(resolve => (finishWrite = resolve))
+		const writeStarted = new Promise<void>(resolve => (signalWriteStarted = resolve))
+		const store: SignalKeyStore = {
+			get: async (_type, ids) => Object.fromEntries(ids.map(id => [id, value])) as never,
+			set: async data => {
+				signalWriteStarted()
+				await writeBarrier
+				value = data.session?.id as Uint8Array
+			}
+		}
+		const keys = makeCacheableSignalKeyStore(store)
+		await keys.get('session', ['id'])
+
+		const writing = keys.set({ session: { id: Uint8Array.from([2]) } })
+		await writeStarted
+		let readFinished = false
+		const reading = keys.get('session', ['id']).then(result => {
+			readFinished = true
+			return result
+		})
+		await Promise.resolve()
+		expect(readFinished).toBe(false)
+
+		finishWrite()
+		await writing
+		expect(await reading).toEqual({ id: Uint8Array.from([2]) })
+	})
+
 	it('batches large cache writes only after the durable store commits', async () => {
 		const persisted = new Map<string, unknown>()
 		const cacheValues = new Map<string, unknown>()

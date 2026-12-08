@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { readFile } from 'node:fs/promises'
 import readline from 'readline'
 import { LRUCache } from 'lru-cache'
-import makeWASocket, { type AnyMessageContent, delay, DisconnectReason, type GroupMetadata, generateWAMessageFromContent, isJidBroadcast, isJidNewsletter, isLidUser, isPnUser, makeCacheableSignalKeyStore, prepareWAMessageMedia, proto, useSqliteAuthState, type WAVersion } from '../src'
+import makeWASocket, { type AnyMessageContent, delay, DisconnectReason, type GroupMetadata, generateWAMessageFromContent, isJidBroadcast, isJidNewsletter, makeCacheableSignalKeyStore, prepareWAMessageMedia, proto, useSqliteAuthState, type WAVersion } from '../src'
 import P from 'pino'
 
 import qrcode from 'qrcode-terminal'

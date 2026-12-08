@@ -354,6 +354,7 @@ const processMessage = async (
 ) => {
 	const meId = creds.me!.id
 	const { accountSettings } = creds
+	const messageTimestamp = toNumber(message.messageTimestamp)
 
 	const chat: Partial<Chat> = { id: jidNormalizedUser(getChatId(message.key)) }
 	const content = normalizeMessageContent(message.message)
@@ -361,7 +362,7 @@ const processMessage = async (
 
 	if (isRealMsg) {
 		chat.messages = [{ message }]
-		chat.conversationTimestamp = toNumber(message.messageTimestamp)
+		chat.conversationTimestamp = messageTimestamp
 		// only increment unread count if not CIPHERTEXT and from another person
 		if (shouldIncrementChatUnread(message)) {
 			chat.unreadCount = (chat.unreadCount || 0) + 1
@@ -537,7 +538,7 @@ const processMessage = async (
 				break
 			case proto.Message.ProtocolMessage.Type.EPHEMERAL_SETTING:
 				Object.assign(chat, {
-					ephemeralSettingTimestamp: toNumber(message.messageTimestamp),
+				ephemeralSettingTimestamp: messageTimestamp,
 					ephemeralExpiration: protocolMsg.ephemeralExpiration || null
 				})
 				break
@@ -546,6 +547,7 @@ const processMessage = async (
 				if (response) {
 					// TODO: IMPLEMENT HISTORY SYNC ETC (sticker uploads etc.).
 					const peerDataOperationResult = response.peerDataOperationResult || []
+					const decodeWebMessageInfo = proto.WebMessageInfo.decode
 					for (const result of peerDataOperationResult) {
 						const retryResponse = result?.placeholderMessageResendResponse
 						//eslint-disable-next-line max-depth
@@ -555,7 +557,7 @@ const processMessage = async (
 
 						//eslint-disable-next-line max-depth
 						try {
-							const webMessageInfo = proto.WebMessageInfo.decode(retryResponse.webMessageInfoBytes)
+							const webMessageInfo = decodeWebMessageInfo(retryResponse.webMessageInfoBytes)
 							const msgId = webMessageInfo.key?.id
 							// Retrieve cached original message data (preserves LID details,
 							// timestamps, etc. that the phone may omit in its PDO response)
@@ -620,7 +622,7 @@ const processMessage = async (
 						label: labelAssociationMsg.label,
 						participant: message.key.participant!,
 						participantAlt: message.key.participantAlt!,
-						messageTimestamp: Number(message.messageTimestamp)
+						messageTimestamp
 					})
 				}
 

@@ -17,11 +17,13 @@ export class PreKeyManager {
 	 * Get or create a queue for a specific key type
 	 */
 	private getQueue(keyType: string): PQueue {
-		if (!this.queues.has(keyType)) {
-			this.queues.set(keyType, new PQueue({ concurrency: 1 }))
+		let queue = this.queues.get(keyType)
+		if (!queue) {
+			queue = new PQueue({ concurrency: 1 })
+			this.queues.set(keyType, queue)
 		}
 
-		return this.queues.get(keyType)!
+		return queue
 	}
 
 	/**
@@ -39,26 +41,22 @@ export class PreKeyManager {
 
 		return this.getQueue(keyType).add(async () => {
 			// Ensure structures exist
-			Object.assign(transactionCache, { [keyType]: transactionCache[keyType] || {} })
-			Object.assign(mutations, { [keyType]: mutations[keyType] || {} })
+			transactionCache[keyType] ||= {}
+			mutations[keyType] ||= {}
+			const cached = transactionCache[keyType]!
+			const changed = mutations[keyType]!
 
 			// Separate deletions from updates
 			const deletions: string[] = []
-			const updates: Record<string, SignalDataTypeMap[keyof SignalDataTypeMap] | null> = {}
 
 			for (const keyId in keyData) {
 				const value = keyData[keyId]
 				if (value === null) {
 					deletions.push(keyId)
-				} else if (value !== undefined) {
-					updates[keyId] = value
+				} else if (value !== undefined && keyId !== '__proto__') {
+					cached[keyId] = value
+					changed[keyId] = value
 				}
-			}
-
-			// Process updates (no validation needed)
-			if (Object.keys(updates).length > 0) {
-				Object.assign(transactionCache[keyType]!, updates)
-				Object.assign(mutations[keyType]!, updates)
 			}
 
 			// Process deletions with validation

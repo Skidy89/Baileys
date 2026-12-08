@@ -1,5 +1,4 @@
 import { Boom } from '@hapi/boom'
-import { FastResizeFilter, ResizeFilterType, ResizeFit, Transformer } from '@napi-rs/image'
 import * as Crypto from 'crypto'
 import { once } from 'events'
 import { createReadStream, createWriteStream, promises as fs, WriteStream } from 'fs'
@@ -100,6 +99,7 @@ export const extractImageThumb = async (bufferOrFilePath: Readable | Buffer | st
 	}
 
 	const input = typeof bufferOrFilePath === 'string' ? await fs.readFile(bufferOrFilePath) : bufferOrFilePath
+	const { ResizeFilterType, Transformer } = await import('@napi-rs/image')
 	const image = new Transformer(input)
 	const dimensions = await image.metadata()
 	const buffer = await image.resize({ width, filter: ResizeFilterType.Triangle }).jpeg(50)
@@ -140,6 +140,7 @@ export const generateProfilePicture = async (
 		buffer = await toBuffer(stream)
 	}
 
+	const { FastResizeFilter, ResizeFilterType, ResizeFit, Transformer } = await import('@napi-rs/image')
 	const image = new Transformer(buffer)
 	const { width, height } = image.metadataSync()
 	const resized =

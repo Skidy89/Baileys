@@ -1,4 +1,4 @@
-import { proto } from '../../WAProto'
+import { proto } from '../../WAProto/index.js'
 import { normalizeMessageContent } from './messages/content'
 
 const hiddenSecretTypes = new Set([

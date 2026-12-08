@@ -25,15 +25,6 @@ import type { DeviceListData, ParsedDeviceInfo, USyncQueryResultList } from '../
 import { Curve, generateSignalPubKey } from './crypto'
 import { encodeBigEndian } from './generics'
 
-function chunk<T>(array: T[], size: number): T[][] {
-	const chunks: T[][] = []
-	for (let i = 0; i < array.length; i += size) {
-		chunks.push(array.slice(i, i + size))
-	}
-
-	return chunks
-}
-
 export const createSignalIdentity = (wid: string, accountSignatureKey: Uint8Array): SignalIdentity => {
 	return {
 		identifier: { name: wid, deviceId: 0 },
@@ -150,33 +141,23 @@ export const parseAndInjectE2ESessions = async (node: BinaryNode, repository: Si
 		assertNodeErrorFree(node)
 	}
 
-	// Most of the work in repository.injectE2ESession is CPU intensive, not IO
-	// So Promise.all doesn't really help here,
-	// but blocks even loop if we're using it inside keys.transaction, and it makes it "sync" actually
-	// This way we chunk it in smaller parts and between those parts we can yield to the event loop
-	// It's rare case when you need to E2E sessions for so many users, but it's possible
-	const chunkSize = 100
-	const chunks = chunk(nodes, chunkSize)
+	for (const node of nodes) {
+		const signedKey = getBinaryNodeChild(node, 'skey')!
+		const key = getBinaryNodeChild(node, 'key')!
+		const identity = getBinaryNodeChildBuffer(node, 'identity')!
+		const jid = node.attrs.jid!
 
-	for (const nodesChunk of chunks) {
-		for (const node of nodesChunk) {
-			const signedKey = getBinaryNodeChild(node, 'skey')!
-			const key = getBinaryNodeChild(node, 'key')!
-			const identity = getBinaryNodeChildBuffer(node, 'identity')!
-			const jid = node.attrs.jid!
+		const registrationId = getBinaryNodeChildUInt(node, 'registration', 4)
 
-			const registrationId = getBinaryNodeChildUInt(node, 'registration', 4)
-
-			await repository.injectE2ESession({
-				jid,
-				session: {
-					registrationId: registrationId!,
-					identityKey: generateSignalPubKey(identity),
-					signedPreKey: extractKey(signedKey)!,
-					preKey: extractKey(key)!
-				}
-			})
-		}
+		await repository.injectE2ESession({
+			jid,
+			session: {
+				registrationId: registrationId!,
+				identityKey: generateSignalPubKey(identity),
+				signedPreKey: extractKey(signedKey)!,
+				preKey: extractKey(key)!
+			}
+		})
 	}
 }
 

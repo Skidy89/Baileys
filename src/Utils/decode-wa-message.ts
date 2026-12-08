@@ -37,7 +37,8 @@ const storeMappingFromEnvelope = async (
 	decryptionJid: string,
 	logger: ILogger | undefined
 ): Promise<void> => {
-	const { senderAlt } = extractAddressingContext(stanza)
+	const addressingMode = getAddressingMode(stanza)
+	const senderAlt = getSenderAlt(stanza, addressingMode)
 
 	if (
 		senderAlt &&
@@ -114,32 +115,31 @@ type MessageType =
 	| 'other_status'
 	| 'newsletter'
 
-export const extractAddressingContext = (stanza: BinaryNode) => {
-	let senderAlt: string | undefined
-	let recipientAlt: string | undefined
-
+const getAddressingMode = (stanza: BinaryNode) => {
 	const sender = stanza.attrs.participant || stanza.attrs.from
-	const addressingMode = stanza.attrs.addressing_mode || (sender?.endsWith('lid') ? 'lid' : 'pn')
+	return stanza.attrs.addressing_mode || (sender?.endsWith('lid') ? 'lid' : 'pn')
+}
 
+const getSenderAlt = (stanza: BinaryNode, addressingMode: string) => {
 	if (addressingMode === 'lid') {
-		// Message is LID-addressed: sender is LID, extract corresponding PN
-		// without device data
-		senderAlt =
+		return (
 			stanza.attrs.participant_pn ||
 			stanza.attrs.sender_pn ||
 			stanza.attrs.peer_recipient_pn ||
 			stanza.attrs.peer_recipient_username
-		recipientAlt = stanza.attrs.recipient_pn
-		// with device data
-		//if (sender && senderAlt) senderAlt = transferDevice(sender, senderAlt)
-	} else {
-		// Message is PN-addressed: sender is PN, extract corresponding LID
-		// without device data
-		senderAlt = stanza.attrs.participant_lid || stanza.attrs.sender_lid || stanza.attrs.peer_recipient_lid
-		recipientAlt = stanza.attrs.recipient_lid || stanza.attrs.peer_recipient_pn || stanza.attrs.peer_recipient_username
-		//with device data
-		//if (sender && senderAlt) senderAlt = transferDevice(sender, senderAlt)
+		)
 	}
+
+	return stanza.attrs.participant_lid || stanza.attrs.sender_lid || stanza.attrs.peer_recipient_lid
+}
+
+export const extractAddressingContext = (stanza: BinaryNode) => {
+	const addressingMode = getAddressingMode(stanza)
+	const senderAlt = getSenderAlt(stanza, addressingMode)
+	const recipientAlt =
+		addressingMode === 'lid'
+			? stanza.attrs.recipient_pn
+			: stanza.attrs.recipient_lid || stanza.attrs.peer_recipient_pn || stanza.attrs.peer_recipient_username
 
 	return {
 		addressingMode,
@@ -176,7 +176,8 @@ export function decodeMessageNode(
 		throw new Boom('Invalid message stanza: missing from attribute', { data: stanza })
 	}
 
-	const addressingContext = extractAddressingContext(stanza)
+	const addressingMode = getAddressingMode(stanza)
+	const senderAlt = getSenderAlt(stanza, addressingMode)
 	const isMe = (jid: string) => areJidsSameUser(jid, meId)
 	const isMeLid = (jid: string) => areJidsSameUser(jid, meLid)
 	if (isPnUser(from) || isLidUser(from) || isHostedLidUser(from) || isHostedPnUser(from)) {
@@ -246,16 +247,16 @@ export function decodeMessageNode(
 
 	const key: WAMessageKey = {
 		remoteJid: chatId,
-		remoteJidAlt: !isJidGroup(chatId) && !isJidMetaAI(chatId) ? addressingContext.senderAlt : undefined,
+		remoteJidAlt: !isJidGroup(chatId) && !isJidMetaAI(chatId) ? senderAlt : undefined,
 		remoteJidUsername: !isJidGroup(chatId)
 			? stanza.attrs.peer_recipient_username || stanza.attrs.recipient_username
 			: undefined,
 		fromMe,
 		id: msgId,
 		participant,
-		participantAlt: isJidGroup(chatId) ? addressingContext.senderAlt : undefined,
+		participantAlt: isJidGroup(chatId) ? senderAlt : undefined,
 		participantUsername: stanza.attrs.participant ? stanza.attrs.participant_username : undefined,
-		addressingMode: addressingContext.addressingMode,
+		addressingMode,
 		...(msgType === 'newsletter' && stanza.attrs.server_id ? { server_id: stanza.attrs.server_id } : {})
 	}
 

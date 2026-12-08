@@ -17,9 +17,9 @@ import type {
 } from '../../Types'
 import { Curve, signedKeyPair } from '../crypto'
 import { delay, generateRegistrationId } from '../generics'
+import { makeLockManager } from '../lock-manager'
 import type { ILogger } from '../logger'
 import { PreKeyManager } from '../pre-key-manager'
-import { makeLockManager } from '../lock-manager'
 
 /**
  * Transaction context stored in AsyncLocalStorage.
@@ -92,6 +92,7 @@ export function makeCacheableSignalKeyStore(
 	logger?: ILogger,
 	_cache?: CacheStore
 ): SignalKeyStore {
+	const useFastCacheReads = !_cache
 	const cache =
 		_cache ||
 		new NodeCache<SignalDataTypeMap[keyof SignalDataTypeMap]>({
@@ -102,6 +103,7 @@ export function makeCacheableSignalKeyStore(
 	const batchCache = cache as PossiblyExtendedCacheStore
 
 	const cacheLocks = makeLockManager()
+	const pendingCacheWrites = new Map<string, number>()
 
 	function getUniqueId(type: string, id: string) {
 		return `${type}.${id}`
@@ -112,6 +114,28 @@ export function makeCacheableSignalKeyStore(
 
 	return {
 		async get<T extends keyof SignalDataTypeMap>(type: T, ids: string[]) {
+			if (useFastCacheReads && cache instanceof NodeCache) {
+				const cached: { [_: string]: SignalDataTypeMap[T] } = {}
+				let allCached = true
+				for (const id of ids) {
+					const key = getUniqueId(type, id)
+					if (pendingCacheWrites.has(key)) {
+						allCached = false
+						break
+					}
+
+					const item = cache.get(key) as SignalDataTypeMap[T] | null | undefined
+					if (item === null || typeof item === 'undefined') {
+						allCached = false
+						break
+					}
+
+					cached[id] = item
+				}
+
+				if (allCached) return cached
+			}
+
 			const data: { [_: string]: SignalDataTypeMap[T] } = {}
 			const idsToFetch: string[] = []
 
@@ -181,39 +205,53 @@ export function makeCacheableSignalKeyStore(
 				}
 			}
 
-			await cacheLocks.withLocks(refs, async () => {
-				// H6 fix: durable store FIRST. If it throws the cache is
-				// untouched, so a subsequent `get` does not return an
-				// uncommitted value.
-				await store.set(data)
+			for (const { namespace, id } of refs) {
+				const key = getUniqueId(namespace, id)
+				pendingCacheWrites.set(key, (pendingCacheWrites.get(key) ?? 0) + 1)
+			}
 
-				let updated = 0
-				const cacheWrites: { key: string; value: SignalDataTypeMap[keyof SignalDataTypeMap] }[] | undefined =
-					batchCache.mset && refs.length >= 32 ? [] : undefined
-				for (const type in data) {
-					for (const id in data[type as keyof SignalDataTypeMap]) {
-						const value = data[type as keyof SignalDataTypeMap]![id]
-						// `null` is the delete sentinel — evict rather than
-						// caching `null`. Otherwise the read path (post-
-						// tombstone filter) would treat the slot as a cache
-						// hit and short-circuit the store lookup, masking
-						// any later writes from sibling adapters until TTL.
-						if (value === null || value === undefined) {
-							await cache.del(getUniqueId(type, id))
-						} else if (cacheWrites) {
-							cacheWrites.push({ key: getUniqueId(type, id), value })
-						} else {
-							await cache.set(getUniqueId(type, id), value)
+			try {
+				await cacheLocks.withLocks(refs, async () => {
+					// H6 fix: durable store FIRST. If it throws the cache is
+					// untouched, so a subsequent `get` does not return an
+					// uncommitted value.
+					await store.set(data)
+
+					let updated = 0
+					const cacheWrites: { key: string; value: SignalDataTypeMap[keyof SignalDataTypeMap] }[] | undefined =
+						batchCache.mset && refs.length >= 32 ? [] : undefined
+					for (const type in data) {
+						for (const id in data[type as keyof SignalDataTypeMap]) {
+							const value = data[type as keyof SignalDataTypeMap]![id]
+							// `null` is the delete sentinel — evict rather than
+							// caching `null`. Otherwise the read path (post-
+							// tombstone filter) would treat the slot as a cache
+							// hit and short-circuit the store lookup, masking
+							// any later writes from sibling adapters until TTL.
+							if (value === null || value === undefined) {
+								await cache.del(getUniqueId(type, id))
+							} else if (cacheWrites) {
+								cacheWrites.push({ key: getUniqueId(type, id), value })
+							} else {
+								await cache.set(getUniqueId(type, id), value)
+							}
+
+							updated += 1
 						}
-
-						updated += 1
 					}
+
+					if (cacheWrites?.length) await batchCache.mset!(cacheWrites)
+
+					logger?.trace({ keys: updated }, 'updated cache after durable write')
+				})
+			} finally {
+				for (const { namespace, id } of refs) {
+					const key = getUniqueId(namespace, id)
+					const pending = pendingCacheWrites.get(key)!
+					if (pending === 1) pendingCacheWrites.delete(key)
+					else pendingCacheWrites.set(key, pending - 1)
 				}
-
-				if (cacheWrites?.length) await batchCache.mset!(cacheWrites)
-
-				logger?.trace({ keys: updated }, 'updated cache after durable write')
-			})
+			}
 		},
 		async clear() {
 			await cache.flushAll()

@@ -7,6 +7,28 @@ import type { SignalKeyStore, SocketConfig } from '../../Types'
 import { initAuthCreds } from '../../Utils/auth/utils'
 
 describe('socket shutdown', () => {
+	it('rejects a pending open wait when closed', async () => {
+		const server = new WebSocketServer({ port: 0, host: '127.0.0.1' })
+		await once(server, 'listening')
+		const address = server.address()
+		if (!address || typeof address === 'string') throw new Error('test WebSocket server failed to start')
+		const keys: SignalKeyStore = { get: async () => ({}), set: async () => {} }
+		const socket = makeSocket({
+			...DEFAULT_CONNECTION_CONFIG,
+			auth: { creds: initAuthCreds(), keys },
+			waWebSocketUrl: new URL(`ws://127.0.0.1:${address.port}/ws`),
+			connectTimeoutMs: 250
+		} as SocketConfig)
+		try {
+			const pending = expect(socket.waitForSocketOpen()).rejects.toThrow('Connection Closed')
+			await socket.end()
+			await pending
+		} finally {
+			await socket.end()
+			await new Promise<void>((resolve, reject) => server.close(error => (error ? reject(error) : resolve())))
+		}
+	})
+
 	it('rejects pending message waiters and removes their listeners', async () => {
 		const server = new WebSocketServer({ port: 0, host: '127.0.0.1' })
 		await once(server, 'listening')

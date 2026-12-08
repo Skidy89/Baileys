@@ -7,13 +7,24 @@ import { type BinaryNode } from './types'
 export const getBinaryNodeChildren = (node: BinaryNode | undefined, childTag: string) => {
 	if (!node || !Array.isArray(node.content)) return []
 
-	return node.content.filter(child => child.tag === childTag)
+	const content = node.content
+	const children: BinaryNode[] = []
+	for (let i = 0; i < content.length; i++) {
+		const child = content[i]
+		if (child && child.tag === childTag) children.push(child)
+	}
+	return children
 }
 
 export const getBinaryNodeChild = (node: BinaryNode | undefined, childTag: string) => {
 	if (!node || !Array.isArray(node.content)) return undefined
 
-	return node.content.find(child => child.tag === childTag)
+	const content = node.content
+	for (let i = 0; i < content.length; i++) {
+		const child = content[i]
+		if (child && child.tag === childTag) return child
+	}
+	return undefined
 }
 
 export const getAllBinaryNodeChildren = ({ content }: BinaryNode) => {
@@ -33,7 +44,9 @@ export const getBinaryNodeChildBuffer = (node: BinaryNode | undefined, childTag:
 
 export const getBinaryNodeChildString = (node: BinaryNode | undefined, childTag: string) => {
 	const child = getBinaryNodeChild(node, childTag)?.content
-	if (Buffer.isBuffer(child) || child instanceof Uint8Array) {
+	if (Buffer.isBuffer(child)) {
+		return child.toString('utf-8')
+	} else if (child instanceof Uint8Array) {
 		return Buffer.from(child.buffer, child.byteOffset, child.byteLength).toString('utf-8')
 	} else if (typeof child === 'string') {
 		return child

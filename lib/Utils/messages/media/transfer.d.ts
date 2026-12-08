@@ -1,7 +1,7 @@
 import type { Agent } from 'https';
 import { Transform } from 'stream';
-import { type MediaType } from '../../../Defaults/index.js';
-import type { DownloadableMessage, MediaConnInfo, MediaDecryptionKeyInfo, SocketConfig, WAMediaUploadFunction, WAMessageContent } from '../../../Types/index.js';
+import { type MediaType } from '../../../Defaults';
+import type { DownloadableMessage, MediaConnInfo, MediaDecryptionKeyInfo, SocketConfig, WAMediaUploadFunction, WAMessageContent } from '../../../Types';
 export declare const DEF_MEDIA_HOST = "mmg.whatsapp.net";
 export type MediaDownloadOptions = {
     startByte?: number;

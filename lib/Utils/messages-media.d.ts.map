@@ -1,1 +1,1 @@
-{"version":3,"file":"messages-media.d.ts","sourceRoot":"","sources":["../../src/Utils/messages-media.ts"],"names":[],"mappings":"AAAA,cAAc,kBAAkB,CAAA"}
+{"version":3,"file":"messages-media.d.ts","sourceRoot":"","sources":["../../Baileys-1/src/Utils/messages-media.ts"],"names":[],"mappings":"AAAA,cAAc,kBAAkB,CAAA"}

@@ -148,7 +148,7 @@ export const makeSocket = (config: SocketConfig) => {
 	}
 
 	const ws = new WebSocketClient(url, config, fallbackUrls)
-	const pendingMessageWaiters = new Set<(error: Error) => void>()
+	const pendingWaiters = new Set<(error: Error) => void>()
 
 	ws.connect()
 
@@ -269,7 +269,7 @@ export const makeSocket = (config: SocketConfig) => {
 					)
 				}
 
-				pendingMessageWaiters.add(onErr)
+				pendingWaiters.add(onErr)
 				onClose = () =>
 					onErr?.(
 						new Boom('Connection Closed', {
@@ -285,7 +285,7 @@ export const makeSocket = (config: SocketConfig) => {
 			return result
 		} finally {
 			if (onRecv) ws.off(`TAG:${msgId}`, onRecv)
-			if (onErr) pendingMessageWaiters.delete(onErr)
+			if (onErr) pendingWaiters.delete(onErr)
 			if (onErr) {
 				if (onClose) ws.off('close', onClose)
 				ws.off('error', onErr)
@@ -515,14 +515,18 @@ export const makeSocket = (config: SocketConfig) => {
 
 		let onOpen: (data: T) => void
 		let onClose: (err: Error) => void
+		let rejectPending: (error: Error) => void
 
 		const result = promiseTimeout<T>(connectTimeoutMs, (resolve, reject) => {
 			onOpen = resolve
 			onClose = mapWebSocketError(reject)
+			rejectPending = reject
+			pendingWaiters.add(rejectPending)
 			ws.on('frame', onOpen)
 			ws.on('close', onClose)
 			ws.on('error', onClose)
 		}).finally(() => {
+			pendingWaiters.delete(rejectPending)
 			ws.off('frame', onOpen)
 			ws.off('close', onClose)
 			ws.off('error', onClose)
@@ -749,7 +753,7 @@ export const makeSocket = (config: SocketConfig) => {
 		closed = true
 		const connectionClosedError =
 			error || new Boom('Connection Closed', { statusCode: DisconnectReason.connectionClosed })
-		for (const rejectWaiter of pendingMessageWaiters) rejectWaiter(connectionClosedError)
+		for (const rejectWaiter of pendingWaiters) rejectWaiter(connectionClosedError)
 
 		incomingMessages.length = 0
 		incomingMessageIndex = 0
@@ -777,6 +781,7 @@ export const makeSocket = (config: SocketConfig) => {
 				if (logger) logger.error({ err }, 'error in socket end handler')
 			}
 		}
+		socketEndHandlers.length = 0
 
 		ev.emit('connection.update', {
 			connection: 'close',
@@ -800,13 +805,17 @@ export const makeSocket = (config: SocketConfig) => {
 
 		let onOpen: () => void
 		let onClose: (err: Error) => void
+		let rejectPending: (error: Error) => void
 		await new Promise((resolve, reject) => {
 			onOpen = () => resolve(undefined)
 			onClose = mapWebSocketError(reject)
+			rejectPending = reject
+			pendingWaiters.add(rejectPending)
 			ws.on('open', onOpen)
 			ws.on('close', onClose)
 			ws.on('error', onClose)
 		}).finally(() => {
+			pendingWaiters.delete(rejectPending)
 			ws.off('open', onOpen)
 			ws.off('close', onClose)
 			ws.off('error', onClose)

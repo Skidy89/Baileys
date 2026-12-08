@@ -1,16 +1,34 @@
+import { channel } from 'node:diagnostics_channel'
+import { performance } from 'node:perf_hooks'
 import { promisify } from 'util'
-import { inflate } from 'zlib'
+import { gunzip, gunzipSync, inflate, inflateRaw, inflateRawSync, inflateSync } from 'zlib'
 import { MAX_WEBSOCKET_MESSAGE_SIZE } from '../Utils/constants'
 import * as constants from './constants'
 import { jidEncode, type JidServer, WAJIDDomains } from './jid-utils'
 import type { BinaryNode, BinaryNodeCodingOptions } from './types'
 
 const inflatePromise = promisify(inflate)
+const inflateRawPromise = promisify(inflateRaw)
+const gunzipPromise = promisify(gunzip)
+// shortcut: synchronous inflate is capped at 256 KiB, raise only after event-loop latency measurements.
+const SYNC_INFLATE_LIMIT = 256 * 1024
+// Publishes timing and size without retaining message payloads.
+const parseChannel = channel('baileys:binary-node-parse')
+
+const decompressorFor = (buffer: Buffer) => {
+	if (buffer[0] === 31 && buffer[1] === 139 && buffer[2] === 8) return [gunzipSync, gunzipPromise] as const
+	if ((buffer[0]! & 15) === 8 && buffer[0]! >> 4 <= 7 && ((buffer[0]! << 8) | buffer[1]!) % 31 === 0) {
+		return [inflateSync, inflatePromise] as const
+	}
+
+	return [inflateRawSync, inflateRawPromise] as const
+}
 // shortcut: 100 MiB matches the WebSocket frame cap; raise it if WhatsApp requires larger inflated nodes.
 
 export const decompressingIfRequired = async (buffer: Buffer) => {
 	if (2 & buffer.readUInt8()) {
-		buffer = await inflatePromise(buffer.subarray(1), { maxOutputLength: MAX_WEBSOCKET_MESSAGE_SIZE })
+		const compressed = buffer.subarray(1)
+		buffer = await decompressorFor(compressed)[1](compressed, { maxOutputLength: MAX_WEBSOCKET_MESSAGE_SIZE })
 	} else {
 		// nodes with no compression have a 0x00 prefix, we remove that
 		buffer = buffer.subarray(1)
@@ -22,19 +40,20 @@ export const decompressingIfRequired = async (buffer: Buffer) => {
 export const decodeDecompressedBinaryNode = (
 	buffer: Buffer,
 	opts: Pick<BinaryNodeCodingOptions, 'DOUBLE_BYTE_TOKENS' | 'SINGLE_BYTE_TOKENS' | 'TAGS'>,
-	indexRef: { index: number } = { index: 0 }
+	indexRef?: { index: number }
 ): BinaryNode => {
 	const { DOUBLE_BYTE_TOKENS, SINGLE_BYTE_TOKENS, TAGS } = opts
+	let index = (indexRef?.index ?? 0) | 0
 
 	const checkEOS = (length: number) => {
-		if (indexRef.index + length > buffer.length) {
+		if (index + length > buffer.length) {
 			throw new Error('end of stream')
 		}
 	}
 
 	const next = () => {
-		const value = buffer[indexRef.index]
-		indexRef.index += 1
+		const value = buffer[index]
+		index = (index + 1) | 0
 		return value
 	}
 
@@ -45,8 +64,8 @@ export const decodeDecompressedBinaryNode = (
 
 	const readBytes = (n: number) => {
 		checkEOS(n)
-		const value = buffer.subarray(indexRef.index, indexRef.index + n)
-		indexRef.index += n
+		const value = buffer.subarray(index, index + n)
+		index = (index + n) | 0
 		return value
 	}
 
@@ -88,8 +107,11 @@ export const decodeDecompressedBinaryNode = (
 				return '-'.charCodeAt(0)
 			case 11:
 				return '.'.charCodeAt(0)
+			case 12:
+			case 13:
+			case 14:
 			case 15:
-				return '\0'.charCodeAt(0)
+				return 0xfffd
 			default:
 				throw new Error('invalid nibble: ' + value)
 		}
@@ -107,11 +129,11 @@ export const decodeDecompressedBinaryNode = (
 
 	const readPacked8 = (tag: number) => {
 		const startByte = readByte()!
+		if (startByte === 128) throw new Error('invalid packed string length')
 		let value = ''
 
 		for (let i = 0; i < (startByte & 127); i++) {
 			const curByte = readByte()!
-
 			value += String.fromCharCode(unpackByte(tag, (curByte & 0xf0) >> 4))
 			value += String.fromCharCode(unpackByte(tag, curByte & 0x0f))
 		}
@@ -140,55 +162,54 @@ export const decodeDecompressedBinaryNode = (
 		}
 	}
 
-	const readJidPair = () => {
-		const i = readString(readByte()!)
-		const j = readString(readByte()!)
-		if (j) {
-			return (i || '') + '@' + j
-		}
+	const readRequiredString = (tag = readByte()!) => {
+		if (tag === TAGS.LIST_EMPTY) throw new Error('invalid null string')
+		// shortcut: JID and list tags occupy 245–250; revisit if TAGS changes.
+		if (tag >= TAGS.INTEROP_JID && tag <= TAGS.JID_PAIR) throw new Error('invalid nested JID string')
 
-		throw new Error('invalid jid pair: ' + i + ', ' + j)
+		return readString(tag)
+	}
+
+	const readJidPair = () => {
+		const userTag = readByte()!
+		const user = userTag === TAGS.LIST_EMPTY ? null : readRequiredString(userTag)
+		const server = readRequiredString()
+		return user === null ? server : `${user}@${server}`
 	}
 
 	const readAdJid = () => {
-		const domainType = readByte()
-
-		const device = readByte()
-		const user = readString(readByte()!)
+		const domainType = readByte()!
 
 		let server: JidServer = 's.whatsapp.net' // default whatsapp server
 		if (domainType === WAJIDDomains.LID) {
 			server = 'lid'
-		} else if (domainType === WAJIDDomains.HOSTED) {
+		} else if ((domainType & 129) === WAJIDDomains.HOSTED) {
 			server = 'hosted'
 		} else if (domainType === WAJIDDomains.HOSTED_LID) {
 			server = 'hosted.lid'
+		} else if (domainType !== WAJIDDomains.WHATSAPP) {
+			throw new Error('invalid AD JID domain type: ' + domainType)
 		}
 
+		const device = readByte()
+		const user = readRequiredString()
 		return jidEncode(user, server, device)
 	}
 
 	const readFbJid = () => {
-		const user = readString(readByte()!)
+		const user = readRequiredString()
 		const device = readInt(2)
-		const server = readString(readByte()!)
-		return `${user}:${device}@${server}`
+		readRequiredString()
+		return `${user}:${device}@msgr`
 	}
 
 	const readInteropJid = () => {
-		const user = readString(readByte()!)
+		const user = readRequiredString()
 		const device = readInt(2)
 		const integrator = readInt(2)
 
-		let server = 'interop'
-		const beforeServer = indexRef.index
-		try {
-			server = readString(readByte()!)
-		} catch (err) {
-			indexRef.index = beforeServer
-		}
-
-		return `${integrator}-${user}:${device}@${server}`
+		readRequiredString()
+		return `${integrator}-${user}:${device}@interop`
 	}
 
 	const readString = (tag: number): string => {
@@ -252,7 +273,7 @@ export const decodeDecompressedBinaryNode = (
 
 	const decodeNode = () => {
 		const listSize = readListSize(readByte()!)
-		const header = readString(readByte()!)
+		const header = readRequiredString()
 		if (!listSize || !header.length) {
 			throw new Error('invalid node')
 		}
@@ -263,7 +284,9 @@ export const decodeDecompressedBinaryNode = (
 		// read the attributes in
 		const attributesLength = (listSize - 1) >> 1
 		for (let i = 0; i < attributesLength; i++) {
-			const key = readString(readByte()!)
+			const keyTag = readByte()!
+			if (keyTag === TAGS.LIST_EMPTY) throw new Error('invalid null attribute name')
+			const key = readRequiredString(keyTag)
 			const value = readString(readByte()!)
 
 			attrs[key] = value
@@ -271,7 +294,9 @@ export const decodeDecompressedBinaryNode = (
 
 		if (listSize % 2 === 0) {
 			const tag = readByte()!
-			if (isListTag(tag)) {
+			if (tag === TAGS.LIST_EMPTY) {
+				data = undefined
+			} else if (isListTag(tag)) {
 				data = readList(tag)
 			} else {
 				let decoded: Buffer | string
@@ -290,7 +315,7 @@ export const decodeDecompressedBinaryNode = (
 						break
 				}
 
-				data = decoded
+				data = typeof decoded === 'string' ? Buffer.from(decoded, 'utf-8') : decoded
 			}
 		}
 
@@ -301,19 +326,39 @@ export const decodeDecompressedBinaryNode = (
 		}
 	}
 
-	return decodeNode()
+	try {
+		return decodeNode()
+	} finally {
+		if (indexRef) indexRef.index = index
+	}
 }
 
-export const decodeBinaryNode = (buff: Buffer): Promise<BinaryNode> => {
+const decodeBinaryNodeImpl = (buff: Buffer): Promise<BinaryNode> => {
 	try {
 		if (2 & buff.readUInt8()) {
-			return inflatePromise(buff.subarray(1), { maxOutputLength: MAX_WEBSOCKET_MESSAGE_SIZE }).then(decompBuff =>
-				decodeDecompressedBinaryNode(decompBuff, constants)
-			)
+			const compressed = buff.subarray(1)
+			const [decompressSync, decompressAsync] = decompressorFor(compressed)
+			try {
+				const decompressed = decompressSync(compressed, { maxOutputLength: SYNC_INFLATE_LIMIT })
+				return Promise.resolve(decodeDecompressedBinaryNode(decompressed, constants))
+			} catch (error) {
+				if ((error as NodeJS.ErrnoException).code !== 'ERR_BUFFER_TOO_LARGE') throw error
+				return decompressAsync(compressed, { maxOutputLength: MAX_WEBSOCKET_MESSAGE_SIZE }).then(decompBuff =>
+					decodeDecompressedBinaryNode(decompBuff, constants)
+				)
+			}
 		}
 
 		return Promise.resolve(decodeDecompressedBinaryNode(buff.subarray(1), constants))
 	} catch (error) {
 		return Promise.reject(error)
 	}
+}
+
+export const decodeBinaryNode = (buff: Buffer): Promise<BinaryNode> => {
+	if (!parseChannel.hasSubscribers) return decodeBinaryNodeImpl(buff)
+	const start = performance.now()
+	return decodeBinaryNodeImpl(buff).finally(() => {
+		parseChannel.publish({ bytes: buff.length, compressed: !!(buff[0]! & 2), durationMs: performance.now() - start })
+	})
 }

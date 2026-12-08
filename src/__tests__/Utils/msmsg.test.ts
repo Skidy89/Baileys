@@ -1,7 +1,7 @@
-import { createCipheriv, hkdfSync } from 'node:crypto'
 import { describe, expect, it } from '@jest/globals'
+import { createCipheriv, hkdfSync } from 'node:crypto'
 import { proto } from '../../../WAProto/index.js'
-import { decryptMsmsg, MessageSecrets } from '../../Utils/msmsg'
+import { decryptBotReplyNode, prepareMessageForBot } from '../../Utils/msmsg'
 
 const hkdf = (ikm: Uint8Array, info: Uint8Array) => Buffer.from(hkdfSync('sha256', ikm, Buffer.alloc(0), info, 32))
 
@@ -14,78 +14,66 @@ const encrypt = (secret: Buffer, ctx: { botJid: string; target: string; id: stri
 	return { iv, payload: Buffer.concat([cipher.update(plaintext), cipher.final(), cipher.getAuthTag()]) }
 }
 
-describe('msmsg decryption', () => {
-	it('decrypts the payload using the target message secret and bound context', () => {
+describe('bot reply decryption', () => {
+	it('decrypts with the target message secret and bound context', () => {
 		const secret = Buffer.alloc(32, 3)
 		const context = { botJid: 'meta@bot', target: '123@lid', id: 'target-message' }
 		const plaintext = Buffer.from('decoded bot response')
 		const encrypted = encrypt(secret, context, plaintext)
-		const wrapped = proto.MessageSecretMessage.decode(
-			proto.MessageSecretMessage.encode({ encIv: encrypted.iv, encPayload: encrypted.payload }).finish()
-		)
-
+		const content = proto.MessageSecretMessage.encode({ encIv: encrypted.iv, encPayload: encrypted.payload }).finish()
 		expect(
-			decryptMsmsg(
-				secret,
-				{
-					botJid: context.botJid,
-					meId: '123@s.whatsapp.net',
-					meLid: context.target,
-					metaTargetId: context.id
-				},
-				wrapped.encIv!,
-				wrapped.encPayload!
-			)
+			decryptBotReplyNode({
+				content,
+				stanzaId: context.id,
+				info: {},
+				messageSecret: secret,
+				targetSenderJid: context.target,
+				botJid: context.botJid
+			})
 		).toEqual(plaintext)
 	})
 
-	it('rejects malformed IVs and authenticated payloads', () => {
+	it('rejects a tampered authenticated payload', () => {
 		const secret = Buffer.alloc(32, 3)
 		const context = { botJid: 'meta@bot', target: '123@lid', id: 'target-message' }
 		const encrypted = encrypt(secret, context, Buffer.from('response'))
 		const payload = Buffer.from(encrypted.payload)
 		payload[payload.length - 1] ^= 1
+		const content = proto.MessageSecretMessage.encode({ encIv: encrypted.iv, encPayload: payload }).finish()
+		expect(() =>
+			decryptBotReplyNode({
+				content,
+				stanzaId: context.id,
+				info: {},
+				messageSecret: secret,
+				targetSenderJid: context.target,
+				botJid: context.botJid
+			})
+		).toThrow()
+	})
 
+	it('rejects an envelope without an IV', () => {
+		const content = proto.MessageSecretMessage.encode({ encPayload: Buffer.from([1]) }).finish()
 		expect(() =>
-			decryptMsmsg(
-				secret,
-				{
-					botJid: context.botJid,
-					meId: '123@s.whatsapp.net',
-					meLid: context.target,
-					metaTargetId: context.id
-				},
-				Buffer.alloc(16),
-				payload
-			)
-		).toThrow('invalid IV length')
-		expect(() =>
-			decryptMsmsg(
-				secret,
-				{
-					botJid: context.botJid,
-					meId: '123@s.whatsapp.net',
-					meLid: context.target,
-					metaTargetId: context.id
-				},
-				encrypted.iv,
-				payload
-			)
-		).toThrow('all key derivation candidates exhausted')
+			decryptBotReplyNode({
+				content,
+				stanzaId: 'reply',
+				info: {},
+				messageSecret: Buffer.alloc(32),
+				targetSenderJid: '123@lid',
+				botJid: 'meta@bot'
+			})
+		).toThrow('bot reply without encrypted payload')
 	})
 })
 
-describe('MessageSecrets', () => {
-	it('keeps the first secret for an id and tries named ids before recent chat secrets', () => {
-		const secrets = new MessageSecrets()
-		const first = Buffer.alloc(32, 1)
-		const second = Buffer.alloc(32, 2)
-		secrets.set('target', first, 'chat', 'author')
-		secrets.set('target', second, 'chat', 'attacker')
-		secrets.set('recent', second, 'chat', 'author')
-
-		expect(secrets.byId('target')).toEqual(first)
-		expect(secrets.originOf('target')).toEqual({ author: 'author', chat: 'chat' })
-		expect(secrets.candidates(['target'], 'chat')).toEqual([first, second])
+describe('bot message preparation', () => {
+	it('keeps the existing secret on repeated preparation', () => {
+		const message: proto.IMessage = {}
+		prepareMessageForBot(message, 'meta@bot')
+		const secret = message.messageContextInfo?.messageSecret
+		expect(secret).toHaveLength(32)
+		prepareMessageForBot(message, 'meta@bot')
+		expect(message.messageContextInfo?.messageSecret).toBe(secret)
 	})
 })

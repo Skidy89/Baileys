@@ -1,1 +1,1 @@
-{"version":3,"file":"migrate-auth-state.js","sourceRoot":"","sources":["../../src/Utils/migrate-auth-state.ts"],"names":[],"mappings":"AAAA,cAAc,gBAAgB,CAAA"}
+{"version":3,"file":"migrate-auth-state.js","sourceRoot":"","sources":["../../Baileys-1/src/Utils/migrate-auth-state.ts"],"names":[],"mappings":"AAAA,cAAc,gBAAgB,CAAA"}

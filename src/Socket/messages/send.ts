@@ -63,7 +63,7 @@ import { makeGroupsSocket } from '../groups.js'
 import { type DeviceWithJid, makeDeviceResolver } from './devices.js'
 import { makeMediaConnectionManager } from './media-connection.js'
 import { makeMessageOperations } from './operations.js'
-import { makeParticipantNodeCreator } from './participant-nodes.js'
+import { makeParticipantNodeCreator, participantContent } from './participant-nodes.js'
 import { makePrivacyTokenIssuer } from './privacy-tokens.js'
 import { makeMessageReceipts } from './receipts.js'
 import { makeSessionManager } from './sessions.js'
@@ -174,6 +174,7 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 		const binaryNodeContent: BinaryNode[] = []
 		const devices: DeviceWithJid[] = []
 		let reportingMessage: proto.IMessage | undefined
+		let isSingleRecipient = false
 
 		const meMsg: proto.IMessage = {
 			deviceSentMessage: {
@@ -408,7 +409,7 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 								: jidEncode(jidDecode(meId)?.user!, 's.whatsapp.net', undefined)
 
 						// Enumerate devices for sender and target with consistent addressing
-						const sessionDevices = await getUSyncDevices([senderIdentity, jid], true, false)
+					const sessionDevices = await getUSyncDevices([senderIdentity, jid], !!useUserDevicesCache, false)
 						devices.push(...sessionDevices)
 
 						logger?.debug(
@@ -445,6 +446,7 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 
 					allRecipients.push(jid)
 				}
+				isSingleRecipient = allRecipients.length === 1
 
 				await assertSessions(allRecipients)
 
@@ -532,12 +534,7 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 						binaryNodeContent.push(peerNode) // push only enc
 					}
 				} else {
-					binaryNodeContent.push({
-						tag: 'participants',
-						attrs: {},
-
-						content: participants
-					})
+					binaryNodeContent.push(...participantContent(participants, !isGroupOrStatus && !isRetryResend && isSingleRecipient))
 				}
 			}
 

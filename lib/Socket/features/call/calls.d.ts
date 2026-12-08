@@ -1,7 +1,7 @@
 import { type CallEngine, type GroupSession } from '@skidy89/signal-protocol';
-import { type BinaryNode } from '../../../WABinary/index.js';
+import { type BinaryNode } from '../../../WABinary';
 import type { VoipConfig } from '@skidy89/signal-protocol';
-import type { CallMediaStream } from './call-media.js';
+import type { CallMediaStream } from './call-media';
 export type CallState = {
     callId: string;
     peer: string;

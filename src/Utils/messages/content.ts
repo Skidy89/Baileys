@@ -6,9 +6,15 @@ import { getKeyAuthor } from '../generics'
 /** Get the key to access the true type of content */
 export const getContentType = (content: proto.IMessage | undefined) => {
 	if (content) {
-		const keys = Object.keys(content)
-		const key = keys.find(k => (k === 'conversation' || k.includes('Message')) && k !== 'senderKeyDistributionMessage')
-		return key as keyof typeof content
+		for (const key in content) {
+			if (
+				Object.prototype.hasOwnProperty.call(content, key) &&
+				(key === 'conversation' || key.includes('Message')) &&
+				key !== 'senderKeyDistributionMessage'
+			) {
+				return key as keyof typeof content
+			}
+		}
 	}
 }
 
@@ -249,21 +255,30 @@ export function getAggregateResponsesInEventMessage(
 
 /** Given a list of message keys, aggregates them by chat & sender. Useful for sending read receipts in bulk */
 export const aggregateMessageKeysNotFromMe = (keys: WAMessageKey[]) => {
-	const keyMap: { [id: string]: { jid: string; participant: string | undefined; messageIds: string[] } } = {}
+	const keyMap = new Map<
+		string | null | undefined,
+		Map<string, { jid: string; participant: string | undefined; messageIds: string[] }>
+	>()
+	const grouped: { jid: string; participant: string | undefined; messageIds: string[] }[] = []
 	for (const { remoteJid, id, participant, fromMe } of keys) {
-		if (!fromMe) {
-			const uqKey = `${remoteJid}:${participant || ''}`
-			if (!keyMap[uqKey]) {
-				keyMap[uqKey] = {
-					jid: remoteJid!,
-					participant: participant!,
-					messageIds: []
-				}
-			}
+		if (fromMe || remoteJid == null || id == null) continue
 
-			keyMap[uqKey].messageIds.push(id!)
+		let participants = keyMap.get(remoteJid)
+		if (!participants) {
+			participants = new Map()
+			keyMap.set(remoteJid, participants)
 		}
+
+		const participantKey = participant || ''
+		let group = participants.get(participantKey)
+		if (!group) {
+			group = { jid: remoteJid, participant: participant ?? undefined, messageIds: [] }
+			participants.set(participantKey, group)
+			grouped.push(group)
+		}
+
+		group.messageIds.push(id)
 	}
 
-	return Object.values(keyMap)
+	return grouped
 }

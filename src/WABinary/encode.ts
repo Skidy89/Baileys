@@ -4,6 +4,8 @@ import type { BinaryNode, BinaryNodeCodingOptions } from './types'
 
 // shortcut: threshold is tuned for Node's buffer encoder; rebenchmark for other runtimes.
 const DIRECT_STRING_WRITE_MIN_LENGTH = 24
+// shortcut: assumes the default token table is stable; custom maps keep the object lookup.
+const DEFAULT_TOKEN_MAP = new Map(Object.entries(constants.TOKEN_MAP))
 
 const packNibble = (char: number) => {
 	switch (char) {
@@ -49,42 +51,39 @@ const getPackedStringType = (str: string, maxLength: number): 'nibble' | 'hex' |
 }
 
 class BinaryNodeBuffer {
-	private buffer = Buffer.allocUnsafe(128)
-	private length = 0
+	#buffer = Buffer.allocUnsafe(128)
+	#length = 0
 
 	writeByte(value: number) {
 		this.ensureCapacity(1)
-		this.buffer[this.length++] = value & 0xff
+		this.#buffer[this.#length++] = value & 0xff
 	}
 
-	writeBytes(bytes: Uint8Array | number[]) {
+	writeBytes(bytes: Uint8Array) {
 		this.ensureCapacity(bytes.length)
-		if (Array.isArray(bytes)) {
-			for (const byte of bytes) this.buffer[this.length++] = byte
-		} else {
-			this.buffer.set(bytes, this.length)
-			this.length += bytes.length
-		}
+		this.#buffer.set(bytes, this.#length)
+		this.#length += bytes.length
 	}
 
 	writeString(value: string, byteLength: number) {
 		this.ensureCapacity(byteLength)
-		this.length += this.buffer.write(value, this.length, byteLength, 'utf-8')
+		this.#length += this.#buffer.write(value, this.#length, byteLength, 'utf-8')
 	}
 
 	toBuffer() {
-		const view = this.buffer.subarray(0, this.length)
-		return this.buffer.length - this.length < this.length ? view : Buffer.from(view)
+		const output = Buffer.allocUnsafe(this.#length)
+		this.#buffer.copy(output, 0, 0, this.#length)
+		return output
 	}
 
 	private ensureCapacity(additional: number) {
-		const required = this.length + additional
-		if (required <= this.buffer.length) return
+		const required = this.#length + additional
+		if (required <= this.#buffer.length) return
 
-		const capacity = Math.max(this.buffer.length * 2, required)
+		const capacity = Math.max(this.#buffer.length * 2, required)
 		const buffer = Buffer.allocUnsafe(capacity)
-		this.buffer.copy(buffer, 0, 0, this.length)
-		this.buffer = buffer
+		this.#buffer.copy(buffer, 0, 0, this.#length)
+		this.#buffer = buffer
 	}
 }
 
@@ -105,6 +104,7 @@ const encodeBinaryNodeInner = (
 	buffer: number[] | BinaryNodeBuffer
 ): void => {
 	const { TAGS, TOKEN_MAP } = opts
+	const tokenMap = TOKEN_MAP === constants.TOKEN_MAP ? DEFAULT_TOKEN_MAP : undefined
 
 	const pushByte = (value: number) => {
 		if (buffer instanceof BinaryNodeBuffer) buffer.writeByte(value)
@@ -118,22 +118,27 @@ const encodeBinaryNodeInner = (
 		}
 	}
 
-	const pushBytes = (bytes: Uint8Array | Buffer | number[]) => {
+	const pushBytes = (bytes: Uint8Array) => {
 		if (buffer instanceof BinaryNodeBuffer) {
 			buffer.writeBytes(bytes)
 			return
 		}
 
-		for (const b of bytes) {
-			buffer.push(b)
+		for (let i = 0; i < bytes.length; i++) {
+			buffer.push(bytes[i]!)
 		}
 	}
 
 	const pushInt16 = (value: number) => {
-		pushBytes([(value >> 8) & 0xff, value & 0xff])
+		pushByte(value >> 8)
+		pushByte(value)
 	}
 
-	const pushInt20 = (value: number) => pushBytes([(value >> 16) & 0x0f, (value >> 8) & 0xff, value & 0xff])
+	const pushInt20 = (value: number) => {
+		pushByte(value >> 16)
+		pushByte(value >> 8)
+		pushByte(value)
+	}
 	const writeByteLength = (length: number) => {
 		if (length >= 4294967296) {
 			throw new Error('string too large to encode: ' + length)
@@ -218,7 +223,7 @@ const encodeBinaryNodeInner = (
 			return
 		}
 
-		const tokenIndex = TOKEN_MAP[str]
+		const tokenIndex = tokenMap ? tokenMap.get(str) : TOKEN_MAP[str]
 		if (tokenIndex) {
 			if (typeof tokenIndex.dict === 'number') {
 				pushByte(TAGS.DICTIONARY_0 + tokenIndex.dict)
@@ -244,7 +249,8 @@ const encodeBinaryNodeInner = (
 		if (listSize === 0) {
 			pushByte(TAGS.LIST_EMPTY)
 		} else if (listSize < 256) {
-			pushBytes([TAGS.LIST_8, listSize])
+			pushByte(TAGS.LIST_8)
+			pushByte(listSize)
 		} else {
 			pushByte(TAGS.LIST_16)
 			pushInt16(listSize)
@@ -278,14 +284,16 @@ const encodeBinaryNodeInner = (
 		pushBytes(content)
 	} else if (Array.isArray(content)) {
 		let validContentCount = 0
-		for (const item of content) {
+		for (let i = 0; i < content.length; i++) {
+			const item = content[i]
 			if (item && (item.tag || Buffer.isBuffer(item) || item instanceof Uint8Array || typeof item === 'string')) {
 				validContentCount++
 			}
 		}
 
 		writeListStart(validContentCount)
-		for (const item of content) {
+		for (let i = 0; i < content.length; i++) {
+			const item = content[i]
 			if (!item || !(item.tag || Buffer.isBuffer(item) || item instanceof Uint8Array || typeof item === 'string'))
 				continue
 			encodeBinaryNodeInner(item, opts, buffer)

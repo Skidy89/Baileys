@@ -3,6 +3,18 @@ import { LIDMappingStore } from '../../Signal/lid-mapping'
 import type { SignalKeyStoreWithTransaction } from '../../Types'
 
 describe('LIDMappingStore batch lookups', () => {
+	it('preserves device ids and hosted domains for single cached lookups', async () => {
+		const get = jest.fn(async (_type: string, ids: string[]) =>
+			Object.fromEntries(ids.map(id => [id, '999999999999999']))
+		)
+		const store = new LIDMappingStore({ get } as unknown as SignalKeyStoreWithTransaction, undefined)
+
+		await expect(store.getLIDForPN('111111111111111:2@hosted')).resolves.toBe('999999999999999:2@hosted.lid')
+		expect(get).toHaveBeenCalledTimes(1)
+		await expect(store.getLIDForPN('111111111111111:3@hosted')).resolves.toBe('999999999999999:3@hosted.lid')
+		expect(get).toHaveBeenCalledTimes(1)
+	})
+
 	it('deduplicates database reads for multiple devices of one PN user', async () => {
 		const get = jest.fn(async (_type: string, ids: string[]) =>
 			Object.fromEntries(ids.map(id => [id, '999999999999999']))

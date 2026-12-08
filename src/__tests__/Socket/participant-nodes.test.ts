@@ -4,9 +4,20 @@ import type { AuthenticationState } from '../../Types'
 import type { SignalRepository } from '../../Types/Signal'
 import { makeKeyedMutex } from '../../Utils/make-mutex'
 import { unpadRandomMax16 } from '../../Utils/generics'
-import { makeParticipantNodeCreator } from '../../Socket/messages/participant-nodes'
+import { makeParticipantNodeCreator, participantContent } from '../../Socket/messages/participant-nodes'
 
 describe('participant node creation', () => {
+	it('uses a direct enc only for one primary recipient in a 1:1 send', () => {
+		const enc = { tag: 'enc', attrs: { v: '2', type: 'msg' }, content: Buffer.from('encrypted') }
+		const primary = { tag: 'to', attrs: { jid: '123@s.whatsapp.net' }, content: [enc] }
+		const linked = { tag: 'to', attrs: { jid: '123:1@s.whatsapp.net' }, content: [enc] }
+		expect(participantContent([primary], true)).toEqual([enc])
+		expect(participantContent([linked], true)).toEqual([{ tag: 'participants', attrs: {}, content: [linked] }])
+		expect(participantContent([primary, linked], true)).toEqual([
+			{ tag: 'participants', attrs: {}, content: [primary, linked] }
+		])
+		expect(participantContent([primary], false)).toEqual([{ tag: 'participants', attrs: {}, content: [primary] }])
+	})
 	it('serializes each shared message once while keeping per-recipient padding', async () => {
 		const message = { conversation: 'hello recipients' }
 		const expected = proto.Message.encode(message).finish()

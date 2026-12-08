@@ -1,4 +1,4 @@
-export * from './upload.js';
-export * from './transfer.js';
-export * from './retry.js';
+export * from './upload';
+export * from './transfer';
+export * from './retry';
 //# sourceMappingURL=index.d.ts.map

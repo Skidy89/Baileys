@@ -1,6 +1,6 @@
 import { CallEngine, type VoipConfig } from '@skidy89/signal-protocol';
 import { Duplex, type DuplexOptions } from 'node:stream';
-import type { ILogger } from '../../../Utils/logger.js';
+import type { ILogger } from '../../../Utils/logger';
 export type { VoipConfig, VoipOutput } from '@skidy89/signal-protocol';
 export type CallMediaOptions = DuplexOptions & {
     /** Called for each H.264 Annex-B access unit received from the peer. */

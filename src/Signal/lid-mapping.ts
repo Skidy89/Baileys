@@ -113,6 +113,17 @@ export class LIDMappingStore {
 	}
 
 	async getLIDForPN(pn: string): Promise<string | null> {
+		if (isPnUser(pn) || isHostedPnUser(pn)) {
+			const decoded = jidDecode(pn)
+			const cached = decoded && this.mappingCache.get(`pn:${decoded.user}`)
+			if (decoded && cached && typeof cached === 'string') {
+				const device = decoded.device || 0
+				const lid = `${cached}${device ? `:${device}` : ''}@${decoded.server === 'hosted' ? 'hosted.lid' : 'lid'}`
+				if (this.logger) this.logger.trace(`getLIDForPN: ${pn} → ${lid} (user mapping with device ${device})`)
+				return lid
+			}
+		}
+
 		return (await this.getLIDsForPNs([pn]))?.[0]?.lid || null
 	}
 
