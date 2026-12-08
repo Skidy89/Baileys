@@ -1,2 +1,2 @@
-export * from './socket-types/Mex.js';
+export * from './socket-types/Mex';
 //# sourceMappingURL=Mex.d.ts.map

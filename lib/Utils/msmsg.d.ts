@@ -1,5 +1,5 @@
 import { proto } from '../../WAProto/index.js';
-import { type BinaryNode } from '../WABinary/index.js';
+import { type BinaryNode } from '../WABinary';
 /**
  * Give a message for a native bot what the bot's reply depends on: a 32-byte
  * messageSecret, which the reply is encrypted with, and the bot's default persona

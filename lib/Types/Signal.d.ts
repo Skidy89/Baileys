@@ -1,2 +1,2 @@
-export * from './signal-types/Signal.js';
+export * from './signal-types/Signal';
 //# sourceMappingURL=Signal.d.ts.map

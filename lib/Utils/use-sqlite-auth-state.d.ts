@@ -1,2 +1,2 @@
-export * from './auth/sqlite.js';
+export * from './auth/sqlite';
 //# sourceMappingURL=use-sqlite-auth-state.d.ts.map

@@ -1,5 +1,5 @@
-import type { SignalKeyStoreWithTransaction } from '../Types/index.js';
-import type { BinaryNode } from '../WABinary/index.js';
+import type { SignalKeyStoreWithTransaction } from '../Types';
+import type { BinaryNode } from '../WABinary';
 /**
  * Mirrors WA Web's `Wid.isRegularUser()` (user ∧ ¬PSA ∧ ¬Bot). Used to gate tctoken
  * storage against malformed notifications — WA Web filters server-side but we

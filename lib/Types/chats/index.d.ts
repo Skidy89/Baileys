@@ -1,4 +1,4 @@
-export * from './Chat.js';
-export * from './Contact.js';
-export * from './State.js';
+export * from './Chat';
+export * from './Contact';
+export * from './State';
 //# sourceMappingURL=index.d.ts.map

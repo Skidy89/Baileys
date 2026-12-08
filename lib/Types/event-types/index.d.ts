@@ -1,2 +1,2 @@
-export * from './Events.js';
+export * from './Events';
 //# sourceMappingURL=index.d.ts.map

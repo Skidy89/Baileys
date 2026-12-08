@@ -1,6 +1,6 @@
-import type { ILogger } from '../Utils/logger.js';
-import type { BinaryNode } from '../WABinary/index.js';
-import type { USyncQuery } from './USyncQuery.js';
+import type { ILogger } from '../Utils/logger';
+import type { BinaryNode } from '../WABinary';
+import type { USyncQuery } from './USyncQuery';
 type USyncQueryShape = Pick<USyncQuery, 'context' | 'protocols'>;
 export declare class USyncBackoff {
     private logger?;

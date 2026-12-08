@@ -1,2 +1,2 @@
-export * from './messages/media/index.js';
+export * from './messages/media';
 //# sourceMappingURL=messages-media.d.ts.map

@@ -1,2 +1,2 @@
-export * from './chats/Chat.js';
+export * from './chats/Chat';
 //# sourceMappingURL=Chat.d.ts.map

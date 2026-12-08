@@ -1,2 +1,2 @@
-export * from './auth-types/Auth.js';
+export * from './auth-types/Auth';
 //# sourceMappingURL=Auth.d.ts.map

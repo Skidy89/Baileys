@@ -1,5 +1,5 @@
 import { proto } from '../../../WAProto/index.js';
-import type { ILogger } from '../logger.js';
+import type { ILogger } from '../logger';
 export type RichResponseFragment = {
     submessage: proto.AIRichResponseSubMessage.$Properties;
 } | {

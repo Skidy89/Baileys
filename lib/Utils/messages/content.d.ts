@@ -1,5 +1,5 @@
 import { proto } from '../../../WAProto/index.js';
-import type { MessageUserReceipt, WAMessage, WAMessageContent, WAMessageKey } from '../../Types/index.js';
+import type { MessageUserReceipt, WAMessage, WAMessageContent, WAMessageKey } from '../../Types';
 /** Get the key to access the true type of content */
 export declare const getContentType: (content: proto.IMessage | undefined) => keyof proto.IMessage | undefined;
 /**

@@ -1,2 +1,2 @@
-export * from './socket-types/Call.js';
+export * from './socket-types/Call';
 //# sourceMappingURL=Call.d.ts.map

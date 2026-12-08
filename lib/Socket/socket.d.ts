@@ -1,10 +1,10 @@
 import { Boom } from '@hapi/boom';
-import { type NewChatMessageCapInfo, type SocketConfig } from '../Types/index.js';
-import { type BinaryNode } from '../WABinary/index.js';
+import { type NewChatMessageCapInfo, type SocketConfig } from '../Types';
+import { type BinaryNode } from '../WABinary';
 import { BinaryInfo } from '../WAM/BinaryInfo.js';
-import { USyncQuery } from '../WAUSync/index.js';
-import { WebSocketClient } from './Client/index.js';
-import type { ILogger } from '../Utils/logger.js';
+import { USyncQuery } from '../WAUSync/';
+import { WebSocketClient } from './Client';
+import type { ILogger } from '../Utils/logger';
 export declare const buildPingIqResult: (from: string, id: string, logger?: ILogger) => BinaryNode;
 /**
  * Connects to WA servers and performs:
@@ -15,8 +15,8 @@ export declare const buildPingIqResult: (from: string, id: string, logger?: ILog
 export declare const makeSocket: (config: SocketConfig) => {
     type: "md";
     ws: WebSocketClient;
-    ev: import("../Types/index.js").BaileysEventEmitter & {
-        process(handler: (events: Partial<import("../Types/index.js").BaileysEventMap>) => void | Promise<void>): () => void;
+    ev: import("../Types").BaileysEventEmitter & {
+        process(handler: (events: Partial<import("../Types").BaileysEventMap>) => void | Promise<void>): () => void;
         buffer(): void;
         createBufferedFunction<A extends unknown[], T>(work: (...args: A) => Promise<T>): (...args: A) => Promise<T>;
         flush(): boolean;
@@ -24,11 +24,11 @@ export declare const makeSocket: (config: SocketConfig) => {
         destroy(): void;
     };
     authState: {
-        creds: import("../Types/index.js").AuthenticationCreds;
-        keys: import("../Types/index.js").SignalKeyStoreWithRecordTransaction;
+        creds: import("../Types").AuthenticationCreds;
+        keys: import("../Types").SignalKeyStoreWithRecordTransaction;
     };
-    signalRepository: import("../Types/index.js").SignalRepositoryWithLIDStore;
-    readonly user: import("../Types/index.js").Contact | undefined;
+    signalRepository: import("../Types").SignalRepositoryWithLIDStore;
+    readonly user: import("../Types").Contact | undefined;
     generateMessageTag: () => string;
     query: (node: BinaryNode, timeoutMs?: number) => Promise<BinaryNode>;
     waitForMessage: <T>(msgId: string, timeoutMs?: number | undefined) => Promise<T>;
@@ -54,7 +54,7 @@ export declare const makeSocket: (config: SocketConfig) => {
     wamBuffer: BinaryInfo;
     getUSyncDevicesForMigration: (jid: string) => Promise<string[]>;
     /** Waits for the connection to WA to reach a state */
-    waitForConnectionUpdate: (check: (u: Partial<import("../Types/index.js").ConnectionState>) => Promise<boolean | undefined>, timeoutMs?: number) => Promise<void>;
+    waitForConnectionUpdate: (check: (u: Partial<import("../Types").ConnectionState>) => Promise<boolean | undefined>, timeoutMs?: number) => Promise<void>;
     sendWAMBuffer: (wamBuffer: Buffer) => Promise<BinaryNode>;
     executeUSyncQuery: (usyncQuery: USyncQuery) => Promise<import("../index.js").USyncQueryResult | undefined>;
     onWhatsApp: (...phoneNumber: string[]) => Promise<{

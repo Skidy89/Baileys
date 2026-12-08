@@ -1,1 +1,1 @@
-{"version":3,"file":"Socket.d.ts","sourceRoot":"","sources":["../../Baileys-1/src/Types/Socket.ts"],"names":[],"mappings":"AAAA,cAAc,uBAAuB,CAAA"}
+{"version":3,"file":"Socket.d.ts","sourceRoot":"","sources":["../../src/Types/Socket.ts"],"names":[],"mappings":"AAAA,cAAc,uBAAuB,CAAA"}

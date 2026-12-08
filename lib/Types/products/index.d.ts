@@ -1,2 +1,2 @@
-export * from './Product.js';
+export * from './Product';
 //# sourceMappingURL=index.d.ts.map

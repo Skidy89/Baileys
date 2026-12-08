@@ -1,2 +1,2 @@
-export * from './socket-types/USync.js';
+export * from './socket-types/USync';
 //# sourceMappingURL=USync.d.ts.map

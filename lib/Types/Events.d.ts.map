@@ -1,1 +1,1 @@
-{"version":3,"file":"Events.d.ts","sourceRoot":"","sources":["../../Baileys-1/src/Types/Events.ts"],"names":[],"mappings":"AAAA,cAAc,sBAAsB,CAAA"}
+{"version":3,"file":"Events.d.ts","sourceRoot":"","sources":["../../src/Types/Events.ts"],"names":[],"mappings":"AAAA,cAAc,sBAAsB,CAAA"}
