@@ -22,27 +22,14 @@ jobs:
         uses: actions/setup-node@v3.6.0
         with:
           node-version: 20.x
-
-      - name: Enable Corepack and Set Yarn Version
-        run: |
-          corepack enable
-          corepack prepare yarn@4.x --activate
-
-      - name: Restore Yarn Cache
-        uses: actions/cache@v3
-        id: yarn-cache
-        with:
-          path: .yarn/cache
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          cache: npm
 
       - name: Install packages
-        run: yarn install --immutable
+        run: npm ci
 
       - name: Update WhatsApp Web Version
         id: update_version
-        run: yarn update:version
+        run: npm run update:version
 
       - name: Check for changes
         id: check_changes
@@ -84,5 +71,5 @@ jobs:
           - \`src/Defaults/baileys-version.json\`
           - \`src/Defaults/index.ts\`
           - \`src/Utils/generics.ts\`" \
-            --base master \
+            --base main \
             --head "$BRANCH_NAME" || echo "PR already exists or could not be created"
