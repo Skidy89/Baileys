@@ -2510,15 +2510,30 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 						}
 
 						processingStage = 'send-receipt'
-						await sendReceipt(msg.key.remoteJid!, participant!, [msg.key.id!], type)
+						acked = true
+						// A receipt that can't be sent must not drop the message: it is already decrypted and the
+						// session ratchet has moved on, so the copy the server redelivers can't be decrypted again.
+						// WA Web doesn't wait for this receipt either (upstream #3143)
+						try {
+							await sendReceipt(msg.key.remoteJid!, participant!, [msg.key.id!], type)
+						} catch (error) {
+							logger?.error({ error, msgId: node.attrs.id }, 'failed to send delivery receipt')
+							if (ws.isOpen) {
+								await sendMessageAck(node).catch(
+									ackErr => logger && logger.error({ ackErr }, 'failed to ack message without receipt')
+								)
+							}
+						}
 
 						// send ack for history message
 						const isAnyHistoryMsg = getHistoryMsg(msg.message!)
 						if (isAnyHistoryMsg) {
 							const jid = jidNormalizedUser(msg.key.remoteJid!)
-							await sendReceipt(jid, undefined, [msg.key.id!], 'hist_sync') // TODO: investigate
+							// TODO: investigate
+							await sendReceipt(jid, undefined, [msg.key.id!], 'hist_sync').catch(
+								error => logger && logger.error({ error, msgId: msg.key.id }, 'failed to send history sync receipt')
+							)
 						}
-						acked = true
 					} else {
 						acked = true
 						await sendMessageAck(node)
@@ -2584,7 +2599,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 				},
 				'error in handling message'
 			)
-			if (!acked) {
+			if (!acked && ws.isOpen) {
 				await sendMessageAck(node, NACK_REASONS.UnhandledError).catch(
 					ackErr => logger && logger.error({ ackErr }, 'failed to ack message after error')
 				)

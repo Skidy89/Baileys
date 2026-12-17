@@ -492,6 +492,7 @@ export const makeSocket = (config: SocketConfig) => {
 	let lastDateRecv: number
 	let epoch = 1
 	let keepAliveReq: NodeJS.Timeout
+	let keepAliveGeneration = 0
 	let qrTimer: NodeJS.Timeout
 	let closed = false
 	const incomingMessages: Array<Buffer | undefined> = []
@@ -784,6 +785,7 @@ export const makeSocket = (config: SocketConfig) => {
 		incomingMessageIndex = 0
 		if (logger) logger.info({ trace: error?.stack }, error ? 'connection errored' : 'connection closed')
 
+		keepAliveGeneration += 1
 		clearInterval(keepAliveReq)
 		clearTimeout(qrTimer)
 
@@ -847,8 +849,11 @@ export const makeSocket = (config: SocketConfig) => {
 		})
 	}
 
-	const startKeepAliveRequest = () =>
-		(keepAliveReq = setInterval(() => {
+	const startKeepAliveRequest = () => {
+		clearInterval(keepAliveReq)
+		// a ping from an older interval must not end a newer connection
+		const generation = ++keepAliveGeneration
+		keepAliveReq = setInterval(() => {
 			if (!lastDateRecv) {
 				lastDateRecv = Date.now()
 			}
@@ -862,25 +867,27 @@ export const makeSocket = (config: SocketConfig) => {
 				void end(new Boom('Connection was lost', { statusCode: DisconnectReason.connectionLost }))
 			} else if (ws.isOpen) {
 				// if its all good, send a keep alive request
-				const i = query({
+				const id = generateMessageTag()
+				const ping: BinaryNode = {
 					tag: 'iq',
-					attrs: {
-						id: generateMessageTag(),
-						to: S_WHATSAPP_NET,
-						type: 'get',
-						xmlns: 'w:p'
-					},
+					attrs: { id, to: S_WHATSAPP_NET, type: 'get', xmlns: 'w:p' },
 					content: []
-				}).catch(err => {
-					if (logger) logger.error({ trace: err.stack }, 'error in sending keep alive')
-				})
-				if (!i) {
-					if (logger) logger.error('No response from keep alive request')
 				}
+				// any reply shows the connection works, even an error one, so this doesn't use query().
+				// A ping that fails to send or gets no reply means the socket is dead: end it so the
+				// app reconnects instead of sitting on a half-open connection (upstream #3146)
+				Promise.all([waitForMessage(id, keepAliveIntervalMs + 5000), sendNode(ping)]).catch(err => {
+					if (logger) logger.error({ trace: err?.stack }, 'error in sending keep alive')
+					if (generation === keepAliveGeneration && !closed) {
+						void end(new Boom('Connection was lost', { statusCode: DisconnectReason.connectionLost }))
+					}
+				})
 			} else {
 				if (logger) logger.warn('keep alive called when WS not open')
 			}
-		}, keepAliveIntervalMs))
+		}, keepAliveIntervalMs)
+	}
+
 	/** logout & invalidate connection */
 	const logout = async (msg?: string) => {
 		const jid = authState.creds.me?.id
