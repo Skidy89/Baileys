@@ -35,7 +35,7 @@ const config: Config = {
 			}
 		]
 	},
-	transformIgnorePatterns: ['node_modules/(?!(protobufjs|long|@protobufjs|@types/long|whatsapp-rust-bridge)/)']
+	transformIgnorePatterns: ['node_modules/(?!(protobufjs|long|@protobufjs|@types/long)/)']
 }
 
 export default config

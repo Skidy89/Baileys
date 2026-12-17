@@ -100,7 +100,9 @@ export function makeLibSignalRepository(
 	const parsedKeys = auth.keys as SignalKeyStoreWithRecordTransaction
 	const migratedSessionCache = new LRUCache<string, true>({
 		// shortcut: entries beyond 2048 can be evicted before three days; raise only if migration churn warrants it.
-		max: 2048,
+		// bounded by maxSize with unit sizes, not max: max preallocates every slot (about 80 KB per cache per socket)
+		maxSize: 2048,
+		sizeCalculation: () => 1,
 		ttl: 3 * 24 * 60 * 60 * 1000, // 3 days
 		updateAgeOnGet: true
 	})
