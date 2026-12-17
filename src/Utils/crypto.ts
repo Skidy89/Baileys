@@ -6,6 +6,10 @@ import { KEY_BUNDLE_TYPE } from '../Defaults'
 export const generateSignalPubKey = (pubKey: Uint8Array | Buffer) =>
 	pubKey.length === 33 ? pubKey : Buffer.concat([KEY_BUNDLE_TYPE, pubKey])
 
+/** a Curve25519 public key as Signal sends it: 32 bytes, or 33 with the 0x05 type prefix */
+const isValidSignalPubKey = (pubKey: Uint8Array | undefined | null) =>
+	!!pubKey && (pubKey.length === 32 || (pubKey.length === 33 && pubKey[0] === KEY_BUNDLE_TYPE[0]))
+
 export const Curve = {
 	generateKeyPair: (): KeyPair => {
 		const { pubKey, privKey } = curve.generateKeyPair()
@@ -34,8 +38,23 @@ export const Curve = {
 		return shared
 	},
 	sign: (privateKey: Uint8Array, buf: Uint8Array) => curve.calculateSignature(privateKey as Buffer, buf as Buffer),
-	verify: (pubKey: Uint8Array, message: Uint8Array, signature: Uint8Array) => {
-		return curve.verifySignature(pubKey as Buffer, message as Buffer, signature as Buffer)
+	/**
+	 * true only for a valid signature. @skidy89/signal-protocol throws on a wrong or
+	 * malformed signature instead of returning false, so callers that branch on the
+	 * result (noise certificate chain, account signature) get a plain boolean here.
+	 */
+	verify: (pubKey: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean => {
+		// @skidy89/signal-protocol <= 0.0.3 panics (and aborts the whole process) on a public
+		// key of the wrong length, so malformed input is rejected before it reaches native code
+		if (!isValidSignalPubKey(pubKey) || signature?.length !== 64) {
+			return false
+		}
+
+		try {
+			return curve.verifySignature(pubKey as Buffer, message as Buffer, signature as Buffer) === true
+		} catch {
+			return false
+		}
 	}
 }
 

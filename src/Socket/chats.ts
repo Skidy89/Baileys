@@ -813,7 +813,8 @@ export const makeChatsSocket = (config: SocketConfig) => {
 				lastSeen: attrs.last && attrs.last !== 'deny' ? +attrs.last : undefined,
 				groupOnlineCount: attrs.count ? +attrs.count : undefined
 			}
-		} else if (Array.isArray(content)) {
+		} else if (Array.isArray(content) && content[0]) {
+			// a chatstate with no children used to throw here
 			const [firstChild] = content
 			let type = firstChild!.tag as WAPresence
 			if (type === 'paused') {

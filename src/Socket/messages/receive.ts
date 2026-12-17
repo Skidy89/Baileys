@@ -1192,6 +1192,8 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		const { fullMessage } = decodeMessageNode(node, authState.creds.me!.id, authState.creds.me!.lid || '')
 		const { key: msgKey } = fullMessage
 		const msgId = msgKey.id!
+		const retryKey = `${msgId}:${msgKey?.participant}`
+		let retryCount: number
 
 		if (messageRetryManager) {
 			// Check if we've exceeded max retries using the new system
@@ -1202,27 +1204,22 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			}
 
 			// Increment retry count using new system
-			const retryCount = messageRetryManager.incrementRetryCount(msgId)
-
-			// Use the new retry count for the rest of the logic
-			const key = `${msgId}:${msgKey?.participant}`
-			await msgRetryCache.set(key, retryCount)
+			retryCount = messageRetryManager.incrementRetryCount(msgId)
+			await msgRetryCache.set(retryKey, retryCount)
 		} else {
 			// Fallback to old system
-			const key = `${msgId}:${msgKey?.participant}`
-			let retryCount = (await msgRetryCache.get<number>(key)) || 0
+			retryCount = (await msgRetryCache.get<number>(retryKey)) ?? 0
 			if (retryCount >= maxMsgRetryCount) {
 				if (logger) logger.debug({ retryCount, msgId }, 'reached retry limit, clearing')
-				await msgRetryCache.del(key)
+				await msgRetryCache.del(retryKey)
 				return
 			}
 
 			retryCount += 1
-			await msgRetryCache.set(key, retryCount)
+			await msgRetryCache.set(retryKey, retryCount)
 		}
-
-		const key = `${msgId}:${msgKey?.participant}`
-		const retryCount = (await msgRetryCache.get<number>(key)) || 1
+		// use the count computed above instead of reading the cache again: a concurrent
+		// retry could change it in between (upstream 7.2.3, #3149)
 
 		const { account, signedPreKey, signedIdentityKey: identityKey } = authState.creds
 		const fromJid = node.attrs.from!
@@ -1948,7 +1945,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 
 	const willSendMessageAgain = async (id: string, participant: string) => {
 		const key = `${id}:${participant}`
-		const retryCount = (await msgRetryCache.get<number>(key)) || 0
+		const retryCount = (await msgRetryCache.get<number>(key)) ?? 0
 		return retryCount < maxMsgRetryCount
 	}
 
@@ -1956,6 +1953,22 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		const key = `${id}:${participant}`
 		const newValue = ((await msgRetryCache.get<number>(key)) || 0) + 1
 		await msgRetryCache.set(key, newValue)
+	}
+
+	/**
+	 * Checks and charges the resend budget once per id of a retry receipt and returns the ids that may be resent.
+	 * Each id has its own budget, so an exhausted first id of a batched receipt does not block the others.
+	 */
+	const acceptRetryIds = async (ids: string[], participant: string) => {
+		const accepted: string[] = []
+		for (const id of ids) {
+			if (id && (await willSendMessageAgain(id, participant))) {
+				await updateSendMessageAgainCount(id, participant)
+				accepted.push(id)
+			}
+		}
+
+		return accepted
 	}
 
 	const sendMessagesAgain = async (
@@ -2090,8 +2103,8 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		for (const [i, msg] of msgs.entries()) {
 			if (!ids[i]) continue
 
-			if (msg && (await willSendMessageAgain(ids[i], participant))) {
-				await updateSendMessageAgainCount(ids[i], participant)
+			// every id was checked and charged once by `acceptRetryIds` before it got here
+			if (msg) {
 				const msgRelayOpts: MessageRelayOptions = { messageId: ids[i] }
 
 				if (sendToAll) {
@@ -2173,24 +2186,25 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 						// correctly set who is asking for the retry
 						key.participant = key.participant || attrs.from
 						const retryNode = getBinaryNodeChild(node, 'retry')
-						if (ids[0] && key.participant && (await willSendMessageAgain(ids[0], key.participant))) {
-							if (key.fromMe) {
-								try {
-									await updateSendMessageAgainCount(ids[0], key.participant)
-									if (logger) logger.debug({ attrs, key }, 'recv retry request')
-									await sendMessagesAgain(key, ids, retryNode!, node)
-								} catch (error: unknown) {
-									if (logger)
-										logger.error(
-											{ key, ids, trace: error instanceof Error ? error.stack : 'Unknown error' },
-											'error in sending message again'
-										)
+						if (!key.fromMe) {
+							if (logger) logger.info({ attrs, key }, 'recv retry for not fromMe message')
+						} else if (key.participant) {
+							try {
+								// each id has its own budget and is charged once here (upstream 7.2.1, #3084)
+								const acceptedIds = await acceptRetryIds(ids, key.participant)
+								if (acceptedIds.length) {
+									if (logger) logger.debug({ attrs, key, ids: acceptedIds }, 'recv retry request')
+									await sendMessagesAgain(key, acceptedIds, retryNode!, node)
+								} else {
+									if (logger) logger.info({ attrs, key }, 'will not send message again, as sent too many times')
 								}
-							} else {
-								if (logger) logger.info({ attrs, key }, 'recv retry for not fromMe message')
+							} catch (error: unknown) {
+								if (logger)
+									logger.error(
+										{ key, ids, trace: error instanceof Error ? error.stack : 'Unknown error' },
+										'error in sending message again'
+									)
 							}
-						} else {
-							if (logger) logger.info({ attrs, key }, 'will not send message again, as sent too many times')
 						}
 					}
 				})
@@ -2326,9 +2340,11 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 				processingStage = 'decrypt'
 				await decrypt()
 
-				if (msg.key?.remoteJid && msg.key?.id && msg.message && messageRetryManager) {
-					messageRetryManager.addRecentMessage(msg.key.remoteJid, msg.key.id, msg.message)
-				}
+				// Received messages must not go into the retry cache. Retry receipts are answered by
+				// re-sending the cached message from this account, so caching a received message let
+				// its sender get it re-sent under our identity with a forged retry receipt (to the whole
+				// group when the receipt came from a primary device). Messages we send are cached in
+				// relayMessage. Port of upstream Baileys 7.0.2 (bff9c11).
 
 				// message failed to decrypt
 				if (msg.messageStubType === proto.WebMessageInfo.StubType.CIPHERTEXT && msg.category !== 'peer') {

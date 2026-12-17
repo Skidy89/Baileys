@@ -5,7 +5,12 @@ export declare const Curve: {
     generateKeyPairs: (count: number) => KeyPair[];
     sharedKey: (privateKey: Uint8Array, publicKey: Uint8Array) => Buffer<ArrayBufferLike>;
     sign: (privateKey: Uint8Array, buf: Uint8Array) => Buffer<ArrayBufferLike>;
-    verify: (pubKey: Uint8Array, message: Uint8Array, signature: Uint8Array) => true;
+    /**
+     * true only for a valid signature. @skidy89/signal-protocol throws on a wrong or
+     * malformed signature instead of returning false, so callers that branch on the
+     * result (noise certificate chain, account signature) get a plain boolean here.
+     */
+    verify: (pubKey: Uint8Array, message: Uint8Array, signature: Uint8Array) => boolean;
 };
 export declare const signedKeyPair: (identityKeyPair: KeyPair, keyId: number) => {
     keyPair: KeyPair;
