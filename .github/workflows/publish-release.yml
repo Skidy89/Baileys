@@ -1,75 +1,139 @@
 name: Publish Release
 
+# Publishes @skidy89/baileys to npm with npm trusted publishing (OIDC).
+# No NPM_TOKEN secret is used: npm checks that this exact workflow file
+# (publish-release.yml) in Skidy89/Baileys asked for the publish.
+#
+# Runs when a tag like v7.0.0 or v7.0.0-rc14 is pushed. The tag has to
+# match the version in package.json.
+
 on:
   push:
     tags:
       - 'v*'
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  publish-release:
+  verify:
+    name: Build and test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+
+      - name: Check that the tag matches package.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$PKG" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $PKG"
+            exit 1
+          fi
+
+      - name: Install ffmpeg (needed by the audio tests)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+  publish:
+    name: Publish to npm
+    needs: verify
+    runs-on: ubuntu-latest # trusted publishing only works on GitHub-hosted runners
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # lets npm verify this workflow with OIDC
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # No registry-url here on purpose: setup-node would write an .npmrc that
+      # expects NODE_AUTH_TOKEN, and with trusted publishing there is no token.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+
+      - name: Check npm supports trusted publishing (11.5.1 or newer)
+        run: |
+          npm --version
+          node -e "
+            const [a, b, c] = process.argv[1].split('.').map(Number)
+            const ok = a > 11 || (a === 11 && (b > 5 || (b === 5 && c >= 1)))
+            if (!ok) { console.error('npm ' + process.argv[1] + ' is too old for trusted publishing'); process.exit(1) }
+          " "$(npm --version)"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Package contents
+        run: npm pack --dry-run
+
+      # Versions with a dash (7.0.0-rc14) go to the "next" dist-tag so they
+      # don't replace "latest" for people who install without a version.
+      - name: Publish
+        run: |
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then DIST_TAG=next; else DIST_TAG=latest; fi
+          npm publish --access public --provenance --tag "$DIST_TAG"
+
+  github-release:
+    name: GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Fetching tags
-        run: git fetch --tags -f || true
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20.x
+          node-version: 24.x
           cache: npm
-          registry-url: 'https://registry.npmjs.org'
 
-      - name: Upgrade npm to a version that supports Trusted Publishers
-        run: npm install -g npm@latest
-
-      - name: Install Dependencies
+      - name: Install dependencies
         run: npm ci
 
-      - name: Publish in NPM (as `baileys`)
-        run: npm publish --access public --provenance --tag latest
+      - name: Write release notes
+        run: npm run changelog:last --silent > RELEASE_NOTES.md
 
-      - name: Publish in NPM (whiskeysockets scope)
+      - name: Make package
         run: |
-          npx json -I -f package.json -e "this.name='@whiskeysockets/baileys'"
-          npm publish --access public --provenance --tag latest
-          npx json -I -f package.json -e "this.name='baileys'"
+          npm pack
+          mv ./*.tgz baileys.tgz
 
-      - name: Generate Changelog
-        id: generate_changelog
-        run: |
-          changelog=$(npm run changelog:last --silent)
-          echo "changelog<<EOF" >> $GITHUB_OUTPUT
-          echo "${changelog}" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
-
-      - name: Make Package
-        run: npm pack
-
-      - name: Rename Pack
-        run: mv *.tgz baileys.tgz
-
-      - name: Create Release
-        uses: meeDamian/github-release@2.0
+      - name: Create GitHub release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ github.ref }}
-          commitish: ${{ github.sha }}
-          name: ${{ github.ref_name }}
-          body: ${{ steps.generate_changelog.outputs.changelog }}
-          draft: false
-          prerelease: false
-          files: >
-            baileys.tgz
-          gzip: folders
-          allow_override: true
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PRERELEASE=""
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then PRERELEASE="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" baileys.tgz \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file RELEASE_NOTES.md \
+            --verify-tag $PRERELEASE
