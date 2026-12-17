@@ -1,5 +1,5 @@
 import { Boom } from '@hapi/boom'
-import { expandAppStateKeys } from 'whatsapp-rust-bridge'
+import { appStateExpandKeys } from '@skidy89/signal-protocol'
 import { proto } from '../../../WAProto/index.js'
 import type {
 	BaileysEventEmitter,
@@ -26,7 +26,7 @@ import {
 	isJidGroup,
 	jidNormalizedUser
 } from '../../WABinary'
-import { aesDecrypt, aesEncrypt, hmacSign } from '../crypto'
+import { aesDecrypt, aesEncrypt, hkdf, hmacSign } from '../crypto'
 import { toBufferView, toNumber } from '../generics'
 import type { ILogger } from '../logger'
 import { LT_HASH_ANTI_TAMPERING } from './lt-hash'
@@ -38,13 +38,28 @@ type FetchAppStateSyncKey = (keyId: string) => Promise<proto.Message.IAppStateSy
 export type ChatMutationMap = { [index: string]: ChatMutation }
 
 const mutationKeys = (keydata: Uint8Array) => {
-	const keys = expandAppStateKeys(keydata)
+	// app state sync keys are 32 bytes, which the native expansion requires; anything else takes
+	// the same HKDF in JS so an odd key still expands the way it did before
+	if (keydata.length !== 32) {
+		const expanded = hkdf(keydata, 160, { info: 'WhatsApp Mutation Keys' })
+		return {
+			indexKey: expanded.subarray(0, 32),
+			valueEncryptionKey: expanded.subarray(32, 64),
+			valueMacKey: expanded.subarray(64, 96),
+			snapshotMacKey: expanded.subarray(96, 128),
+			patchMacKey: expanded.subarray(128, 160)
+		}
+	}
+
+	const keys = appStateExpandKeys(
+		Buffer.isBuffer(keydata) ? keydata : Buffer.from(keydata.buffer, keydata.byteOffset, keydata.byteLength)
+	)
 	return {
-		indexKey: keys.indexKey,
-		valueEncryptionKey: keys.valueEncryptionKey,
-		valueMacKey: keys.valueMacKey,
-		snapshotMacKey: keys.snapshotMacKey,
-		patchMacKey: keys.patchMacKey
+		indexKey: keys.index,
+		valueEncryptionKey: keys.valueEncryption,
+		valueMacKey: keys.valueMac,
+		snapshotMacKey: keys.snapshotMac,
+		patchMacKey: keys.patchMac
 	}
 }
 
