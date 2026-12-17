@@ -1,4 +1,4 @@
-import { Packr } from 'msgpackr';
+import { Packr } from 'msgpackr/pack';
 /**
  * Durable auth records use standard MessagePack maps, not msgpackr record
  * extensions. This keeps every stored value independently decodable, avoids
