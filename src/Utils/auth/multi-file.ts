@@ -13,7 +13,8 @@ import { makeKeyedMutex } from '../make-mutex'
 // idle path is freed instead of leaking a Mutex per key file for the process' life.
 const fileMutex = makeKeyedMutex()
 
-const fixFileName = (file?: string) => file?.replace(/\//g, '__')?.replace(/:/g, '-')
+// '\\' is a path separator on Windows, so it has to be escaped like '/'
+const fixFileName = (file?: string) => file?.replace(/\//g, '__')?.replace(/\\/g, '__')?.replace(/:/g, '-')
 
 /**
  * stores the full authentication state in a single folder.

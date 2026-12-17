@@ -62,6 +62,9 @@ async function resolveSignalAddressId(id: string, lidMapping: LIDMappingStore): 
 	return id
 }
 
+/** group (`123-456@g.us`, `120363...@g.us`) and broadcast (`status@broadcast`, `123@broadcast`) JIDs */
+const SENDER_KEY_GROUP_ID = /^(?:\d+(?:-\d+)?@g\.us|(?:status|\d+)@broadcast)$/
+
 export function makeLibSignalRepository(
 	auth: SignalAuthState,
 	logger: ILogger | undefined,
@@ -127,6 +130,12 @@ export function makeLibSignalRepository(
 			const builder = new GroupSessionBuilder(storage)
 			if (!item.groupId) {
 				throw new Error('Group ID is required for sender key distribution message')
+			}
+
+			// groupId comes from the sender and becomes part of a key store id (a file name in
+			// useMultiFileAuthState), so only accept well-formed group and broadcast JIDs
+			if (!SENDER_KEY_GROUP_ID.test(item.groupId)) {
+				throw new Error('Invalid group ID in sender key distribution message')
 			}
 
 			const senderName = jidToSignalSenderKeyName(item.groupId, authorJid)
