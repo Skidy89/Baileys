@@ -8,6 +8,21 @@ const $Object = $util.global.Object, $undefined = $util.global.undefined, $Error
 // Exported root namespace
 const $root = $protobuf.roots["default"] || ($protobuf.roots["default"] = {});
 
+function lazyType(namespace, name, define) {
+    Object.defineProperty(namespace, name, {
+        configurable: true,
+        enumerable: true,
+        get() {
+            const value = define();
+            Object.defineProperty(namespace, name, { value, writable: true, enumerable: true, configurable: true });
+            return value;
+        },
+        set(value) {
+            Object.defineProperty(namespace, name, { value, writable: true, enumerable: true, configurable: true });
+        }
+    });
+}
+
 export const proto = $root.proto = (() => {
 
     /**
@@ -17,7 +32,7 @@ export const proto = $root.proto = (() => {
      */
     const proto = {};
 
-    proto.ACP2Setting = (function() {
+    lazyType(proto, "ACP2Setting", function() {
 
         /**
          * Properties of a ACP2Setting.
@@ -393,9 +408,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ACP2Setting;
-    })();
+    });
 
-    proto.ADVDeviceIdentity = (function() {
+    lazyType(proto, "ADVDeviceIdentity", function() {
 
         /**
          * Properties of a ADVDeviceIdentity.
@@ -816,7 +831,7 @@ export const proto = $root.proto = (() => {
         };
 
         return ADVDeviceIdentity;
-    })();
+    });
 
     /**
      * ADVEncryptionType enum.
@@ -826,15 +841,15 @@ export const proto = $root.proto = (() => {
      * @property {number} HOSTED=1 HOSTED value
      * @property {number} NON_E2EE=2 NON_E2EE value
      */
-    proto.ADVEncryptionType = (function() {
+    lazyType(proto, "ADVEncryptionType", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "E2EE"] = 0;
         values[valuesById[1] = "HOSTED"] = 1;
         values[valuesById[2] = "NON_E2EE"] = 2;
         return values;
-    })();
+    });
 
-    proto.ADVKeyIndexList = (function() {
+    lazyType(proto, "ADVKeyIndexList", function() {
 
         /**
          * Properties of a ADVKeyIndexList.
@@ -1252,9 +1267,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ADVKeyIndexList;
-    })();
+    });
 
-    proto.ADVSignedDeviceIdentity = (function() {
+    lazyType(proto, "ADVSignedDeviceIdentity", function() {
 
         /**
          * Properties of a ADVSignedDeviceIdentity.
@@ -1620,9 +1635,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ADVSignedDeviceIdentity;
-    })();
+    });
 
-    proto.ADVSignedDeviceIdentityHMAC = (function() {
+    lazyType(proto, "ADVSignedDeviceIdentityHMAC", function() {
 
         /**
          * Properties of a ADVSignedDeviceIdentityHMAC.
@@ -1970,9 +1985,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ADVSignedDeviceIdentityHMAC;
-    })();
+    });
 
-    proto.ADVSignedKeyIndexList = (function() {
+    lazyType(proto, "ADVSignedKeyIndexList", function() {
 
         /**
          * Properties of a ADVSignedKeyIndexList.
@@ -2304,9 +2319,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ADVSignedKeyIndexList;
-    })();
+    });
 
-    proto.AIHomeState = (function() {
+    lazyType(proto, "AIHomeState", function() {
 
         /**
          * Properties of a AIHomeState.
@@ -3164,9 +3179,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIHomeState;
-    })();
+    });
 
-    proto.AIMediaCollectionMessage = (function() {
+    lazyType(proto, "AIMediaCollectionMessage", function() {
 
         /**
          * Properties of a AIMediaCollectionMessage.
@@ -3471,9 +3486,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AIMediaCollectionMessage;
-    })();
+    });
 
-    proto.AIMediaCollectionMetadata = (function() {
+    lazyType(proto, "AIMediaCollectionMetadata", function() {
 
         /**
          * Properties of a AIMediaCollectionMetadata.
@@ -3753,9 +3768,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AIMediaCollectionMetadata;
-    })();
+    });
 
-    proto.AIMetadataOperation = (function() {
+    lazyType(proto, "AIMetadataOperation", function() {
 
         /**
          * Properties of a AIMetadataOperation.
@@ -4049,9 +4064,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AIMetadataOperation;
-    })();
+    });
 
-    proto.AIProvenance = (function() {
+    lazyType(proto, "AIProvenance", function() {
 
         /**
          * Properties of a AIProvenance.
@@ -4623,9 +4638,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIProvenance;
-    })();
+    });
 
-    proto.AIQueryFanout = (function() {
+    lazyType(proto, "AIQueryFanout", function() {
 
         /**
          * Properties of a AIQueryFanout.
@@ -4961,9 +4976,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AIQueryFanout;
-    })();
+    });
 
-    proto.AIRegenerateMetadata = (function() {
+    lazyType(proto, "AIRegenerateMetadata", function() {
 
         /**
          * Properties of a AIRegenerateMetadata.
@@ -5264,9 +5279,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AIRegenerateMetadata;
-    })();
+    });
 
-    proto.AIRichResponseCodeMetadata = (function() {
+    lazyType(proto, "AIRichResponseCodeMetadata", function() {
 
         /**
          * Properties of a AIRichResponseCodeMetadata.
@@ -5911,9 +5926,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIRichResponseCodeMetadata;
-    })();
+    });
 
-    proto.AIRichResponseContentItemsMetadata = (function() {
+    lazyType(proto, "AIRichResponseContentItemsMetadata", function() {
 
         /**
          * Properties of a AIRichResponseContentItemsMetadata.
@@ -6871,9 +6886,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIRichResponseContentItemsMetadata;
-    })();
+    });
 
-    proto.AIRichResponseDynamicMetadata = (function() {
+    lazyType(proto, "AIRichResponseDynamicMetadata", function() {
 
         /**
          * Properties of a AIRichResponseDynamicMetadata.
@@ -7260,9 +7275,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIRichResponseDynamicMetadata;
-    })();
+    });
 
-    proto.AIRichResponseGridImageMetadata = (function() {
+    lazyType(proto, "AIRichResponseGridImageMetadata", function() {
 
         /**
          * Properties of a AIRichResponseGridImageMetadata.
@@ -7568,9 +7583,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AIRichResponseGridImageMetadata;
-    })();
+    });
 
-    proto.AIRichResponseImageURL = (function() {
+    lazyType(proto, "AIRichResponseImageURL", function() {
 
         /**
          * Properties of a AIRichResponseImageURL.
@@ -7875,9 +7890,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AIRichResponseImageURL;
-    })();
+    });
 
-    proto.AIRichResponseInlineImageMetadata = (function() {
+    lazyType(proto, "AIRichResponseInlineImageMetadata", function() {
 
         /**
          * Properties of a AIRichResponseInlineImageMetadata.
@@ -8253,9 +8268,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIRichResponseInlineImageMetadata;
-    })();
+    });
 
-    proto.AIRichResponseLatexMetadata = (function() {
+    lazyType(proto, "AIRichResponseLatexMetadata", function() {
 
         /**
          * Properties of a AIRichResponseLatexMetadata.
@@ -9013,9 +9028,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIRichResponseLatexMetadata;
-    })();
+    });
 
-    proto.AIRichResponseMapMetadata = (function() {
+    lazyType(proto, "AIRichResponseMapMetadata", function() {
 
         /**
          * Properties of a AIRichResponseMapMetadata.
@@ -9774,9 +9789,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIRichResponseMapMetadata;
-    })();
+    });
 
-    proto.AIRichResponseMessage = (function() {
+    lazyType(proto, "AIRichResponseMessage", function() {
 
         /**
          * Properties of a AIRichResponseMessage.
@@ -10195,7 +10210,7 @@ export const proto = $root.proto = (() => {
         };
 
         return AIRichResponseMessage;
-    })();
+    });
 
     /**
      * AIRichResponseMessageType enum.
@@ -10204,14 +10219,14 @@ export const proto = $root.proto = (() => {
      * @property {number} AI_RICH_RESPONSE_TYPE_UNKNOWN=0 AI_RICH_RESPONSE_TYPE_UNKNOWN value
      * @property {number} AI_RICH_RESPONSE_TYPE_STANDARD=1 AI_RICH_RESPONSE_TYPE_STANDARD value
      */
-    proto.AIRichResponseMessageType = (function() {
+    lazyType(proto, "AIRichResponseMessageType", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "AI_RICH_RESPONSE_TYPE_UNKNOWN"] = 0;
         values[valuesById[1] = "AI_RICH_RESPONSE_TYPE_STANDARD"] = 1;
         return values;
-    })();
+    });
 
-    proto.AIRichResponseSubMessage = (function() {
+    lazyType(proto, "AIRichResponseSubMessage", function() {
 
         /**
          * Properties of a AIRichResponseSubMessage.
@@ -10803,7 +10818,7 @@ export const proto = $root.proto = (() => {
         };
 
         return AIRichResponseSubMessage;
-    })();
+    });
 
     /**
      * AIRichResponseSubMessageType enum.
@@ -10820,7 +10835,7 @@ export const proto = $root.proto = (() => {
      * @property {number} AI_RICH_RESPONSE_LATEX=8 AI_RICH_RESPONSE_LATEX value
      * @property {number} AI_RICH_RESPONSE_CONTENT_ITEMS=9 AI_RICH_RESPONSE_CONTENT_ITEMS value
      */
-    proto.AIRichResponseSubMessageType = (function() {
+    lazyType(proto, "AIRichResponseSubMessageType", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "AI_RICH_RESPONSE_UNKNOWN"] = 0;
         values[valuesById[1] = "AI_RICH_RESPONSE_GRID_IMAGE"] = 1;
@@ -10833,9 +10848,9 @@ export const proto = $root.proto = (() => {
         values[valuesById[8] = "AI_RICH_RESPONSE_LATEX"] = 8;
         values[valuesById[9] = "AI_RICH_RESPONSE_CONTENT_ITEMS"] = 9;
         return values;
-    })();
+    });
 
-    proto.AIRichResponseTableMetadata = (function() {
+    lazyType(proto, "AIRichResponseTableMetadata", function() {
 
         /**
          * Properties of a AIRichResponseTableMetadata.
@@ -11434,9 +11449,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIRichResponseTableMetadata;
-    })();
+    });
 
-    proto.AIRichResponseUnifiedResponse = (function() {
+    lazyType(proto, "AIRichResponseUnifiedResponse", function() {
 
         /**
          * Properties of a AIRichResponseUnifiedResponse.
@@ -11734,7 +11749,7 @@ export const proto = $root.proto = (() => {
         };
 
         return AIRichResponseUnifiedResponse;
-    })();
+    });
 
     /**
      * AISubscriptionRequestType enum.
@@ -11745,16 +11760,16 @@ export const proto = $root.proto = (() => {
      * @property {number} IMAGE_GEN=2 IMAGE_GEN value
      * @property {number} VIDEO_GEN=3 VIDEO_GEN value
      */
-    proto.AISubscriptionRequestType = (function() {
+    lazyType(proto, "AISubscriptionRequestType", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "UNSPECIFIED"] = 0;
         values[valuesById[1] = "THINK_HARD"] = 1;
         values[valuesById[2] = "IMAGE_GEN"] = 2;
         values[valuesById[3] = "VIDEO_GEN"] = 3;
         return values;
-    })();
+    });
 
-    proto.AISubscriptionUpsellMetadata = (function() {
+    lazyType(proto, "AISubscriptionUpsellMetadata", function() {
 
         /**
          * Properties of a AISubscriptionUpsellMetadata.
@@ -12038,9 +12053,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AISubscriptionUpsellMetadata;
-    })();
+    });
 
-    proto.AIThreadInfo = (function() {
+    lazyType(proto, "AIThreadInfo", function() {
 
         /**
          * Properties of a AIThreadInfo.
@@ -12923,9 +12938,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return AIThreadInfo;
-    })();
+    });
 
-    proto.Account = (function() {
+    lazyType(proto, "Account", function() {
 
         /**
          * Properties of an Account.
@@ -13321,9 +13336,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return Account;
-    })();
+    });
 
-    proto.ActionLink = (function() {
+    lazyType(proto, "ActionLink", function() {
 
         /**
          * Properties of an ActionLink.
@@ -13603,9 +13618,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ActionLink;
-    })();
+    });
 
-    proto.AutoDownloadSettings = (function() {
+    lazyType(proto, "AutoDownloadSettings", function() {
 
         /**
          * Properties of an AutoDownloadSettings.
@@ -13935,9 +13950,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AutoDownloadSettings;
-    })();
+    });
 
-    proto.AvatarUserSettings = (function() {
+    lazyType(proto, "AvatarUserSettings", function() {
 
         /**
          * Properties of an AvatarUserSettings.
@@ -14217,9 +14232,9 @@ export const proto = $root.proto = (() => {
         };
 
         return AvatarUserSettings;
-    })();
+    });
 
-    proto.BizAIMetadataSync = (function() {
+    lazyType(proto, "BizAIMetadataSync", function() {
 
         /**
          * Properties of a BizAIMetadataSync.
@@ -15130,9 +15145,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BizAIMetadataSync;
-    })();
+    });
 
-    proto.BizAccountLinkInfo = (function() {
+    lazyType(proto, "BizAccountLinkInfo", function() {
 
         /**
          * Properties of a BizAccountLinkInfo.
@@ -15605,9 +15620,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BizAccountLinkInfo;
-    })();
+    });
 
-    proto.BizAccountPayload = (function() {
+    lazyType(proto, "BizAccountPayload", function() {
 
         /**
          * Properties of a BizAccountPayload.
@@ -15901,9 +15916,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BizAccountPayload;
-    })();
+    });
 
-    proto.BizIdentityInfo = (function() {
+    lazyType(proto, "BizIdentityInfo", function() {
 
         /**
          * Properties of a BizIdentityInfo.
@@ -16479,9 +16494,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BizIdentityInfo;
-    })();
+    });
 
-    proto.BotAgeCollectionMetadata = (function() {
+    lazyType(proto, "BotAgeCollectionMetadata", function() {
 
         /**
          * Properties of a BotAgeCollectionMetadata.
@@ -16820,9 +16835,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotAgeCollectionMetadata;
-    })();
+    });
 
-    proto.BotAgentDeepLinkMetadata = (function() {
+    lazyType(proto, "BotAgentDeepLinkMetadata", function() {
 
         /**
          * Properties of a BotAgentDeepLinkMetadata.
@@ -17111,9 +17126,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotAgentDeepLinkMetadata;
-    })();
+    });
 
-    proto.BotAgentMetadata = (function() {
+    lazyType(proto, "BotAgentMetadata", function() {
 
         /**
          * Properties of a BotAgentMetadata.
@@ -17372,9 +17387,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotAgentMetadata;
-    })();
+    });
 
-    proto.BotCapabilityMetadata = (function() {
+    lazyType(proto, "BotCapabilityMetadata", function() {
 
         /**
          * Properties of a BotCapabilityMetadata.
@@ -18360,9 +18375,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotCapabilityMetadata;
-    })();
+    });
 
-    proto.BotCommandMetadata = (function() {
+    lazyType(proto, "BotCommandMetadata", function() {
 
         /**
          * Properties of a BotCommandMetadata.
@@ -18667,9 +18682,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotCommandMetadata;
-    })();
+    });
 
-    proto.BotDocumentMessageMetadata = (function() {
+    lazyType(proto, "BotDocumentMessageMetadata", function() {
 
         /**
          * Properties of a BotDocumentMessageMetadata.
@@ -18957,9 +18972,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotDocumentMessageMetadata;
-    })();
+    });
 
-    proto.BotFeedbackMessage = (function() {
+    lazyType(proto, "BotFeedbackMessage", function() {
 
         /**
          * Properties of a BotFeedbackMessage.
@@ -22156,9 +22171,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotFeedbackMessage;
-    })();
+    });
 
-    proto.BotGroupMetadata = (function() {
+    lazyType(proto, "BotGroupMetadata", function() {
 
         /**
          * Properties of a BotGroupMetadata.
@@ -22433,9 +22448,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotGroupMetadata;
-    })();
+    });
 
-    proto.BotGroupParticipantMetadata = (function() {
+    lazyType(proto, "BotGroupParticipantMetadata", function() {
 
         /**
          * Properties of a BotGroupParticipantMetadata.
@@ -22689,9 +22704,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotGroupParticipantMetadata;
-    })();
+    });
 
-    proto.BotHistoryShareMetadata = (function() {
+    lazyType(proto, "BotHistoryShareMetadata", function() {
 
         /**
          * Properties of a BotHistoryShareMetadata.
@@ -22966,9 +22981,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotHistoryShareMetadata;
-    })();
+    });
 
-    proto.BotImagineMetadata = (function() {
+    lazyType(proto, "BotImagineMetadata", function() {
 
         /**
          * Properties of a BotImagineMetadata.
@@ -23303,9 +23318,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotImagineMetadata;
-    })();
+    });
 
-    proto.BotInfrastructureDiagnostics = (function() {
+    lazyType(proto, "BotInfrastructureDiagnostics", function() {
 
         /**
          * Properties of a BotInfrastructureDiagnostics.
@@ -23661,9 +23676,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotInfrastructureDiagnostics;
-    })();
+    });
 
-    proto.BotInterjectionMetadata = (function() {
+    lazyType(proto, "BotInterjectionMetadata", function() {
 
         /**
          * Properties of a BotInterjectionMetadata.
@@ -23959,9 +23974,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotInterjectionMetadata;
-    })();
+    });
 
-    proto.BotLinkedAccount = (function() {
+    lazyType(proto, "BotLinkedAccount", function() {
 
         /**
          * Properties of a BotLinkedAccount.
@@ -24242,9 +24257,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotLinkedAccount;
-    })();
+    });
 
-    proto.BotLinkedAccountsMetadata = (function() {
+    lazyType(proto, "BotLinkedAccountsMetadata", function() {
 
         /**
          * Properties of a BotLinkedAccountsMetadata.
@@ -24580,9 +24595,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotLinkedAccountsMetadata;
-    })();
+    });
 
-    proto.BotMediaMetadata = (function() {
+    lazyType(proto, "BotMediaMetadata", function() {
 
         /**
          * Properties of a BotMediaMetadata.
@@ -25044,9 +25059,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotMediaMetadata;
-    })();
+    });
 
-    proto.BotMemoryFact = (function() {
+    lazyType(proto, "BotMemoryFact", function() {
 
         /**
          * Properties of a BotMemoryFact.
@@ -25326,9 +25341,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotMemoryFact;
-    })();
+    });
 
-    proto.BotMemoryMetadata = (function() {
+    lazyType(proto, "BotMemoryMetadata", function() {
 
         /**
          * Properties of a BotMemoryMetadata.
@@ -25676,9 +25691,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotMemoryMetadata;
-    })();
+    });
 
-    proto.BotMemuMetadata = (function() {
+    lazyType(proto, "BotMemuMetadata", function() {
 
         /**
          * Properties of a BotMemuMetadata.
@@ -25953,9 +25968,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotMemuMetadata;
-    })();
+    });
 
-    proto.BotMessageOrigin = (function() {
+    lazyType(proto, "BotMessageOrigin", function() {
 
         /**
          * Properties of a BotMessageOrigin.
@@ -26269,9 +26284,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotMessageOrigin;
-    })();
+    });
 
-    proto.BotMessageOriginMetadata = (function() {
+    lazyType(proto, "BotMessageOriginMetadata", function() {
 
         /**
          * Properties of a BotMessageOriginMetadata.
@@ -26546,9 +26561,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotMessageOriginMetadata;
-    })();
+    });
 
-    proto.BotMessageSharingInfo = (function() {
+    lazyType(proto, "BotMessageSharingInfo", function() {
 
         /**
          * Properties of a BotMessageSharingInfo.
@@ -27098,9 +27113,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotMessageSharingInfo;
-    })();
+    });
 
-    proto.BotMetadata = (function() {
+    lazyType(proto, "BotMetadata", function() {
 
         /**
          * Properties of a BotMetadata.
@@ -28653,7 +28668,7 @@ export const proto = $root.proto = (() => {
         };
 
         return BotMetadata;
-    })();
+    });
 
     /**
      * BotMetricsEntryPoint enum.
@@ -28712,7 +28727,7 @@ export const proto = $root.proto = (() => {
      * @property {number} SHARE=59 SHARE value
      * @property {number} BIRTHDAY_BANNER=60 BIRTHDAY_BANNER value
      */
-    proto.BotMetricsEntryPoint = (function() {
+    lazyType(proto, "BotMetricsEntryPoint", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "UNDEFINED_ENTRY_POINT"] = 0;
         values[valuesById[1] = "FAVICON"] = 1;
@@ -28767,9 +28782,9 @@ export const proto = $root.proto = (() => {
         values[valuesById[59] = "SHARE"] = 59;
         values[valuesById[60] = "BIRTHDAY_BANNER"] = 60;
         return values;
-    })();
+    });
 
-    proto.BotMetricsMetadata = (function() {
+    lazyType(proto, "BotMetricsMetadata", function() {
 
         /**
          * Properties of a BotMetricsMetadata.
@@ -29379,7 +29394,7 @@ export const proto = $root.proto = (() => {
         };
 
         return BotMetricsMetadata;
-    })();
+    });
 
     /**
      * BotMetricsThreadEntryPoint enum.
@@ -29391,7 +29406,7 @@ export const proto = $root.proto = (() => {
      * @property {number} AI_DEEPLINK_THREAD=4 AI_DEEPLINK_THREAD value
      * @property {number} ASK_META_AI_CONTEXT_MENU_THREAD=5 ASK_META_AI_CONTEXT_MENU_THREAD value
      */
-    proto.BotMetricsThreadEntryPoint = (function() {
+    lazyType(proto, "BotMetricsThreadEntryPoint", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[1] = "AI_TAB_THREAD"] = 1;
         values[valuesById[2] = "AI_HOME_THREAD"] = 2;
@@ -29399,9 +29414,9 @@ export const proto = $root.proto = (() => {
         values[valuesById[4] = "AI_DEEPLINK_THREAD"] = 4;
         values[valuesById[5] = "ASK_META_AI_CONTEXT_MENU_THREAD"] = 5;
         return values;
-    })();
+    });
 
-    proto.BotModeSelectionMetadata = (function() {
+    lazyType(proto, "BotModeSelectionMetadata", function() {
 
         /**
          * Properties of a BotModeSelectionMetadata.
@@ -29770,9 +29785,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotModeSelectionMetadata;
-    })();
+    });
 
-    proto.BotModelMetadata = (function() {
+    lazyType(proto, "BotModelMetadata", function() {
 
         /**
          * Properties of a BotModelMetadata.
@@ -30159,9 +30174,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotModelMetadata;
-    })();
+    });
 
-    proto.BotPluginMetadata = (function() {
+    lazyType(proto, "BotPluginMetadata", function() {
 
         /**
          * Properties of a BotPluginMetadata.
@@ -30835,9 +30850,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotPluginMetadata;
-    })();
+    });
 
-    proto.BotProgressIndicatorMetadata = (function() {
+    lazyType(proto, "BotProgressIndicatorMetadata", function() {
 
         /**
          * Properties of a BotProgressIndicatorMetadata.
@@ -32743,9 +32758,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotProgressIndicatorMetadata;
-    })();
+    });
 
-    proto.BotPromotionMessageMetadata = (function() {
+    lazyType(proto, "BotPromotionMessageMetadata", function() {
 
         /**
          * Properties of a BotPromotionMessageMetadata.
@@ -33066,9 +33081,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotPromotionMessageMetadata;
-    })();
+    });
 
-    proto.BotPromptSuggestion = (function() {
+    lazyType(proto, "BotPromptSuggestion", function() {
 
         /**
          * Properties of a BotPromptSuggestion.
@@ -33348,9 +33363,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotPromptSuggestion;
-    })();
+    });
 
-    proto.BotPromptSuggestions = (function() {
+    lazyType(proto, "BotPromptSuggestions", function() {
 
         /**
          * Properties of a BotPromptSuggestions.
@@ -33625,9 +33640,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotPromptSuggestions;
-    })();
+    });
 
-    proto.BotPttPromptMetadata = (function() {
+    lazyType(proto, "BotPttPromptMetadata", function() {
 
         /**
          * Properties of a BotPttPromptMetadata.
@@ -33881,9 +33896,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotPttPromptMetadata;
-    })();
+    });
 
-    proto.BotQuotaMetadata = (function() {
+    lazyType(proto, "BotQuotaMetadata", function() {
 
         /**
          * Properties of a BotQuotaMetadata.
@@ -34515,9 +34530,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotQuotaMetadata;
-    })();
+    });
 
-    proto.BotReminderMetadata = (function() {
+    lazyType(proto, "BotReminderMetadata", function() {
 
         /**
          * Properties of a BotReminderMetadata.
@@ -34996,9 +35011,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotReminderMetadata;
-    })();
+    });
 
-    proto.BotRenderingConfigMetadata = (function() {
+    lazyType(proto, "BotRenderingConfigMetadata", function() {
 
         /**
          * Properties of a BotRenderingConfigMetadata.
@@ -35278,9 +35293,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotRenderingConfigMetadata;
-    })();
+    });
 
-    proto.BotRenderingMetadata = (function() {
+    lazyType(proto, "BotRenderingMetadata", function() {
 
         /**
          * Properties of a BotRenderingMetadata.
@@ -35853,9 +35868,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotRenderingMetadata;
-    })();
+    });
 
-    proto.BotResolvedToolCallMetadata = (function() {
+    lazyType(proto, "BotResolvedToolCallMetadata", function() {
 
         /**
          * Properties of a BotResolvedToolCallMetadata.
@@ -36135,9 +36150,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotResolvedToolCallMetadata;
-    })();
+    });
 
-    proto.BotSessionMetadata = (function() {
+    lazyType(proto, "BotSessionMetadata", function() {
 
         /**
          * Properties of a BotSessionMetadata.
@@ -36467,7 +36482,7 @@ export const proto = $root.proto = (() => {
         };
 
         return BotSessionMetadata;
-    })();
+    });
 
     /**
      * BotSessionSource enum.
@@ -36482,7 +36497,7 @@ export const proto = $root.proto = (() => {
      * @property {number} VOICE=6 VOICE value
      * @property {number} AI_HOME_SESSION=7 AI_HOME_SESSION value
      */
-    proto.BotSessionSource = (function() {
+    lazyType(proto, "BotSessionSource", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "NONE"] = 0;
         values[valuesById[1] = "NULL_STATE"] = 1;
@@ -36493,9 +36508,9 @@ export const proto = $root.proto = (() => {
         values[valuesById[6] = "VOICE"] = 6;
         values[valuesById[7] = "AI_HOME_SESSION"] = 7;
         return values;
-    })();
+    });
 
-    proto.BotSignatureVerificationMetadata = (function() {
+    lazyType(proto, "BotSignatureVerificationMetadata", function() {
 
         /**
          * Properties of a BotSignatureVerificationMetadata.
@@ -36770,9 +36785,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotSignatureVerificationMetadata;
-    })();
+    });
 
-    proto.BotSignatureVerificationUseCaseProof = (function() {
+    lazyType(proto, "BotSignatureVerificationUseCaseProof", function() {
 
         /**
          * Properties of a BotSignatureVerificationUseCaseProof.
@@ -37571,9 +37586,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotSignatureVerificationUseCaseProof;
-    })();
+    });
 
-    proto.BotSourcesMetadata = (function() {
+    lazyType(proto, "BotSourcesMetadata", function() {
 
         /**
          * Properties of a BotSourcesMetadata.
@@ -38310,9 +38325,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotSourcesMetadata;
-    })();
+    });
 
-    proto.BotSuggestedPromptMetadata = (function() {
+    lazyType(proto, "BotSuggestedPromptMetadata", function() {
 
         /**
          * Properties of a BotSuggestedPromptMetadata.
@@ -38664,9 +38679,9 @@ export const proto = $root.proto = (() => {
         };
 
         return BotSuggestedPromptMetadata;
-    })();
+    });
 
-    proto.BotUnifiedResponseMutation = (function() {
+    lazyType(proto, "BotUnifiedResponseMutation", function() {
 
         /**
          * Properties of a BotUnifiedResponseMutation.
@@ -39571,9 +39586,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return BotUnifiedResponseMutation;
-    })();
+    });
 
-    proto.CallLogRecord = (function() {
+    lazyType(proto, "CallLogRecord", function() {
 
         /**
          * Properties of a CallLogRecord.
@@ -41051,9 +41066,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return CallLogRecord;
-    })();
+    });
 
-    proto.CertChain = (function() {
+    lazyType(proto, "CertChain", function() {
 
         /**
          * Properties of a CertChain.
@@ -42041,9 +42056,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return CertChain;
-    })();
+    });
 
-    proto.ChatLockSettings = (function() {
+    lazyType(proto, "ChatLockSettings", function() {
 
         /**
          * Properties of a ChatLockSettings.
@@ -42332,9 +42347,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ChatLockSettings;
-    })();
+    });
 
-    proto.ChatRowOpaqueData = (function() {
+    lazyType(proto, "ChatRowOpaqueData", function() {
 
         /**
          * Properties of a ChatRowOpaqueData.
@@ -43890,9 +43905,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return ChatRowOpaqueData;
-    })();
+    });
 
-    proto.Citation = (function() {
+    lazyType(proto, "Citation", function() {
 
         /**
          * Properties of a Citation.
@@ -44222,9 +44237,9 @@ export const proto = $root.proto = (() => {
         };
 
         return Citation;
-    })();
+    });
 
-    proto.ClientPairingProps = (function() {
+    lazyType(proto, "ClientPairingProps", function() {
 
         /**
          * Properties of a ClientPairingProps.
@@ -44697,9 +44712,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ClientPairingProps;
-    })();
+    });
 
-    proto.ClientPayload = (function() {
+    lazyType(proto, "ClientPayload", function() {
 
         /**
          * Properties of a ClientPayload.
@@ -50346,9 +50361,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return ClientPayload;
-    })();
+    });
 
-    proto.CoexStateSync = (function() {
+    lazyType(proto, "CoexStateSync", function() {
 
         /**
          * Properties of a CoexStateSync.
@@ -51304,7 +51319,7 @@ export const proto = $root.proto = (() => {
         })();
 
         return CoexStateSync;
-    })();
+    });
 
     /**
      * CollectionName enum.
@@ -51317,7 +51332,7 @@ export const proto = $root.proto = (() => {
      * @property {number} CRITICAL_BLOCK=4 CRITICAL_BLOCK value
      * @property {number} CRITICAL_UNBLOCK_LOW=5 CRITICAL_UNBLOCK_LOW value
      */
-    proto.CollectionName = (function() {
+    lazyType(proto, "CollectionName", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "COLLECTION_NAME_UNKNOWN"] = 0;
         values[valuesById[1] = "REGULAR"] = 1;
@@ -51326,9 +51341,9 @@ export const proto = $root.proto = (() => {
         values[valuesById[4] = "CRITICAL_BLOCK"] = 4;
         values[valuesById[5] = "CRITICAL_UNBLOCK_LOW"] = 5;
         return values;
-    })();
+    });
 
-    proto.CommentMetadata = (function() {
+    lazyType(proto, "CommentMetadata", function() {
 
         /**
          * Properties of a CommentMetadata.
@@ -51613,9 +51628,9 @@ export const proto = $root.proto = (() => {
         };
 
         return CommentMetadata;
-    })();
+    });
 
-    proto.CompanionCommitment = (function() {
+    lazyType(proto, "CompanionCommitment", function() {
 
         /**
          * Properties of a CompanionCommitment.
@@ -51878,9 +51893,9 @@ export const proto = $root.proto = (() => {
         };
 
         return CompanionCommitment;
-    })();
+    });
 
-    proto.CompanionEphemeralIdentity = (function() {
+    lazyType(proto, "CompanionEphemeralIdentity", function() {
 
         /**
          * Properties of a CompanionEphemeralIdentity.
@@ -52359,9 +52374,9 @@ export const proto = $root.proto = (() => {
         };
 
         return CompanionEphemeralIdentity;
-    })();
+    });
 
-    proto.Config = (function() {
+    lazyType(proto, "Config", function() {
 
         /**
          * Properties of a Config.
@@ -52669,9 +52684,9 @@ export const proto = $root.proto = (() => {
         };
 
         return Config;
-    })();
+    });
 
-    proto.ContextInfo = (function() {
+    lazyType(proto, "ContextInfo", function() {
 
         /**
          * Properties of a ContextInfo.
@@ -61944,9 +61959,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return ContextInfo;
-    })();
+    });
 
-    proto.Conversation = (function() {
+    lazyType(proto, "Conversation", function() {
 
         /**
          * Properties of a Conversation.
@@ -64477,9 +64492,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return Conversation;
-    })();
+    });
 
-    proto.ConversationDraft = (function() {
+    lazyType(proto, "ConversationDraft", function() {
 
         /**
          * Properties of a ConversationDraft.
@@ -64810,9 +64825,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ConversationDraft;
-    })();
+    });
 
-    proto.DeviceCapabilities = (function() {
+    lazyType(proto, "DeviceCapabilities", function() {
 
         /**
          * Properties of a DeviceCapabilities.
@@ -69839,9 +69854,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return DeviceCapabilities;
-    })();
+    });
 
-    proto.DeviceConsistencyCodeMessage = (function() {
+    lazyType(proto, "DeviceConsistencyCodeMessage", function() {
 
         /**
          * Properties of a DeviceConsistencyCodeMessage.
@@ -70130,9 +70145,9 @@ export const proto = $root.proto = (() => {
         };
 
         return DeviceConsistencyCodeMessage;
-    })();
+    });
 
-    proto.DeviceListMetadata = (function() {
+    lazyType(proto, "DeviceListMetadata", function() {
 
         /**
          * Properties of a DeviceListMetadata.
@@ -70706,9 +70721,9 @@ export const proto = $root.proto = (() => {
         };
 
         return DeviceListMetadata;
-    })();
+    });
 
-    proto.DeviceProps = (function() {
+    lazyType(proto, "DeviceProps", function() {
 
         /**
          * Properties of a DeviceProps.
@@ -72641,9 +72656,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return DeviceProps;
-    })();
+    });
 
-    proto.DisappearingMode = (function() {
+    lazyType(proto, "DisappearingMode", function() {
 
         /**
          * Properties of a DisappearingMode.
@@ -73083,9 +73098,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return DisappearingMode;
-    })();
+    });
 
-    proto.DraftMessageSync = (function() {
+    lazyType(proto, "DraftMessageSync", function() {
 
         /**
          * Properties of a DraftMessageSync.
@@ -73590,9 +73605,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return DraftMessageSync;
-    })();
+    });
 
-    proto.EmbeddedContent = (function() {
+    lazyType(proto, "EmbeddedContent", function() {
 
         /**
          * Properties of an EmbeddedContent.
@@ -73916,9 +73931,9 @@ export const proto = $root.proto = (() => {
         };
 
         return EmbeddedContent;
-    })();
+    });
 
-    proto.EmbeddedMessage = (function() {
+    lazyType(proto, "EmbeddedMessage", function() {
 
         /**
          * Properties of an EmbeddedMessage.
@@ -74207,9 +74222,9 @@ export const proto = $root.proto = (() => {
         };
 
         return EmbeddedMessage;
-    })();
+    });
 
-    proto.EmbeddedMusic = (function() {
+    lazyType(proto, "EmbeddedMusic", function() {
 
         /**
          * Properties of an EmbeddedMusic.
@@ -74873,9 +74888,9 @@ export const proto = $root.proto = (() => {
         };
 
         return EmbeddedMusic;
-    })();
+    });
 
-    proto.EncryptedPairingRequest = (function() {
+    lazyType(proto, "EncryptedPairingRequest", function() {
 
         /**
          * Properties of an EncryptedPairingRequest.
@@ -75173,9 +75188,9 @@ export const proto = $root.proto = (() => {
         };
 
         return EncryptedPairingRequest;
-    })();
+    });
 
-    proto.EphemeralSetting = (function() {
+    lazyType(proto, "EphemeralSetting", function() {
 
         /**
          * Properties of an EphemeralSetting.
@@ -75471,9 +75486,9 @@ export const proto = $root.proto = (() => {
         };
 
         return EphemeralSetting;
-    })();
+    });
 
-    proto.EventAdditionalMetadata = (function() {
+    lazyType(proto, "EventAdditionalMetadata", function() {
 
         /**
          * Properties of an EventAdditionalMetadata.
@@ -75727,9 +75742,9 @@ export const proto = $root.proto = (() => {
         };
 
         return EventAdditionalMetadata;
-    })();
+    });
 
-    proto.EventInviteAdditionalMetadata = (function() {
+    lazyType(proto, "EventInviteAdditionalMetadata", function() {
 
         /**
          * Properties of an EventInviteAdditionalMetadata.
@@ -76210,9 +76225,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return EventInviteAdditionalMetadata;
-    })();
+    });
 
-    proto.EventResponse = (function() {
+    lazyType(proto, "EventResponse", function() {
 
         /**
          * Properties of an EventResponse.
@@ -76568,9 +76583,9 @@ export const proto = $root.proto = (() => {
         };
 
         return EventResponse;
-    })();
+    });
 
-    proto.ExitCode = (function() {
+    lazyType(proto, "ExitCode", function() {
 
         /**
          * Properties of an ExitCode.
@@ -76866,9 +76881,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ExitCode;
-    })();
+    });
 
-    proto.ExternalBlobReference = (function() {
+    lazyType(proto, "ExternalBlobReference", function() {
 
         /**
          * Properties of an ExternalBlobReference.
@@ -77291,9 +77306,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ExternalBlobReference;
-    })();
+    });
 
-    proto.Field = (function() {
+    lazyType(proto, "Field", function() {
 
         /**
          * Properties of a Field.
@@ -77678,9 +77693,9 @@ export const proto = $root.proto = (() => {
         };
 
         return Field;
-    })();
+    });
 
-    proto.ForwardedAIBotMessageInfo = (function() {
+    lazyType(proto, "ForwardedAIBotMessageInfo", function() {
 
         /**
          * Properties of a ForwardedAIBotMessageInfo.
@@ -77985,9 +78000,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ForwardedAIBotMessageInfo;
-    })();
+    });
 
-    proto.GlobalSettings = (function() {
+    lazyType(proto, "GlobalSettings", function() {
 
         /**
          * Properties of a GlobalSettings.
@@ -78841,9 +78856,9 @@ export const proto = $root.proto = (() => {
         };
 
         return GlobalSettings;
-    })();
+    });
 
-    proto.GroupHistoryBundleInfo = (function() {
+    lazyType(proto, "GroupHistoryBundleInfo", function() {
 
         /**
          * Properties of a GroupHistoryBundleInfo.
@@ -79194,9 +79209,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return GroupHistoryBundleInfo;
-    })();
+    });
 
-    proto.GroupHistoryIndividualMessageInfo = (function() {
+    lazyType(proto, "GroupHistoryIndividualMessageInfo", function() {
 
         /**
          * Properties of a GroupHistoryIndividualMessageInfo.
@@ -79481,9 +79496,9 @@ export const proto = $root.proto = (() => {
         };
 
         return GroupHistoryIndividualMessageInfo;
-    })();
+    });
 
-    proto.GroupMention = (function() {
+    lazyType(proto, "GroupMention", function() {
 
         /**
          * Properties of a GroupMention.
@@ -79763,9 +79778,9 @@ export const proto = $root.proto = (() => {
         };
 
         return GroupMention;
-    })();
+    });
 
-    proto.GroupParticipant = (function() {
+    lazyType(proto, "GroupParticipant", function() {
 
         /**
          * Properties of a GroupParticipant.
@@ -80116,9 +80131,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return GroupParticipant;
-    })();
+    });
 
-    proto.GroupRootKey = (function() {
+    lazyType(proto, "GroupRootKey", function() {
 
         /**
          * Properties of a GroupRootKey.
@@ -80432,9 +80447,9 @@ export const proto = $root.proto = (() => {
         };
 
         return GroupRootKey;
-    })();
+    });
 
-    proto.GroupRootKeyRequest = (function() {
+    lazyType(proto, "GroupRootKeyRequest", function() {
 
         /**
          * Properties of a GroupRootKeyRequest.
@@ -80688,9 +80703,9 @@ export const proto = $root.proto = (() => {
         };
 
         return GroupRootKeyRequest;
-    })();
+    });
 
-    proto.GroupRootKeyShare = (function() {
+    lazyType(proto, "GroupRootKeyShare", function() {
 
         /**
          * Properties of a GroupRootKeyShare.
@@ -80965,9 +80980,9 @@ export const proto = $root.proto = (() => {
         };
 
         return GroupRootKeyShare;
-    })();
+    });
 
-    proto.GroupRootKeyShareEntry = (function() {
+    lazyType(proto, "GroupRootKeyShareEntry", function() {
 
         /**
          * Properties of a GroupRootKeyShareEntry.
@@ -81338,9 +81353,9 @@ export const proto = $root.proto = (() => {
         };
 
         return GroupRootKeyShareEntry;
-    })();
+    });
 
-    proto.HandshakeMessage = (function() {
+    lazyType(proto, "HandshakeMessage", function() {
 
         /**
          * Properties of a HandshakeMessage.
@@ -83115,9 +83130,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return HandshakeMessage;
-    })();
+    });
 
-    proto.HatchMetadataSync = (function() {
+    lazyType(proto, "HatchMetadataSync", function() {
 
         /**
          * Properties of a HatchMetadataSync.
@@ -83447,9 +83462,9 @@ export const proto = $root.proto = (() => {
         };
 
         return HatchMetadataSync;
-    })();
+    });
 
-    proto.HistorySync = (function() {
+    lazyType(proto, "HistorySync", function() {
 
         /**
          * Properties of a HistorySync.
@@ -84673,9 +84688,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return HistorySync;
-    })();
+    });
 
-    proto.HistorySyncMsg = (function() {
+    lazyType(proto, "HistorySyncMsg", function() {
 
         /**
          * Properties of a HistorySyncMsg.
@@ -84980,9 +84995,9 @@ export const proto = $root.proto = (() => {
         };
 
         return HistorySyncMsg;
-    })();
+    });
 
-    proto.HydratedTemplateButton = (function() {
+    lazyType(proto, "HydratedTemplateButton", function() {
 
         /**
          * Properties of a HydratedTemplateButton.
@@ -86309,9 +86324,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return HydratedTemplateButton;
-    })();
+    });
 
-    proto.IdentityKeyPairStructure = (function() {
+    lazyType(proto, "IdentityKeyPairStructure", function() {
 
         /**
          * Properties of an IdentityKeyPairStructure.
@@ -86609,9 +86624,9 @@ export const proto = $root.proto = (() => {
         };
 
         return IdentityKeyPairStructure;
-    })();
+    });
 
-    proto.IdentityVerificationState = (function() {
+    lazyType(proto, "IdentityVerificationState", function() {
 
         /**
          * Properties of an IdentityVerificationState.
@@ -86907,9 +86922,9 @@ export const proto = $root.proto = (() => {
         };
 
         return IdentityVerificationState;
-    })();
+    });
 
-    proto.InThreadSurveyMetadata = (function() {
+    lazyType(proto, "InThreadSurveyMetadata", function() {
 
         /**
          * Properties of an InThreadSurveyMetadata.
@@ -88551,9 +88566,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return InThreadSurveyMetadata;
-    })();
+    });
 
-    proto.InlineContact = (function() {
+    lazyType(proto, "InlineContact", function() {
 
         /**
          * Properties of an InlineContact.
@@ -88908,9 +88923,9 @@ export const proto = $root.proto = (() => {
         };
 
         return InlineContact;
-    })();
+    });
 
-    proto.InteractiveAnnotation = (function() {
+    lazyType(proto, "InteractiveAnnotation", function() {
 
         /**
          * Properties of an InteractiveAnnotation.
@@ -89558,9 +89573,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return InteractiveAnnotation;
-    })();
+    });
 
-    proto.InteractiveMessageAdditionalMetadata = (function() {
+    lazyType(proto, "InteractiveMessageAdditionalMetadata", function() {
 
         /**
          * Properties of an InteractiveMessageAdditionalMetadata.
@@ -89814,9 +89829,9 @@ export const proto = $root.proto = (() => {
         };
 
         return InteractiveMessageAdditionalMetadata;
-    })();
+    });
 
-    proto.KeepInChat = (function() {
+    lazyType(proto, "KeepInChat", function() {
 
         /**
          * Properties of a KeepInChat.
@@ -90274,7 +90289,7 @@ export const proto = $root.proto = (() => {
         };
 
         return KeepInChat;
-    })();
+    });
 
     /**
      * KeepType enum.
@@ -90284,15 +90299,15 @@ export const proto = $root.proto = (() => {
      * @property {number} KEEP_FOR_ALL=1 KEEP_FOR_ALL value
      * @property {number} UNDO_KEEP_FOR_ALL=2 UNDO_KEEP_FOR_ALL value
      */
-    proto.KeepType = (function() {
+    lazyType(proto, "KeepType", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "UNKNOWN"] = 0;
         values[valuesById[1] = "KEEP_FOR_ALL"] = 1;
         values[valuesById[2] = "UNDO_KEEP_FOR_ALL"] = 2;
         return values;
-    })();
+    });
 
-    proto.KeyExchangeMessage = (function() {
+    lazyType(proto, "KeyExchangeMessage", function() {
 
         /**
          * Properties of a KeyExchangeMessage.
@@ -90683,9 +90698,9 @@ export const proto = $root.proto = (() => {
         };
 
         return KeyExchangeMessage;
-    })();
+    });
 
-    proto.KeyId = (function() {
+    lazyType(proto, "KeyId", function() {
 
         /**
          * Properties of a KeyId.
@@ -90948,9 +90963,9 @@ export const proto = $root.proto = (() => {
         };
 
         return KeyId;
-    })();
+    });
 
-    proto.LIDMigrationMappingSyncMessage = (function() {
+    lazyType(proto, "LIDMigrationMappingSyncMessage", function() {
 
         /**
          * Properties of a LIDMigrationMappingSyncMessage.
@@ -91213,9 +91228,9 @@ export const proto = $root.proto = (() => {
         };
 
         return LIDMigrationMappingSyncMessage;
-    })();
+    });
 
-    proto.LegacyMessage = (function() {
+    lazyType(proto, "LegacyMessage", function() {
 
         /**
          * Properties of a LegacyMessage.
@@ -91505,9 +91520,9 @@ export const proto = $root.proto = (() => {
         };
 
         return LegacyMessage;
-    })();
+    });
 
-    proto.LimitSharing = (function() {
+    lazyType(proto, "LimitSharing", function() {
 
         /**
          * Properties of a LimitSharing.
@@ -91901,9 +91916,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return LimitSharing;
-    })();
+    });
 
-    proto.LocalizedName = (function() {
+    lazyType(proto, "LocalizedName", function() {
 
         /**
          * Properties of a LocalizedName.
@@ -92208,9 +92223,9 @@ export const proto = $root.proto = (() => {
         };
 
         return LocalizedName;
-    })();
+    });
 
-    proto.Location = (function() {
+    lazyType(proto, "Location", function() {
 
         /**
          * Properties of a Location.
@@ -92515,9 +92530,9 @@ export const proto = $root.proto = (() => {
         };
 
         return Location;
-    })();
+    });
 
-    proto.MediaData = (function() {
+    lazyType(proto, "MediaData", function() {
 
         /**
          * Properties of a MediaData.
@@ -92771,9 +92786,9 @@ export const proto = $root.proto = (() => {
         };
 
         return MediaData;
-    })();
+    });
 
-    proto.MediaDomainInfo = (function() {
+    lazyType(proto, "MediaDomainInfo", function() {
 
         /**
          * Properties of a MediaDomainInfo.
@@ -93087,7 +93102,7 @@ export const proto = $root.proto = (() => {
         };
 
         return MediaDomainInfo;
-    })();
+    });
 
     /**
      * MediaKeyDomain enum.
@@ -93097,15 +93112,15 @@ export const proto = $root.proto = (() => {
      * @property {number} MEDIA_KEY_DOMAIN_E2EE=1 MEDIA_KEY_DOMAIN_E2EE value
      * @property {number} MEDIA_KEY_DOMAIN_NON_E2EE=2 MEDIA_KEY_DOMAIN_NON_E2EE value
      */
-    proto.MediaKeyDomain = (function() {
+    lazyType(proto, "MediaKeyDomain", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "MEDIA_KEY_DOMAIN_UNKNOWN"] = 0;
         values[valuesById[1] = "MEDIA_KEY_DOMAIN_E2EE"] = 1;
         values[valuesById[2] = "MEDIA_KEY_DOMAIN_NON_E2EE"] = 2;
         return values;
-    })();
+    });
 
-    proto.MediaNotifyMessage = (function() {
+    lazyType(proto, "MediaNotifyMessage", function() {
 
         /**
          * Properties of a MediaNotifyMessage.
@@ -93435,9 +93450,9 @@ export const proto = $root.proto = (() => {
         };
 
         return MediaNotifyMessage;
-    })();
+    });
 
-    proto.MediaRetryNotification = (function() {
+    lazyType(proto, "MediaRetryNotification", function() {
 
         /**
          * Properties of a MediaRetryNotification.
@@ -93824,7 +93839,7 @@ export const proto = $root.proto = (() => {
         })();
 
         return MediaRetryNotification;
-    })();
+    });
 
     /**
      * MediaVisibility enum.
@@ -93834,15 +93849,15 @@ export const proto = $root.proto = (() => {
      * @property {number} OFF=1 OFF value
      * @property {number} ON=2 ON value
      */
-    proto.MediaVisibility = (function() {
+    lazyType(proto, "MediaVisibility", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "DEFAULT"] = 0;
         values[valuesById[1] = "OFF"] = 1;
         values[valuesById[2] = "ON"] = 2;
         return values;
-    })();
+    });
 
-    proto.MemberLabel = (function() {
+    lazyType(proto, "MemberLabel", function() {
 
         /**
          * Properties of a MemberLabel.
@@ -94163,9 +94178,9 @@ export const proto = $root.proto = (() => {
         };
 
         return MemberLabel;
-    })();
+    });
 
-    proto.MembershipFormKeyFingerprintVerification = (function() {
+    lazyType(proto, "MembershipFormKeyFingerprintVerification", function() {
 
         /**
          * Properties of a MembershipFormKeyFingerprintVerification.
@@ -94479,9 +94494,9 @@ export const proto = $root.proto = (() => {
         };
 
         return MembershipFormKeyFingerprintVerification;
-    })();
+    });
 
-    proto.Message = (function() {
+    lazyType(proto, "Message", function() {
 
         /**
          * Properties of a Message.
@@ -174363,9 +174378,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return Message;
-    })();
+    });
 
-    proto.MessageAddOn = (function() {
+    lazyType(proto, "MessageAddOn", function() {
 
         /**
          * Properties of a MessageAddOn.
@@ -174959,9 +174974,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return MessageAddOn;
-    })();
+    });
 
-    proto.MessageAddOnContextInfo = (function() {
+    lazyType(proto, "MessageAddOnContextInfo", function() {
 
         /**
          * Properties of a MessageAddOnContextInfo.
@@ -175261,9 +175276,9 @@ export const proto = $root.proto = (() => {
         };
 
         return MessageAddOnContextInfo;
-    })();
+    });
 
-    proto.MessageAssociation = (function() {
+    lazyType(proto, "MessageAssociation", function() {
 
         /**
          * Properties of a MessageAssociation.
@@ -175775,9 +175790,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return MessageAssociation;
-    })();
+    });
 
-    proto.MessageContextInfo = (function() {
+    lazyType(proto, "MessageContextInfo", function() {
 
         /**
          * Properties of a MessageContextInfo.
@@ -176688,9 +176703,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return MessageContextInfo;
-    })();
+    });
 
-    proto.MessageKey = (function() {
+    lazyType(proto, "MessageKey", function() {
 
         /**
          * Properties of a MessageKey.
@@ -177020,9 +177035,9 @@ export const proto = $root.proto = (() => {
         };
 
         return MessageKey;
-    })();
+    });
 
-    proto.MessageSecretMessage = (function() {
+    lazyType(proto, "MessageSecretMessage", function() {
 
         /**
          * Properties of a MessageSecretMessage.
@@ -177345,9 +177360,9 @@ export const proto = $root.proto = (() => {
         };
 
         return MessageSecretMessage;
-    })();
+    });
 
-    proto.Money = (function() {
+    lazyType(proto, "Money", function() {
 
         /**
          * Properties of a Money.
@@ -177668,9 +177683,9 @@ export const proto = $root.proto = (() => {
         };
 
         return Money;
-    })();
+    });
 
-    proto.MsgOpaqueData = (function() {
+    lazyType(proto, "MsgOpaqueData", function() {
 
         /**
          * Properties of a MsgOpaqueData.
@@ -182926,9 +182941,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return MsgOpaqueData;
-    })();
+    });
 
-    proto.MsgRowOpaqueData = (function() {
+    lazyType(proto, "MsgRowOpaqueData", function() {
 
         /**
          * Properties of a MsgRowOpaqueData.
@@ -183218,7 +183233,7 @@ export const proto = $root.proto = (() => {
         };
 
         return MsgRowOpaqueData;
-    })();
+    });
 
     /**
      * MutationProps enum.
@@ -183324,7 +183339,7 @@ export const proto = $root.proto = (() => {
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
      */
-    proto.MutationProps = (function() {
+    lazyType(proto, "MutationProps", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[2] = "STAR_ACTION"] = 2;
         values[valuesById[3] = "CONTACT_ACTION"] = 3;
@@ -183426,9 +183441,9 @@ export const proto = $root.proto = (() => {
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
         return values;
-    })();
+    });
 
-    proto.NoiseCertificate = (function() {
+    lazyType(proto, "NoiseCertificate", function() {
 
         /**
          * Properties of a NoiseCertificate.
@@ -184108,9 +184123,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return NoiseCertificate;
-    })();
+    });
 
-    proto.NonE2EEAttestation = (function() {
+    lazyType(proto, "NonE2EEAttestation", function() {
 
         /**
          * Properties of a NonE2EEAttestation.
@@ -184405,9 +184420,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return NonE2EEAttestation;
-    })();
+    });
 
-    proto.NotificationMessageInfo = (function() {
+    lazyType(proto, "NotificationMessageInfo", function() {
 
         /**
          * Properties of a NotificationMessageInfo.
@@ -184769,9 +184784,9 @@ export const proto = $root.proto = (() => {
         };
 
         return NotificationMessageInfo;
-    })();
+    });
 
-    proto.NotificationSettings = (function() {
+    lazyType(proto, "NotificationSettings", function() {
 
         /**
          * Properties of a NotificationSettings.
@@ -185151,9 +185166,9 @@ export const proto = $root.proto = (() => {
         };
 
         return NotificationSettings;
-    })();
+    });
 
-    proto.OmittedConversationMetadata = (function() {
+    lazyType(proto, "OmittedConversationMetadata", function() {
 
         /**
          * Properties of an OmittedConversationMetadata.
@@ -185579,9 +185594,9 @@ export const proto = $root.proto = (() => {
         };
 
         return OmittedConversationMetadata;
-    })();
+    });
 
-    proto.PairingRequest = (function() {
+    lazyType(proto, "PairingRequest", function() {
 
         /**
          * Properties of a PairingRequest.
@@ -185913,9 +185928,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PairingRequest;
-    })();
+    });
 
-    proto.PastParticipant = (function() {
+    lazyType(proto, "PastParticipant", function() {
 
         /**
          * Properties of a PastParticipant.
@@ -186270,9 +186285,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return PastParticipant;
-    })();
+    });
 
-    proto.PastParticipants = (function() {
+    lazyType(proto, "PastParticipants", function() {
 
         /**
          * Properties of a PastParticipants.
@@ -186573,9 +186588,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PastParticipants;
-    })();
+    });
 
-    proto.PatchDebugData = (function() {
+    lazyType(proto, "PatchDebugData", function() {
 
         /**
          * Properties of a PatchDebugData.
@@ -187238,9 +187253,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return PatchDebugData;
-    })();
+    });
 
-    proto.PaymentBackground = (function() {
+    lazyType(proto, "PaymentBackground", function() {
 
         /**
          * Properties of a PaymentBackground.
@@ -188175,9 +188190,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return PaymentBackground;
-    })();
+    });
 
-    proto.PaymentGift = (function() {
+    lazyType(proto, "PaymentGift", function() {
 
         /**
          * Properties of a PaymentGift.
@@ -188596,9 +188611,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return PaymentGift;
-    })();
+    });
 
-    proto.PaymentInfo = (function() {
+    lazyType(proto, "PaymentInfo", function() {
 
         /**
          * Properties of a PaymentInfo.
@@ -189598,9 +189613,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return PaymentInfo;
-    })();
+    });
 
-    proto.PhoneNumberToLIDMapping = (function() {
+    lazyType(proto, "PhoneNumberToLIDMapping", function() {
 
         /**
          * Properties of a PhoneNumberToLIDMapping.
@@ -189880,9 +189895,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PhoneNumberToLIDMapping;
-    })();
+    });
 
-    proto.PhotoChange = (function() {
+    lazyType(proto, "PhotoChange", function() {
 
         /**
          * Properties of a PhotoChange.
@@ -190205,9 +190220,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PhotoChange;
-    })();
+    });
 
-    proto.PinInChat = (function() {
+    lazyType(proto, "PinInChat", function() {
 
         /**
          * Properties of a PinInChat.
@@ -190645,9 +190660,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return PinInChat;
-    })();
+    });
 
-    proto.Point = (function() {
+    lazyType(proto, "Point", function() {
 
         /**
          * Properties of a Point.
@@ -190977,9 +190992,9 @@ export const proto = $root.proto = (() => {
         };
 
         return Point;
-    })();
+    });
 
-    proto.PollAdditionalMetadata = (function() {
+    lazyType(proto, "PollAdditionalMetadata", function() {
 
         /**
          * Properties of a PollAdditionalMetadata.
@@ -192885,9 +192900,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return PollAdditionalMetadata;
-    })();
+    });
 
-    proto.PollEncValue = (function() {
+    lazyType(proto, "PollEncValue", function() {
 
         /**
          * Properties of a PollEncValue.
@@ -193185,9 +193200,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PollEncValue;
-    })();
+    });
 
-    proto.PollUpdate = (function() {
+    lazyType(proto, "PollUpdate", function() {
 
         /**
          * Properties of a PollUpdate.
@@ -193614,9 +193629,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PollUpdate;
-    })();
+    });
 
-    proto.PreKeyRecordStructure = (function() {
+    lazyType(proto, "PreKeyRecordStructure", function() {
 
         /**
          * Properties of a PreKeyRecordStructure.
@@ -193939,9 +193954,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PreKeyRecordStructure;
-    })();
+    });
 
-    proto.PreKeySignalMessage = (function() {
+    lazyType(proto, "PreKeySignalMessage", function() {
 
         /**
          * Properties of a PreKeySignalMessage.
@@ -194407,9 +194422,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PreKeySignalMessage;
-    })();
+    });
 
-    proto.PremiumMessageInfo = (function() {
+    lazyType(proto, "PremiumMessageInfo", function() {
 
         /**
          * Properties of a PremiumMessageInfo.
@@ -194663,9 +194678,9 @@ export const proto = $root.proto = (() => {
         };
 
         return PremiumMessageInfo;
-    })();
+    });
 
-    proto.PrimaryEphemeralIdentity = (function() {
+    lazyType(proto, "PrimaryEphemeralIdentity", function() {
 
         /**
          * Properties of a PrimaryEphemeralIdentity.
@@ -194963,7 +194978,7 @@ export const proto = $root.proto = (() => {
         };
 
         return PrimaryEphemeralIdentity;
-    })();
+    });
 
     /**
      * PrivacySystemMessage enum.
@@ -194973,15 +194988,15 @@ export const proto = $root.proto = (() => {
      * @property {number} NE2EE_SELF=2 NE2EE_SELF value
      * @property {number} NE2EE_OTHER=3 NE2EE_OTHER value
      */
-    proto.PrivacySystemMessage = (function() {
+    lazyType(proto, "PrivacySystemMessage", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[1] = "E2EE_MSG"] = 1;
         values[valuesById[2] = "NE2EE_SELF"] = 2;
         values[valuesById[3] = "NE2EE_OTHER"] = 3;
         return values;
-    })();
+    });
 
-    proto.ProcessedVideo = (function() {
+    lazyType(proto, "ProcessedVideo", function() {
 
         /**
          * Properties of a ProcessedVideo.
@@ -195501,9 +195516,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return ProcessedVideo;
-    })();
+    });
 
-    proto.ProloguePayload = (function() {
+    lazyType(proto, "ProloguePayload", function() {
 
         /**
          * Properties of a ProloguePayload.
@@ -195797,9 +195812,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ProloguePayload;
-    })();
+    });
 
-    proto.Pushname = (function() {
+    lazyType(proto, "Pushname", function() {
 
         /**
          * Properties of a Pushname.
@@ -196079,9 +196094,9 @@ export const proto = $root.proto = (() => {
         };
 
         return Pushname;
-    })();
+    });
 
-    proto.QuarantinedMessage = (function() {
+    lazyType(proto, "QuarantinedMessage", function() {
 
         /**
          * Properties of a QuarantinedMessage.
@@ -196370,9 +196385,9 @@ export const proto = $root.proto = (() => {
         };
 
         return QuarantinedMessage;
-    })();
+    });
 
-    proto.Reaction = (function() {
+    lazyType(proto, "Reaction", function() {
 
         /**
          * Properties of a Reaction.
@@ -196748,9 +196763,9 @@ export const proto = $root.proto = (() => {
         };
 
         return Reaction;
-    })();
+    });
 
-    proto.RecentEmojiWeight = (function() {
+    lazyType(proto, "RecentEmojiWeight", function() {
 
         /**
          * Properties of a RecentEmojiWeight.
@@ -197030,9 +197045,9 @@ export const proto = $root.proto = (() => {
         };
 
         return RecentEmojiWeight;
-    })();
+    });
 
-    proto.RecordStructure = (function() {
+    lazyType(proto, "RecordStructure", function() {
 
         /**
          * Properties of a RecordStructure.
@@ -197338,9 +197353,9 @@ export const proto = $root.proto = (() => {
         };
 
         return RecordStructure;
-    })();
+    });
 
-    proto.ReportingTokenInfo = (function() {
+    lazyType(proto, "ReportingTokenInfo", function() {
 
         /**
          * Properties of a ReportingTokenInfo.
@@ -197645,9 +197660,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ReportingTokenInfo;
-    })();
+    });
 
-    proto.ScheduledMessageMetadata = (function() {
+    lazyType(proto, "ScheduledMessageMetadata", function() {
 
         /**
          * Properties of a ScheduledMessageMetadata.
@@ -197977,9 +197992,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ScheduledMessageMetadata;
-    })();
+    });
 
-    proto.SenderKeyDistributionMessage = (function() {
+    lazyType(proto, "SenderKeyDistributionMessage", function() {
 
         /**
          * Properties of a SenderKeyDistributionMessage.
@@ -198327,9 +198342,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SenderKeyDistributionMessage;
-    })();
+    });
 
-    proto.SenderKeyMessage = (function() {
+    lazyType(proto, "SenderKeyMessage", function() {
 
         /**
          * Properties of a SenderKeyMessage.
@@ -198643,9 +198658,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SenderKeyMessage;
-    })();
+    });
 
-    proto.SenderKeyRecordStructure = (function() {
+    lazyType(proto, "SenderKeyRecordStructure", function() {
 
         /**
          * Properties of a SenderKeyRecordStructure.
@@ -198920,9 +198935,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SenderKeyRecordStructure;
-    })();
+    });
 
-    proto.SenderKeyStateStructure = (function() {
+    lazyType(proto, "SenderKeyStateStructure", function() {
 
         /**
          * Properties of a SenderKeyStateStructure.
@@ -200166,9 +200181,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return SenderKeyStateStructure;
-    })();
+    });
 
-    proto.ServerErrorReceipt = (function() {
+    lazyType(proto, "ServerErrorReceipt", function() {
 
         /**
          * Properties of a ServerErrorReceipt.
@@ -200448,9 +200463,9 @@ export const proto = $root.proto = (() => {
         };
 
         return ServerErrorReceipt;
-    })();
+    });
 
-    proto.SessionStructure = (function() {
+    lazyType(proto, "SessionStructure", function() {
 
         /**
          * Properties of a SessionStructure.
@@ -202941,9 +202956,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return SessionStructure;
-    })();
+    });
 
-    proto.SessionTransparencyMetadata = (function() {
+    lazyType(proto, "SessionTransparencyMetadata", function() {
 
         /**
          * Properties of a SessionTransparencyMetadata.
@@ -203268,7 +203283,7 @@ export const proto = $root.proto = (() => {
         };
 
         return SessionTransparencyMetadata;
-    })();
+    });
 
     /**
      * SessionTransparencyType enum.
@@ -203277,14 +203292,14 @@ export const proto = $root.proto = (() => {
      * @property {number} UNKNOWN_TYPE=0 UNKNOWN_TYPE value
      * @property {number} NY_AI_SAFETY_DISCLAIMER=1 NY_AI_SAFETY_DISCLAIMER value
      */
-    proto.SessionTransparencyType = (function() {
+    lazyType(proto, "SessionTransparencyType", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "UNKNOWN_TYPE"] = 0;
         values[valuesById[1] = "NY_AI_SAFETY_DISCLAIMER"] = 1;
         return values;
-    })();
+    });
 
-    proto.SignalMessage = (function() {
+    lazyType(proto, "SignalMessage", function() {
 
         /**
          * Properties of a SignalMessage.
@@ -203632,9 +203647,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SignalMessage;
-    })();
+    });
 
-    proto.SignedPreKeyRecordStructure = (function() {
+    lazyType(proto, "SignedPreKeyRecordStructure", function() {
 
         /**
          * Properties of a SignedPreKeyRecordStructure.
@@ -204032,9 +204047,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SignedPreKeyRecordStructure;
-    })();
+    });
 
-    proto.StatusAttribution = (function() {
+    lazyType(proto, "StatusAttribution", function() {
 
         /**
          * Properties of a StatusAttribution.
@@ -207445,9 +207460,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return StatusAttribution;
-    })();
+    });
 
-    proto.StatusMentionMessage = (function() {
+    lazyType(proto, "StatusMentionMessage", function() {
 
         /**
          * Properties of a StatusMentionMessage.
@@ -207709,9 +207724,9 @@ export const proto = $root.proto = (() => {
         };
 
         return StatusMentionMessage;
-    })();
+    });
 
-    proto.StatusPSA = (function() {
+    lazyType(proto, "StatusPSA", function() {
 
         /**
          * Properties of a StatusPSA.
@@ -208023,9 +208038,9 @@ export const proto = $root.proto = (() => {
         };
 
         return StatusPSA;
-    })();
+    });
 
-    proto.StatusPixKey = (function() {
+    lazyType(proto, "StatusPixKey", function() {
 
         /**
          * Properties of a StatusPixKey.
@@ -208392,9 +208407,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return StatusPixKey;
-    })();
+    });
 
-    proto.StickerAudio = (function() {
+    lazyType(proto, "StickerAudio", function() {
 
         /**
          * Properties of a StickerAudio.
@@ -208942,9 +208957,9 @@ export const proto = $root.proto = (() => {
         };
 
         return StickerAudio;
-    })();
+    });
 
-    proto.StickerMetadata = (function() {
+    lazyType(proto, "StickerMetadata", function() {
 
         /**
          * Properties of a StickerMetadata.
@@ -209613,9 +209628,9 @@ export const proto = $root.proto = (() => {
         };
 
         return StickerMetadata;
-    })();
+    });
 
-    proto.SyncActionData = (function() {
+    lazyType(proto, "SyncActionData", function() {
 
         /**
          * Properties of a SyncActionData.
@@ -209974,9 +209989,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SyncActionData;
-    })();
+    });
 
-    proto.SyncActionValue = (function() {
+    lazyType(proto, "SyncActionValue", function() {
 
         /**
          * Properties of a SyncActionValue.
@@ -245258,9 +245273,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return SyncActionValue;
-    })();
+    });
 
-    proto.SyncdIndex = (function() {
+    lazyType(proto, "SyncdIndex", function() {
 
         /**
          * Properties of a SyncdIndex.
@@ -245523,9 +245538,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SyncdIndex;
-    })();
+    });
 
-    proto.SyncdMutation = (function() {
+    lazyType(proto, "SyncdMutation", function() {
 
         /**
          * Properties of a SyncdMutation.
@@ -245844,9 +245859,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return SyncdMutation;
-    })();
+    });
 
-    proto.SyncdMutations = (function() {
+    lazyType(proto, "SyncdMutations", function() {
 
         /**
          * Properties of a SyncdMutations.
@@ -246121,9 +246136,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SyncdMutations;
-    })();
+    });
 
-    proto.SyncdPatch = (function() {
+    lazyType(proto, "SyncdPatch", function() {
 
         /**
          * Properties of a SyncdPatch.
@@ -246647,9 +246662,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SyncdPatch;
-    })();
+    });
 
-    proto.SyncdRecord = (function() {
+    lazyType(proto, "SyncdRecord", function() {
 
         /**
          * Properties of a SyncdRecord.
@@ -246969,9 +246984,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SyncdRecord;
-    })();
+    });
 
-    proto.SyncdSnapshot = (function() {
+    lazyType(proto, "SyncdSnapshot", function() {
 
         /**
          * Properties of a SyncdSnapshot.
@@ -247342,9 +247357,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SyncdSnapshot;
-    })();
+    });
 
-    proto.SyncdValue = (function() {
+    lazyType(proto, "SyncdValue", function() {
 
         /**
          * Properties of a SyncdValue.
@@ -247607,9 +247622,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SyncdValue;
-    })();
+    });
 
-    proto.SyncdVersion = (function() {
+    lazyType(proto, "SyncdVersion", function() {
 
         /**
          * Properties of a SyncdVersion.
@@ -247879,9 +247894,9 @@ export const proto = $root.proto = (() => {
         };
 
         return SyncdVersion;
-    })();
+    });
 
-    proto.TapLinkAction = (function() {
+    lazyType(proto, "TapLinkAction", function() {
 
         /**
          * Properties of a TapLinkAction.
@@ -248161,9 +248176,9 @@ export const proto = $root.proto = (() => {
         };
 
         return TapLinkAction;
-    })();
+    });
 
-    proto.TemplateButton = (function() {
+    lazyType(proto, "TemplateButton", function() {
 
         /**
          * Properties of a TemplateButton.
@@ -249436,9 +249451,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return TemplateButton;
-    })();
+    });
 
-    proto.ThreadID = (function() {
+    lazyType(proto, "ThreadID", function() {
 
         /**
          * Properties of a ThreadID.
@@ -249764,9 +249779,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return ThreadID;
-    })();
+    });
 
-    proto.UrlTrackingMap = (function() {
+    lazyType(proto, "UrlTrackingMap", function() {
 
         /**
          * Properties of an UrlTrackingMap.
@@ -250373,9 +250388,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return UrlTrackingMap;
-    })();
+    });
 
-    proto.UserPassword = (function() {
+    lazyType(proto, "UserPassword", function() {
 
         /**
          * Properties of a UserPassword.
@@ -251425,9 +251440,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return UserPassword;
-    })();
+    });
 
-    proto.UserReceipt = (function() {
+    lazyType(proto, "UserReceipt", function() {
 
         /**
          * Properties of a UserReceipt.
@@ -251889,9 +251904,9 @@ export const proto = $root.proto = (() => {
         };
 
         return UserReceipt;
-    })();
+    });
 
-    proto.VerifiedNameCertificate = (function() {
+    lazyType(proto, "VerifiedNameCertificate", function() {
 
         /**
          * Properties of a VerifiedNameCertificate.
@@ -252634,9 +252649,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return VerifiedNameCertificate;
-    })();
+    });
 
-    proto.WallpaperSettings = (function() {
+    lazyType(proto, "WallpaperSettings", function() {
 
         /**
          * Properties of a WallpaperSettings.
@@ -252941,9 +252956,9 @@ export const proto = $root.proto = (() => {
         };
 
         return WallpaperSettings;
-    })();
+    });
 
-    proto.WebFeatures = (function() {
+    lazyType(proto, "WebFeatures", function() {
 
         /**
          * Properties of a WebFeatures.
@@ -255666,7 +255681,7 @@ export const proto = $root.proto = (() => {
         })();
 
         return WebFeatures;
-    })();
+    });
 
     /**
      * WebLinkRenderConfig enum.
@@ -255675,14 +255690,14 @@ export const proto = $root.proto = (() => {
      * @property {number} WEBVIEW=0 WEBVIEW value
      * @property {number} SYSTEM=1 SYSTEM value
      */
-    proto.WebLinkRenderConfig = (function() {
+    lazyType(proto, "WebLinkRenderConfig", function() {
         const valuesById = $Object.create(null), values = $Object.create(valuesById);
         values[valuesById[0] = "WEBVIEW"] = 0;
         values[valuesById[1] = "SYSTEM"] = 1;
         return values;
-    })();
+    });
 
-    proto.WebMessageInfo = (function() {
+    lazyType(proto, "WebMessageInfo", function() {
 
         /**
          * Properties of a WebMessageInfo.
@@ -260326,9 +260341,9 @@ export const proto = $root.proto = (() => {
         })();
 
         return WebMessageInfo;
-    })();
+    });
 
-    proto.WebNotificationsInfo = (function() {
+    lazyType(proto, "WebNotificationsInfo", function() {
 
         /**
          * Properties of a WebNotificationsInfo.
@@ -260702,7 +260717,7 @@ export const proto = $root.proto = (() => {
         };
 
         return WebNotificationsInfo;
-    })();
+    });
 
     return proto;
 })();

@@ -77,6 +77,37 @@ try {
     return `${prefix}o.longs === String ? longToString(m.${field}${unsignedArg}) : o.longs === Number ? longToNumber(m.${field}${unsignedArg}) : m.${field};`
   })
 
+  // Define each top-level type on first use instead of at import: a bot touches a small part of
+  // the schema, and building all of it costs memory and startup (most under bun compile)
+  const lazyTypeHelper =
+    'function lazyType(namespace, name, define) {\n' +
+    '    Object.defineProperty(namespace, name, {\n' +
+    '        configurable: true,\n' +
+    '        enumerable: true,\n' +
+    '        get() {\n' +
+    '            const value = define();\n' +
+    '            Object.defineProperty(namespace, name, { value, writable: true, enumerable: true, configurable: true });\n' +
+    '            return value;\n' +
+    '        },\n' +
+    '        set(value) {\n' +
+    '            Object.defineProperty(namespace, name, { value, writable: true, enumerable: true, configurable: true });\n' +
+    '        }\n' +
+    '    });\n' +
+    '}\n\n'
+  const eagerType = /^    proto\.(\w+) = \(function\(\) \{$/gm
+  const eagerCount = (content.match(eagerType) || []).length
+  if (eagerCount > 0) {
+    const eagerClose = /^    \}\)\(\);$/gm
+    if ((content.match(eagerClose) || []).length !== eagerCount) {
+      throw new Error('Unable to make types lazy: unexpected layout of top-level types')
+    }
+    content = content.replace(eagerType, '    lazyType(proto, "$1", function() {')
+    content = content.replace(eagerClose, '    });')
+    if (!content.includes('function lazyType(')) {
+      content = content.replace('export const proto = $root.proto', `${lazyTypeHelper}export const proto = $root.proto`)
+    }
+  }
+
   writeFileSync(filePath, content, 'utf8')
 
   const declarationPath = './index.d.ts'

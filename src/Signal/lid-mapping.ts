@@ -15,7 +15,9 @@ export class LIDMappingStore {
 	private readonly mappingCache = new LRUCache<string, string>({
 		ttl: 1 * 24 * 60 * 60 * 1000, // 1 day
 		updateAgeOnGet: true,
-		max: 500
+		// bounded by maxSize with unit sizes, not max: max preallocates every slot (about 80 KB per cache per socket)
+		maxSize: 500,
+		sizeCalculation: () => 1
 	})
 	private readonly keys: SignalKeyStoreWithTransaction
 	private readonly logger?: ILogger

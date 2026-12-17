@@ -1,11 +1,19 @@
-import { Mutex as AsyncMutex } from 'async-mutex'
+const settled = Promise.resolve()
+const noop = () => {}
 
+/**
+ * FIFO mutex as a promise chain: each task starts once the task queued before it settles,
+ * whether that one resolved or threw. Same order and error behaviour as async-mutex's
+ * runExclusive, with less work per task on hot paths (every message and receipt).
+ */
 export const makeMutex = () => {
-	const mutex = new AsyncMutex()
+	let tail: Promise<void> = settled
 
 	return {
 		mutex<T>(code: () => Promise<T> | T): Promise<T> {
-			return mutex.runExclusive(code)
+			const run = tail.then(() => code())
+			tail = run.then(noop, noop)
+			return run
 		}
 	}
 }
@@ -13,27 +21,18 @@ export const makeMutex = () => {
 export type Mutex = ReturnType<typeof makeMutex>
 
 export const makeKeyedMutex = () => {
-	const map = new Map<string, { mutex: AsyncMutex; refCount: number }>()
+	const tails = new Map<string, Promise<void>>()
 
 	return {
-		async mutex<T>(key: string, task: () => Promise<T> | T): Promise<T> {
-			let entry = map.get(key)
+		mutex<T>(key: string, task: () => Promise<T> | T): Promise<T> {
+			const run = (tails.get(key) ?? settled).then(() => task())
+			const tail: Promise<void> = run.then(release, release)
+			tails.set(key, tail)
+			return run
 
-			if (!entry) {
-				entry = { mutex: new AsyncMutex(), refCount: 0 }
-				map.set(key, entry)
-			}
-
-			entry.refCount++
-
-			try {
-				return await entry.mutex.runExclusive(task)
-			} finally {
-				entry.refCount--
-				// only delete it if this is still the current entry
-				if (entry.refCount === 0 && map.get(key) === entry) {
-					map.delete(key)
-				}
+			function release() {
+				// only delete it if no task was queued for this key after ours
+				if (tails.get(key) === tail) tails.delete(key)
 			}
 		}
 	}

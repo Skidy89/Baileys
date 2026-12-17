@@ -62,9 +62,13 @@ export enum RetryReason {
 /** Error codes that indicate a MAC failure and require immediate session recreation */
 const MAC_ERROR_CODES = new Set([RetryReason.SignalErrorInvalidMessage, RetryReason.SignalErrorBadMac])
 
+// LRU caches here are bounded by maxSize with unit sizes, not max: max preallocates every slot (about 80 KB per cache per socket)
+const one = () => 1
+
 export class MessageRetryManager {
 	private recentMessagesMap = new LRUCache<string, RecentMessage>({
-		max: RECENT_MESSAGES_SIZE,
+		maxSize: RECENT_MESSAGES_SIZE,
+		sizeCalculation: one,
 		ttl: 5 * 60 * 1000,
 		dispose: (_value: RecentMessage, key: string) => {
 			const separatorIndex = key.lastIndexOf(MESSAGE_KEY_SEPARATOR)
@@ -77,17 +81,20 @@ export class MessageRetryManager {
 	private messageKeyIndex = new Map<string, string>()
 	private sessionRecreateHistory = new LRUCache<string, number>({
 		// shortcut: entries beyond 2048 can lose the one-hour throttle; raise only if session recreation churn warrants it.
-		max: 2048,
+		maxSize: 2048,
+		sizeCalculation: one,
 		ttl: RECREATE_SESSION_TIMEOUT * 2
 	})
 	private retryCounters = new LRUCache<string, number>({
 		// shortcut: entries beyond 2048 can lose the 15-minute retry limit; raise only if retry volume warrants it.
-		max: 2048,
+		maxSize: 2048,
+		sizeCalculation: one,
 		ttl: 15 * 60 * 1000,
 		updateAgeOnGet: true
 	}) // 15 minutes TTL
 	private baseKeys = new LRUCache<string, Uint8Array>({
-		max: 1024,
+		maxSize: 1024,
+		sizeCalculation: one,
 		ttl: 15 * 60 * 1000
 	})
 	private pendingPhoneRequests: PendingPhoneRequest = {}
