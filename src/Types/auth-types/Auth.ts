@@ -110,6 +110,8 @@ export type SignalKeyStore = {
 	set(data: SignalDataSet): Awaitable<void>
 	/** clear all the data in the store */
 	clear?(): Awaitable<void>
+	/** stop timers the store holds; call once the socket using it has ended */
+	close?(): void
 	/**
 	 * Enumerate every (id, value) pair for a type. Optional so existing user-implemented
 	 * stores keep compiling; required by `migrateAuthState` and bulk operations. Adapters
