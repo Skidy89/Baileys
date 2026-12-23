@@ -257,6 +257,10 @@ export function makeCacheableSignalKeyStore(
 			await cache.flushAll()
 			await store.clear?.()
 		},
+		// The default cache's check timer keeps it alive after the socket ends; a caller-owned cache is left alone.
+		close() {
+			if (!_cache && cache instanceof NodeCache) cache.close()
+		},
 		// Enumeration cannot be satisfied from the sparse in-memory cache — pass through.
 		// A long-running enumeration must not block point reads/writes for the
 		// duration of a full-store walk.
